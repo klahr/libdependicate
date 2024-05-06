@@ -10,9 +10,7 @@ version: 1.0.0
 authors:
   - name: John Doe
     email: john.doe@example.com
-keywords:
-  - api
-  - backend
+keywords: [api, backend]
 support:
   url: https://exmpale.com/support
   email: support@example.com
@@ -26,20 +24,19 @@ compatibility:
     - name: windows
       version:
         - "Windows 11 64-bit"
-arch:
-  - x86_64
-  - arm64
+arch: [x86_64, arm64]
 dependencies:
-  - source: https://git.sr.ht/~klahr/bunten-dep@1.0.0
-  - source: file://$(HOME)/bunten-dep-linux@main
+  - package: com.example.bunten-dep
+    source: https://git.sr.ht/~klahr/bunten-dep@1.0.0
+  - package: com.example.bunten-dep-linux
     when: "os.name == 'linux'"
-  - source: https://example.com/bunten-other-dep.tar.gz
+    source: file://$(HOME)/bunten-dep-linux@main
+  - package: com.example.butent-other-dep
+    source: https://example.com/bunten-other-dep.tar.gz
     checksum: sha256:f0e4c2f76c58916ec258f246851bea091d14d4247a2fc3e18694461b1816e13b
-build: |
+build:
   image: archlinux
-  packages:
-    - clang
-    - cmake
+  packages: [clang, cmake]
   run: |
     make
 hooks:
