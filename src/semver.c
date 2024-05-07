@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 int Pkt_SemverInit(pkt_semver_t* s, const char* version) {
-	if (s) {
+	if (!s) {
 		return -1;
 	}
 	memset(s->pre_release, 0, sizeof(s->pre_release));
