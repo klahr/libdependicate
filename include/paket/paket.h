@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-int Paket_Version(char* buffer, size_t buffer_length);
+int Pkt_Get(const char* repo);
 
 #ifdef __cplusplus
 }

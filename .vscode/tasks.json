@@ -8,7 +8,7 @@
             "args": [
                 "-I",
                 "include",
-                "src/semver.c",
+                "src/*.c",
                 "-g",
                 "-shared",
                 "-fPIC",
@@ -29,13 +29,14 @@
             "args": [
                 "-I",
                 "include",
-                "tests/main.c",
+                "tests/*.c",
                 "-g",
                 "-o",
                 "tests/bin/tests",
                 "-L",
                 "lib",
-                "-lpaket"
+                "-lpaket",
+				"-lgit2"
             ],
             "dependsOn": "Build libpaket.so",
             "group": "build",

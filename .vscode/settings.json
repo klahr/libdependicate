@@ -1,5 +1,7 @@
 {
 	"files.associations": {
-		"paket.h": "c"
+		"paket.h": "c",
+		"string.h": "c",
+		"uri.h": "c"
 	}
 }
