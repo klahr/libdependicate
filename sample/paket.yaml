@@ -10,7 +10,6 @@ version: 1.0.0
 authors:
   - name: John Doe
     email: john.doe@example.com
-keywords: [api, backend]
 support:
   url: https://exmpale.com/support
   email: support@example.com
@@ -24,7 +23,7 @@ compatibility:
     - name: windows
       version:
         - "Windows 11 64-bit"
-arch: [x86_64, arm64]
+  arch: [x86_64, arm64]
 dependencies:
   - package: com.example.bunten-dep
     source: https://git.sr.ht/~klahr/bunten-dep@1.0.0

@@ -1,6 +1,5 @@
 # Paket
 
-
 ## Table of Contents
 - [Description](#description)
 - [Sample Package Descriptor](#sample-package-descriptor)
