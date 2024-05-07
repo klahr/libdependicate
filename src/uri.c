@@ -1,5 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
 #include <paket/uri.h>
 #include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
 	memset(u, 0, sizeof(pkt_uri_t));
@@ -7,8 +11,10 @@ int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
 	char authority[256] = {0};
 	char query[256] = {0};
 	sscanf(uri, "%31[^:]:%254[^?#]?%254[^\n]", scheme, authority, query);
+	u->uri = (char*)malloc(strlen(uri) + 1);
+	strncpy(u->uri, uri, strlen(uri));
 	if (strlen(scheme) > 0) {
-		u->scheme = malloc(strlen(scheme) + 1);
+		u->scheme = (char*)malloc(strlen(scheme) + 1);
 		strncpy(u->scheme, scheme, strlen(scheme));
 	}
 	if (strlen(authority) > 0) {

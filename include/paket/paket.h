@@ -1,5 +1,7 @@
-#ifndef PAKET_H
-#define PAKET_H
+// SPDX-License-Identifier: GPL-2.0-only
+
+#ifndef PKT_PAKET_H
+#define PKT_PAKET_H
 
 #include <stddef.h>
 

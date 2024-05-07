@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
 #ifndef PKT_URI_H
 #define PKT_URI_H
 
@@ -6,11 +8,11 @@ extern "C" {
 #endif
 
 typedef struct {
-	const char* uri;
-	const char* scheme;
-	const char* authority;
-	const char* host;
-	const char* query;
+	char* uri;
+	char* scheme;
+	char* authority;
+	char* host;
+	char* query;
 	unsigned short port;
 }pkt_uri_t;
 

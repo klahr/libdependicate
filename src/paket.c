@@ -1,5 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
 #include <paket/paket.h>
 #include <git2.h>
+#include <stdio.h>
 
 int Pkt_Get(const char* repo) {
 	if (repo == NULL) {
