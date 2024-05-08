@@ -7,12 +7,14 @@
 extern "C" {
 #endif
 
+#include "str.h"
+
 typedef struct {
-	char* uri;
-	char* scheme;
-	char* authority;
-	char* host;
-	char* query;
+	pkt_str_t uri;
+	pkt_str_t scheme;
+	pkt_str_t authority;
+	pkt_str_t host;
+	pkt_str_t query;
 	unsigned short port;
 }pkt_uri_t;
 

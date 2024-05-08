@@ -1,4 +1,4 @@
-#include <paket/config.h>
+#include "config.h"
 #include "toml-c.h"
 
 int Pkt_ConfigInit(pkt_config_t* p, char* toml) {
@@ -18,8 +18,9 @@ int Pkt_ConfigInit(pkt_config_t* p, char* toml) {
 	if (core) {
 		toml_value_t cache = toml_table_string(core, "cache");
 		if (cache.ok) {
-			p->core.cache = (char*)malloc(strlen(cache.u.s) + 1);
-			strncpy(p->core.cache, cache.u.s, strlen(cache.u.s) + 1);
+			Pkt_StrInit(&p->core.cache, cache.u.s);
+//			p->core.cache = (char*)malloc(strlen(cache.u.s) + 1);
+//			strncpy(p->core.cache, cache.u.s, strlen(cache.u.s) + 1);
 		}
 	}
 
@@ -27,6 +28,7 @@ int Pkt_ConfigInit(pkt_config_t* p, char* toml) {
 }
 
 void Pkt_ConfigFree(pkt_config_t* p) {
-	free(p->core.cache);
+	Pkt_StrFree(&p->core.cache);
+	//free(p->core.cache);
 	memset(p, 0, sizeof(p));
 }

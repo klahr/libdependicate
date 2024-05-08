@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#include <paket/config.h>
+#include "config.h"
 #include "file.h"
 #include "testing.h"
 
@@ -12,7 +12,7 @@ TEST(Config_Parse) {
 	Pkt_ConfigInit(&config, file.content);
 	Pkt_FileFree(&file);
 	
-	ASSERT_FALSE(strcmp(config.core.cache, "~/.cache/paket"), "cache");
+	ASSERT_TRUE(Pkt_StrEquals(&config.core.cache, "~/.cache/paket"), "cache");
 	
 	Pkt_ConfigFree(&config);
 }

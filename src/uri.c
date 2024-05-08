@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#include <paket/uri.h>
+#include "uri.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -11,11 +11,9 @@ int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
 	char authority[256] = {0};
 	char query[256] = {0};
 	sscanf(uri, "%31[^:]:%254[^?#]?%254[^\n]", scheme, authority, query);
-	u->uri = (char*)malloc(strlen(uri) + 1);
-	strncpy(u->uri, uri, strlen(uri) + 1);
+	Pkt_StrInit(&u->uri, uri);
 	if (strlen(scheme) > 0) {
-		u->scheme = (char*)malloc(strlen(scheme) + 1);
-		strncpy(u->scheme, scheme, strlen(scheme) + 1);
+		Pkt_StrInit(&u->scheme, scheme);
 	}
 	if (strlen(authority) > 0) {
 		char offset = 0;
@@ -27,26 +25,23 @@ int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
 				break;
 			}
 		}
-		u->authority = malloc(strlen(authority + offset) + 1);
-		strncpy(u->authority, authority + offset, strlen(authority + offset) + 1);
+		Pkt_StrInit(&u->authority, authority + offset);
 
 		char host[256];
-		sscanf(u->authority, "%255[^:]:%hu", host, &u->port);
-		u->host = malloc(strlen(host) + 1);
-		strncpy(u->host, host, strlen(host) + 1);
+		sscanf(u->authority.str, "%255[^:]:%hu", host, &u->port);
+		Pkt_StrInit(&u->host, host);
 	}
 	if (strlen(query) > 0) {
-		u->query = malloc(strlen(query) + 1);
-		strncpy(u->query, query, strlen(query) + 1);
+		Pkt_StrInit(&u->query, query);
 	}
 	return 0;
 }
 
 void Pkt_UriFree(pkt_uri_t* u) {
-	free(u->authority);
-	free(u->host);
-	free(u->query);
-	free(u->scheme);
-	free(u->uri);
+	Pkt_StrFree(&u->authority);
+	Pkt_StrFree(&u->host);
+	Pkt_StrFree(&u->query);
+	Pkt_StrFree(&u->scheme);
+	Pkt_StrFree(&u->uri);
 	memset(u, 0, sizeof(pkt_uri_t));
 }

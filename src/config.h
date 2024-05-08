@@ -7,9 +7,11 @@
 extern "C" {
 #endif
 
+#include "str.h"
+
 typedef struct {
 	struct {
-		char* cache;
+		pkt_str_t cache;
 	}core;
 }pkt_config_t;
 
