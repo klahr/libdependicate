@@ -19,25 +19,101 @@ namespace pkt {
 		PKT_READ_STRING_VALUE(license);
 		PKT_READ_STRING_VALUE(version);
 
-		if (package["authors"]) {
-			if (package["authors"].Type() == YAML::NodeType::Sequence) {
-				for (std::size_t i = 0; i < package["authors"].size(); ++i) {
-					std::string name;
-					std::string email;
-					if (package["authors"][i]["name"]) {
-						name = package["authors"][i]["name"].as<std::string>();
+		if (package["authors"] && package["authors"].IsSequence()) {
+			for (std::size_t i = 0; i < package["authors"].size(); ++i) {
+				std::string name;
+				std::string email;
+				if (package["authors"][i]["name"]) {
+					name = package["authors"][i]["name"].as<std::string>();
+				}
+				if (package["authors"][i]["email"]) {
+					email = package["authors"][i]["email"].as<std::string>();
+				}
+				p.authors.push_back(Author{
+					.name = name,
+					.email = email
+				});
+			}
+		}
+
+		if (package["support"]) {
+			if (package["support"]["url"]) {
+				p.support.url = package["support"]["url"].as<std::string>();
+			}
+			if (package["support"]["email"]) {
+				p.support.email = package["support"]["email"].as<std::string>();
+			}
+		}
+
+		if (package["languages"] && package["languages"].IsMap()) {
+			for (YAML::const_iterator itr = package["languages"].begin(); itr != package["languages"].end(); ++itr) {
+				p.languages[itr->first.as<std::string>()] = itr->second.as<std::string>();
+			}	
+		}
+
+		if (package["compatibility"]) {
+			if (package["compatibility"]["os"] && package["compatibility"]["os"].IsSequence()) {
+				for (std::size_t i = 0; i < package["compatibility"]["os"].size(); ++i) {
+					p.compatibility.os.push_back(Os());
+					Os& os = p.compatibility.os.back();
+					if (package["compatibility"]["os"][i]["name"]) {
+						os.name = package["compatibility"]["os"][i]["name"].as<std::string>();
 					}
-					if (package["authors"][i]["email"]) {
-						email = package["authors"][i]["email"].as<std::string>();
+					if (package["compatibility"]["os"][i]["versions"] && package["compatibility"]["os"][i]["versions"].IsSequence()) {
+						for (std::size_t j = 0; j < package["compatibility"]["os"][i]["versions"].size(); ++j) {
+							os.versions.push_back(package["compatibility"]["os"][i]["versions"][j].as<std::string>());
+						}
 					}
-					p.authors.push_back(Author{
-						.name = name,
-						.email = email
-					});
+				}
+			}
+			if (package["compatibility"]["arch"] && package["compatibility"]["arch"].IsSequence()) {
+				for (std::size_t i = 0; i < package["compatibility"]["arch"].size(); ++i) {
+					p.compatibility.arch.push_back(package["compatibility"]["arch"][i].as<std::string>());
 				}
 			}
 		}
 
+		if (package["dependencies"] && package["dependencies"].IsSequence()) {
+			for (std::size_t i = 0; i < package["dependencies"].size(); ++i) {
+				p.dependencies.push_back(Dependency());
+				Dependency& d = p.dependencies.back();
+				if (package["dependencies"][i]["package"]) {
+					d.package = package["dependencies"][i]["package"].as<std::string>();
+				}
+				if (package["dependencies"][i]["source"]) {
+					d.source = package["dependencies"][i]["source"].as<std::string>();
+				}
+				if (package["dependencies"][i]["when"]) {
+					d.when = package["dependencies"][i]["when"].as<std::string>();
+				}
+				if (package["dependencies"][i]["checksum"]) {
+					d.checksum = package["dependencies"][i]["checksum"].as<std::string>();
+				}
+			}
+		}
+
+		if (package["build"]) {
+			if (package["build"]["image"]) {
+				p.build.image = package["build"]["image"].as<std::string>();
+			}
+			if (package["build"]["packages"] && package["build"]["packages"].IsSequence()) {
+				for (std::size_t i = 0; i < package["build"]["packages"].size(); ++i) {
+					p.build.packages.push_back(package["build"]["packages"][i].as<std::string>());
+				}
+			}
+			if (package["build"]["run"]) {
+				p.build.run = package["build"]["run"].as<std::string>();
+			}
+		}
+
+		if (package["hooks"]) {
+			if (package["hooks"]["pre-build"]) {
+				p.hooks.pre_build = package["hooks"]["pre-build"].as<std::string>();
+			}
+			if (package["hooks"]["post-build"]) {
+				p.hooks.post_build = package["hooks"]["post-build"].as<std::string>();
+			}
+		}
 		return 0;
 	}
 }

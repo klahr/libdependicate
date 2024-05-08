@@ -25,7 +25,7 @@ namespace pkt {
 
 	struct Compatibility {
 		std::vector<std::string> arch;
-		Os os;
+		std::vector<Os> os;
 	};
 
 	struct Dependency {

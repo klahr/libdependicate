@@ -21,7 +21,7 @@ compatibility:
       versions:
         - "Arch Linux"
     - name: windows
-      version:
+      versions:
         - "Windows 11 64-bit"
   arch: [x86_64, arm64]
 dependencies:
