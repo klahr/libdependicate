@@ -12,7 +12,7 @@ int Pkt_FileLoad(pkt_file_t* f, const char* filename) {
 
 	memset(f, 0, sizeof(pkt_file_t));
 
-	FILE* file = fopen(filename, "r");
+	FILE* file = fopen(filename, "rb");
 	if (file == NULL) {
 		return -2;
 	}

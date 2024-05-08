@@ -1,0 +1,17 @@
+name: Bunten
+description: A sample package for Paket.
+package: com.example.bunten
+url: https://git.sr.ht/~klahr/bunten
+readme: https://git.sr.ht/~klahr/bunten/README.md
+changelog: https://git.sr.ht/~klahr/bunten/CHANGELOG.md
+documentation: https://example.com/docs
+license: GPL-2.0-only
+version: 1.0.0
+authors:
+  - name: John Doe
+    email: john.doe@example.com
+support:
+  url: https://exmpale.com/support
+  email: support@example.com
+languages:
+  go: ">=1.22"

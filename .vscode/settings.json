@@ -8,6 +8,19 @@
 		"file.h": "c",
 		"config.h": "c",
 		"toml-c.h": "c",
-		"str.h": "c"
+		"str.h": "c",
+		"yaml.h": "c",
+		"package.h": "c",
+		"*.tcc": "c",
+		"chrono": "c",
+		"format": "c",
+		"fstream": "c",
+		"istream": "c",
+		"ostream": "c",
+		"shared_mutex": "c",
+		"variant": "c",
+		"*.inc": "c",
+		"typeindex": "c",
+		"typeinfo": "c"
 	}
 }
