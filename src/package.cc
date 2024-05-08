@@ -114,6 +114,13 @@ namespace pkt {
 				p.hooks.post_build = package["hooks"]["post-build"].as<std::string>();
 			}
 		}
+
+		if (package["x-fields"] && package["x-fields"].IsMap()) {
+			for (YAML::const_iterator itr = package["x-fields"].begin(); itr != package["x-fields"].end(); ++itr) {
+				p.x_fields[itr->first.as<std::string>()] = itr->second.as<std::string>();
+			}	
+		}
+
 		return 0;
 	}
 }

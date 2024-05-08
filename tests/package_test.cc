@@ -31,4 +31,6 @@ TEST(Package_Parse) {
 	ASSERT_TRUE(p.build.run == "make\n", "build.run");
 	ASSERT_TRUE(p.hooks.pre_build == "echo \"Building...\"\n", "hooks.pre-build");
 	ASSERT_TRUE(p.hooks.post_build == "echo \"Build complete\"\n", "hooks.pre-build");
+	ASSERT_TRUE(p.x_fields["min-version"] == "6000.0.0", "x-fields.min-version");
+	ASSERT_TRUE(p.x_fields["max-version"] == "6000.0.0", "x-fields.max-version");
 }

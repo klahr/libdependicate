@@ -46,10 +46,6 @@ namespace pkt {
 		std::string post_build;
 	};
 
-	struct XField {
-		// TODO
-	};
-
 	struct Package {
 		std::string name;
 		std::string description;
@@ -67,6 +63,7 @@ namespace pkt {
 		std::vector<Dependency> dependencies;
 		Build build;
 		Hooks hooks;
+		std::map<std::string, std::string> x_fields;
 	};
 
 	int ReadPackage(const char* filename, Package& p);

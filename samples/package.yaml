@@ -44,5 +44,5 @@ hooks:
   post-build: |
     echo "Build complete"
 x-fields:
-  - unity:
-    min-version: 6000.0.0
+  min-version: 6000.0.0
+  max-version: 6000.0.0
