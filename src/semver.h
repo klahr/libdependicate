@@ -3,7 +3,7 @@
 #ifndef PKT_SEMVER_H
 #define PKT_SEMVER_H
 
-#include <stddef.h>
+#include "str.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,10 +13,11 @@ typedef struct {
 	unsigned int major;
 	unsigned int minor;
 	unsigned int patch;
-	char pre_release[32];
+	pkt_str_t pre_release;
 }pkt_semver_t;
 
 int Pkt_SemverInit(pkt_semver_t* s, const char* version);
+void Pkt_SemverFree(pkt_semver_t* s);
 
 #ifdef __cplusplus
 }

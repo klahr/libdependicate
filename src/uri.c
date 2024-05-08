@@ -2,7 +2,6 @@
 
 #include "uri.h"
 #include <string.h>
-#include <stdlib.h>
 #include <stdio.h>
 
 int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
