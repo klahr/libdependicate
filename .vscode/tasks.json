@@ -6,6 +6,10 @@
             "type": "shell",
             "command": "g++",
             "args": [
+                "-Wall",
+                "-Wextra",
+                "-pedantic",
+                "-std=c++20",
                 "-I",
                 "include",
                 "src/*.cc",
@@ -31,6 +35,10 @@
             "type": "shell",
             "command": "g++",
             "args": [
+                "-Wall",
+                "-Wextra",
+                "-pedantic",
+                "-std=c++20",
                 "-I",
                 "include",
                 "-I",

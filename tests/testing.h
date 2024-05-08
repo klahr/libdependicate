@@ -9,13 +9,13 @@
 extern "C" {
 #endif
 
-int Pkt_TestingRun(const char* fn_name, void (*fn)());
+int Pkt_TestingRun(const char* fn_name);
 void Pkt_TestingAssert(int condition, const char* description, const char* filename, int line);
 int Pkt_TestingResults();
 
 #define TEST(fn) \
 	__attribute__((constructor)) void fn(); \
-	__attribute__((constructor)) void _##fn() { Pkt_TestingRun(#fn, fn); } \
+	__attribute__((constructor)) void _##fn() { Pkt_TestingRun(#fn); } \
 	void fn()
 
 #ifdef ASSERT
@@ -31,4 +31,3 @@ int Pkt_TestingResults();
 #endif
 
 #endif
-

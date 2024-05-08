@@ -6,7 +6,7 @@
 int passed_tests = 0;
 int failed_tests = 0;
 
-int Pkt_TestingRun(const char* fn_name, void (*fn)()) {
+int Pkt_TestingRun(const char* fn_name) {
 	printf("test: %s\n", fn_name);
 	return 0;
 }

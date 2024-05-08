@@ -1,23 +1,23 @@
-CC          = clang
-CFLAGS      = -Wall -Wextra -pedantic -fPIC
+CC          = clang++
+CFLAGS      = -Wall -Wextra -pedantic -fPIC -std=c++20
 DEPS        = $(wildcard include/*.h)
 HEADER_DIR  = /usr/include
-INCLUDE     = -I./paket/include
+INCLUDE     = -I./include
 INSTALL_DIR = /usr/lib
 LDFLAGS     = -shared
-OBJ         = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+OBJ         = $(SRC:$(SRC_DIR)/%.cc=$(OBJ_DIR)/%.o)
 OBJ_DIR     = obj
 OUT         = libpaket.so
 OUT_DIR     = lib
-SRC_DIR     = paket/src
-SRC         = $(wildcard $(SRC_DIR)/*.c)
+SRC_DIR     = src
+SRC         = $(wildcard $(SRC_DIR)/*.cc)
 
 all: setup $(OUT)
 
 setup:
 	@mkdir -p $(OUT_DIR) $(OBJ_DIR)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(DEPS)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cc $(DEPS)
 	$(CC) $(CFLAGS) $(INCLUDE) -c -o $@ $<
 
 $(OUT): $(OBJ)
@@ -26,7 +26,7 @@ $(OUT): $(OBJ)
 install:
 	@cp -p $(OUT_DIR)/$(OUT) $(INSTALL_DIR)
 	@mkdir -p $(HEADER_DIR)/paket
-	@cp -p paket/include/paket/*.h $(HEADER_DIR)/paket
+	@cp -p include/paket/*.h $(HEADER_DIR)/paket
 
 uninstall:
 	@rm -f $(INSTALL_DIR)/$(OUT)

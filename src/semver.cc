@@ -5,7 +5,7 @@
 
 namespace pkt {
 	Semver::Semver(const char* version) {
-		int result = sscanf(version, "%d.%d.%d", &mMajor, &mMinor, &mPatch);
+		int result = sscanf(version, "%u.%u.%u", &mMajor, &mMinor, &mPatch);
 		if (result != 3) {
 			return;
 		}
