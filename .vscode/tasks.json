@@ -7,62 +7,22 @@
             "command": "gcc",
             "args": [
                 "-I",
-                "paket/include",
-                "-I",
-                "package/include",
-                "paket/src/*.c",
+                "include",
+                "src/*.c",
                 "-L./lib",
                 "-lpackage",
                 "-lstdc++",
+                "-lyaml-cpp",
                 "-g",
                 "-shared",
                 "-fPIC",
                 "-o",
                 "lib/libpaket.so"
             ],
-            "dependsOn": "Build libpackage.a",
             "group": "build",
             "problemMatcher": "$gcc",
             "presentation": {
                 "reveal": "always",
-                "panel": "shared"
-            }
-        },
-        {
-            "label": "Build libpackage.o",
-            "type": "shell",
-            "command": "g++",
-            "args": [
-                "-I",
-                "package/include",
-                "-g",
-                "-c",
-                "package/src/*.cc",
-                "-o",
-                "package/obj/package.o"
-            ],
-            "group": "build",
-            "problemMatcher": "$gcc",
-            "presentation": {
-                "reveal": "always",
-                "panel": "shared"
-            }
-        },
-        {
-            "label": "Build libpackage.a",
-            "type": "shell",
-            "command": "ar",
-            "args": [
-                "rcs",
-                "lib/libpackage.a",
-                "package/obj/*.o"
-            ],
-            "dependsOn": ["Build libpackage.o"],
-            "group": "build",
-            "presentation": {
-                "echo": true,
-                "reveal": "always",
-                "focus": false,
                 "panel": "shared"
             }
         },
@@ -72,9 +32,9 @@
             "command": "gcc",
             "args": [
                 "-I",
-                "paket/include",
+                "include",
                 "-I",
-                "paket/src",
+                "src",
                 "tests/*.c",
                 "-g",
                 "-o",

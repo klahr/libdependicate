@@ -2,14 +2,11 @@
 
 #include "package.h"
 #include <stdio.h>
-#include <package.h>
 
 int Pkt_PackageInit(pkt_package_t* p, const char* filename) {
 	if (!p || !filename) {
 		return -1;
 	}
-
-	func();
 
 	return 0;
 }
