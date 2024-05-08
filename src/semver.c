@@ -8,6 +8,7 @@ int Pkt_SemverInit(pkt_semver_t* s, const char* version) {
 	if (!s) {
 		return -1;
 	}
+	memset(s, 0, sizeof(pkt_semver_t));
 	int result = sscanf(version, "%d.%d.%d", &s->major,&s->minor, &s->patch);
 	if (result != 3) {
 		return -2;
