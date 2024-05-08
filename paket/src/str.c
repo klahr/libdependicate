@@ -9,6 +9,8 @@ int Pkt_StrInit(pkt_str_t* s, const char* text) {
 
 	s->str = (char*)malloc(strlen(text) + 1);
 	strncpy(s->str, text, strlen(text) + 1);
+
+	return 0;
 }
 
 void Pkt_StrFree(pkt_str_t* s) {

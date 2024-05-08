@@ -5,7 +5,7 @@ int Pkt_ConfigInit(pkt_config_t* p, char* toml) {
 	if (!p || !toml) {
 		return -1;
 	}
-	memset(p, 0, sizeof(p));
+	memset(p, 0, sizeof(pkt_config_t));
 
 	char err[256] = { 0 };
 	toml_table_t* table = toml_parse(toml, err, sizeof(err));
@@ -30,5 +30,5 @@ int Pkt_ConfigInit(pkt_config_t* p, char* toml) {
 void Pkt_ConfigFree(pkt_config_t* p) {
 	Pkt_StrFree(&p->core.cache);
 	//free(p->core.cache);
-	memset(p, 0, sizeof(p));
+	memset(p, 0, sizeof(pkt_config_t));
 }

@@ -28,13 +28,15 @@ int Pkt_FileLoad(pkt_file_t* f, const char* filename) {
 	}
 	memset(f->content, 0, f->length + 1);
 
-	size_t bytes_read = fread(f->content, 1, f->length, file);
+	long bytes_read = fread(f->content, 1, f->length, file);
 	if (bytes_read < f->length) {
 		free(f->content);
 		fclose(file);
 		return -4;
 	}
 	fclose(file);
+
+	return 0;
 }
 
 void Pkt_FileFree(pkt_file_t* f) {

@@ -7,8 +7,8 @@
             "command": "gcc",
             "args": [
                 "-I",
-                "include",
-                "src/*.c",
+                "paket/include",
+                "paket/src/*.c",
                 "-g",
                 "-shared",
                 "-fPIC",
@@ -28,9 +28,9 @@
             "command": "gcc",
             "args": [
                 "-I",
-                "include",
+                "paket/include",
                 "-I",
-                "src",
+                "paket/src",
                 "tests/*.c",
                 "-g",
                 "-o",
