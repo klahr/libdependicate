@@ -3,23 +3,16 @@
 #ifndef PKT_CONFIG_H
 #define PKT_CONFIG_H
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+#include <string>
 
-#include "str.h"
-
-typedef struct {
-	struct {
-		pkt_str_t cache;
-	}core;
-}pkt_config_t;
-
-int Pkt_ConfigInit(pkt_config_t* p, char* toml);
-void Pkt_ConfigFree(pkt_config_t* p);
-
-#ifdef __cplusplus
+namespace pkt {
+	class Config {
+	public:
+		int load(const char* filename);
+		struct {
+			std::string cache;
+		}core;
+	};
 }
-#endif
 
 #endif

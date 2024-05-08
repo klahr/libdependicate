@@ -4,11 +4,11 @@
         {
             "label": "Build libpaket.so",
             "type": "shell",
-            "command": "gcc",
+            "command": "g++",
             "args": [
                 "-I",
                 "include",
-                "src/*.c",
+                "src/*.cc",
                 "-L./lib",
                 "-lpackage",
                 "-lstdc++",
@@ -29,13 +29,13 @@
         {
             "label": "Build tests",
             "type": "shell",
-            "command": "gcc",
+            "command": "g++",
             "args": [
                 "-I",
                 "include",
                 "-I",
                 "src",
-                "tests/*.c",
+                "tests/*.cc",
                 "-g",
                 "-o",
                 "tests/bin/tests",

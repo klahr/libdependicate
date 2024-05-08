@@ -2,6 +2,6 @@
 
 #include "testing.h"
 
-int main(void) {
+int main() {
 	return Pkt_TestingResults();
 }

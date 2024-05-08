@@ -3,20 +3,26 @@
 #ifndef PKT_FILE_H
 #define PKT_FILE_H
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+namespace pkt {
+	class File {
+	public:
+		File();
+		~File();
 
-typedef struct {
-	char* content;
-	long length;
-}pkt_file_t;
+		int load(const char* filename);
 
-int Pkt_FileLoad(pkt_file_t* f, const char* filename);
-void Pkt_FileFree(pkt_file_t* f);
+		const char* getContent() const {
+			return mContent;
+		}
 
-#ifdef __cplusplus
+		long getLength() const {
+			return mLength;
+		}
+
+	private:
+		char* mContent;
+		long mLength;
+	};
 }
-#endif
 
 #endif

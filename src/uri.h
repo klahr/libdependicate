@@ -3,27 +3,45 @@
 #ifndef PKT_URI_H
 #define PKT_URI_H
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+#include <string>
 
-#include "str.h"
+namespace pkt {
+	class Uri {
+	public:
+		Uri(const char* uri);
 
-typedef struct {
-	pkt_str_t uri;
-	pkt_str_t scheme;
-	pkt_str_t authority;
-	pkt_str_t host;
-	pkt_str_t query;
-	unsigned short port;
-}pkt_uri_t;
+		const char* getUri() const {
+			return mUri.c_str();
+		}
 
-int Pkt_UriInit(pkt_uri_t* u, const char* uri);
-void Pkt_UriFree(pkt_uri_t* u);
+		const char* getScheme() const {
+			return mScheme.c_str();
+		}
 
-#ifdef __cplusplus
+		const char* getAuthority() const {
+			return mAuthority.c_str();
+		}
+		
+		const char* getHost() const {
+			return mHost.c_str();
+		}
+
+		const char* getQuery() const {
+			return mQuery.c_str();
+		}
+
+		unsigned short getPort() const {
+			return mPort;
+		}
+
+	private:
+		std::string mUri;
+		std::string mScheme;
+		std::string mAuthority;
+		std::string mHost;
+		std::string mQuery;
+		unsigned short mPort;
+	};
 }
-#endif
 
 #endif
-

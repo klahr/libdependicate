@@ -3,25 +3,35 @@
 #ifndef PKT_SEMVER_H
 #define PKT_SEMVER_H
 
-#include "str.h"
+#include <string>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+namespace pkt {
+	class Semver {
+	public:
+		explicit Semver(const char* version);
 
-typedef struct {
-	unsigned int major;
-	unsigned int minor;
-	unsigned int patch;
-	pkt_str_t pre_release;
-}pkt_semver_t;
+		unsigned int getMajor() const {
+			return mMajor;
+		}
 
-int Pkt_SemverInit(pkt_semver_t* s, const char* version);
-void Pkt_SemverFree(pkt_semver_t* s);
+		unsigned int getMinor() const {
+			return mMinor;
+		}
 
-#ifdef __cplusplus
+		unsigned int getPatch() const {
+			return mPatch;
+		}
+
+		const char* getPreRelease() const {
+			return mPreRelease.c_str();
+		}
+
+	private:
+		unsigned int mMajor;
+		unsigned int mMinor;
+		unsigned int mPatch;
+		std::string mPreRelease;
+	};
 }
-#endif
 
 #endif
-
