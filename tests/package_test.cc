@@ -4,6 +4,6 @@
 #include "testing.h"
 
 TEST(Package_Parse) {
-	pkt_package_t p;
-	Pkt_PackageInit(&p, "samples/package.simple.yaml");
+	pkt::Package p;
+	pkt::ReadPackage("samples/package.yaml", p);
 }

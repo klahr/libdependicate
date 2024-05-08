@@ -22,8 +22,8 @@ namespace pkt {
 			return mPatch;
 		}
 
-		const char* getPreRelease() const {
-			return mPreRelease.c_str();
+		const std::string& getPreRelease() const {
+			return mPreRelease;
 		}
 
 	private:

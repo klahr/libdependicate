@@ -10,24 +10,24 @@ namespace pkt {
 	public:
 		Uri(const char* uri);
 
-		const char* getUri() const {
-			return mUri.c_str();
+		const std::string& getUri() const {
+			return mUri;
 		}
 
-		const char* getScheme() const {
-			return mScheme.c_str();
+		const std::string& getScheme() const {
+			return mScheme;
 		}
 
-		const char* getAuthority() const {
-			return mAuthority.c_str();
+		const std::string& getAuthority() const {
+			return mAuthority;
 		}
 		
-		const char* getHost() const {
-			return mHost.c_str();
+		const std::string& getHost() const {
+			return mHost;
 		}
 
-		const char* getQuery() const {
-			return mQuery.c_str();
+		const std::string& getQuery() const {
+			return mQuery;
 		}
 
 		unsigned short getPort() const {

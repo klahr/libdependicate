@@ -6,10 +6,10 @@
 TEST(Uri_Parse) {
 	const char* url = "http://subdomain.example.com:8080/~some/path?param=hello";
 	pkt::Uri uri(url);
-	ASSERT_FALSE(strcmp(uri.getUri(), url), "uri");
-	ASSERT_FALSE(strcmp(uri.getScheme(), "http"), "scheme");
-	ASSERT_FALSE(strcmp(uri.getHost(), "subdomain.example.com"), "host");
+	ASSERT_TRUE(uri.getUri() == url, "uri");
+	ASSERT_TRUE(uri.getScheme() == "http", "scheme");
+	ASSERT_TRUE(uri.getHost() == "subdomain.example.com", "host");
 	ASSERT_TRUE(uri.getPort() == 8080, "port");
-	ASSERT_FALSE(strcmp(uri.getAuthority(), "subdomain.example.com:8080/~some/path"), "authority");
-	ASSERT_FALSE(strcmp(uri.getQuery(), "param=hello"), "query");
+	ASSERT_TRUE(uri.getAuthority() == "subdomain.example.com:8080/~some/path", "authority");
+	ASSERT_TRUE(uri.getQuery() == "param=hello", "query");
 }

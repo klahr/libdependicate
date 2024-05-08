@@ -3,51 +3,73 @@
 #ifndef PKT_PACKAGE_H
 #define PKT_PACKAGE_H
 
-#include "str.h"
+#include <string>
+#include <vector>
+#include <map>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
+namespace pkt {
+	struct Author {
+		std::string name;
+		std::string email;
+	};
 
-typedef struct {
-	char* name;
-	char* email;
-}pkt_author_t;
+	struct Support {
+		std::string url;
+		std::string email;
+	};
 
-typedef struct {
-	char* url;
-	char* email;
-}pkt_support_t;
+	struct Os {
+		std::string name;
+		std::vector<std::string> versions;
+	};
 
-typedef struct {
-	char* key;
-	char* value;
-}pkt_pair_t;
+	struct Compatibility {
+		std::vector<std::string> arch;
+		Os os;
+	};
 
-typedef struct {
-	char* name;
-	char* description;
-	char* package;
-	char* url;
-	char* readme;
-	char* changelog;
-	char* documentation;
-	char* license;
-	char* version;
-	pkt_author_t* authors;
-	unsigned int authors_count;
-	pkt_support_t support;
-	pkt_pair_t* languages;
-	unsigned int languages_count;
-}pkt_package_t;
+	struct Dependency {
+		std::string package;
+		std::string source;
+		std::string when;
+		std::string checksum;
+	};
 
-int Pkt_PackageInit(pkt_package_t* p, const char* filename);
-int Pkt_PackageFree(pkt_package_t* p);
+	struct Build {
+		std::string image;
+		std::vector<std::string> packages;
+		std::string run;
+	};
 
-#ifdef __cplusplus
+	struct Hooks {
+		std::string pre_build;
+		std::string post_build;
+	};
+
+	struct XField {
+		// TODO
+	};
+
+	struct Package {
+		std::string name;
+		std::string description;
+		std::string package;
+		std::string url;
+		std::string readme;
+		std::string changelog;
+		std::string documentation;
+		std::string license;
+		std::string version;
+		std::vector<Author> authors;
+		Support support;
+		std::map<std::string, std::string> languages;
+		Compatibility compatibility;
+		std::vector<Dependency> dependencies;
+		Build build;
+		Hooks hooks;
+	};
+
+	int ReadPackage(const char* filename, Package& p);
 }
-#endif
 
 #endif
-
-
