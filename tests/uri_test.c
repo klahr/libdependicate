@@ -3,7 +3,7 @@
 #include <paket/uri.h>
 #include "testing.h"
 
-TEST(URI_Parse) {
+TEST(Uri_Parse) {
 	pkt_uri_t uri;
 	const char* url = "http://subdomain.example.com:8080/~some/path?param=hello";
 	Pkt_UriInit(&uri, url);

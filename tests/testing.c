@@ -14,20 +14,20 @@ int Pkt_TestingRun(const char* fn_name, void (*fn)()) {
 void Pkt_TestingAssert(int condition, const char* description, const char* filename, int line) {
 	if (condition) {
 		++passed_tests;
-		printf("  \"%s\" (%s:%d) [PASSED]\n", description, filename, line);
+		printf("  \"%s\" (%s:%d) [\033[1m\033[32mPASSED\033[0m]\n", description, filename, line);
 	} else {
 		++failed_tests;
-		printf("> \"%s\" (%s:%d) [FAILED]\n", description, filename, line);
+		printf("\033[1m\033[31m> \"%s\" (%s:%d) [FAILED]\033[0m\n", description, filename, line);
 	}
 }
 
 int Pkt_TestingResults() {
 	printf("\n%d/%d tests passed\n", passed_tests, passed_tests + failed_tests);
 	if (failed_tests == 0) {
-		printf("SUCCESS\n");
+		printf("\033[1m\033[32mSUCCESS\033[0m\n");
 		return 0;
 	} else {
-		printf("FAILED\n");
+		printf("\033[1m\033[31mFAILED\033[0m\n");
 		return 1;
 	}
 }
