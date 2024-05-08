@@ -4,6 +4,9 @@
 		"string.h": "c",
 		"uri.h": "c",
 		"test.h": "c",
-		"stdio.h": "c"
+		"stdio.h": "c",
+		"file.h": "c",
+		"config.h": "c",
+		"toml-c.h": "c"
 	}
 }

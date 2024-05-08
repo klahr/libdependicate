@@ -12,10 +12,10 @@ int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
 	char query[256] = {0};
 	sscanf(uri, "%31[^:]:%254[^?#]?%254[^\n]", scheme, authority, query);
 	u->uri = (char*)malloc(strlen(uri) + 1);
-	strncpy(u->uri, uri, strlen(uri));
+	strncpy(u->uri, uri, strlen(uri) + 1);
 	if (strlen(scheme) > 0) {
 		u->scheme = (char*)malloc(strlen(scheme) + 1);
-		strncpy(u->scheme, scheme, strlen(scheme));
+		strncpy(u->scheme, scheme, strlen(scheme) + 1);
 	}
 	if (strlen(authority) > 0) {
 		char offset = 0;
@@ -28,16 +28,16 @@ int Pkt_UriInit(pkt_uri_t* u, const char* uri) {
 			}
 		}
 		u->authority = malloc(strlen(authority + offset) + 1);
-		strncpy(u->authority, authority + offset, strlen(authority + offset));
+		strncpy(u->authority, authority + offset, strlen(authority + offset) + 1);
 
 		char host[256];
 		sscanf(u->authority, "%255[^:]:%hu", host, &u->port);
 		u->host = malloc(strlen(host) + 1);
-		strncpy(u->host, host, strlen(host));
+		strncpy(u->host, host, strlen(host) + 1);
 	}
 	if (strlen(query) > 0) {
 		u->query = malloc(strlen(query) + 1);
-		strncpy(u->query, query, strlen(query));
+		strncpy(u->query, query, strlen(query) + 1);
 	}
 	return 0;
 }

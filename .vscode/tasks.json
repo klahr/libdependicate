@@ -29,6 +29,8 @@
             "args": [
                 "-I",
                 "include",
+                "-I",
+                "src",
                 "tests/*.c",
                 "-g",
                 "-o",

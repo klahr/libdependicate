@@ -4,6 +4,15 @@
 #include <git2.h>
 #include <stdio.h>
 
+pkt_handle_t* Pkt_Init(const char* config_filename) {
+	pkt_handle_t* handle = malloc(sizeof(pkt_handle_t));
+	return handle;
+}
+
+void Pkt_Release(pkt_handle_t* h) {
+	free(h);
+}
+
 int Pkt_Get(const char* repo) {
 	if (repo == NULL) {
 		return -1;
