@@ -12,6 +12,9 @@ namespace pkt {
 		struct {
 			std::string cache;
 		}core;
+	
+	private:
+		void loadDefaults();
 	};
 }
 

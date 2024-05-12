@@ -13,7 +13,7 @@ typedef struct {
 
 }pkt_handle_t;
 
-pkt_handle_t* Pkt_Init(const char* config_filename);
+pkt_handle_t* Pkt_Initialize(const char* config_filename);
 void Pkt_Release(pkt_handle_t* h);
 int Pkt_Get(const char* repo);
 

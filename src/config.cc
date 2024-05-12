@@ -2,17 +2,35 @@
 
 #include "config.h"
 #include "toml.hpp"
+#include "filesystem.h"
+#include <filesystem>
 
 namespace pkt {
 	int Config::load(const char* filename) {
 		if (!filename) {
-			return -1;
+			loadDefaults();
+		} else {
+			try {
+				auto package = toml::parse_file(filename);
+				core.cache = package["core"]["cache"].value_or("s");
+			}catch(toml::parse_error e) {
+				fprintf(stderr, "err: %s", e.description().data());
+				loadDefaults();
+			}
 		}
 
-		auto package = toml::parse_file(filename);
+		Filesystem::expandHomeDir(core.cache);
 
-		core.cache = package["core"]["cache"].value_or("s");
+		if (!std::filesystem::exists(std::filesystem::path(core.cache)) || !std::filesystem::is_directory(core.cache)) {
+			if (!std::filesystem::create_directory(std::filesystem::path(core.cache))) {
+				return -2;
+			}
+		}
 
 		return 0;
+	}
+
+	void Config::loadDefaults() {
+		core.cache = "~/.cache/paket";
 	}
 }

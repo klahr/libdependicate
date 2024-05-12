@@ -21,6 +21,10 @@
 		"variant": "c",
 		"*.inc": "c",
 		"typeindex": "c",
-		"typeinfo": "c"
+		"typeinfo": "c",
+		"atomic": "cpp",
+		"memory_resource": "cpp",
+		"stop_token": "cpp",
+		"string_view": "cpp"
 	}
 }

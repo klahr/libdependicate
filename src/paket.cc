@@ -3,14 +3,33 @@
 #include <paket/paket.h>
 #include <git2.h>
 #include <stdio.h>
+#include "config.h"
+#include "database.h"
+
+pkt::Config* config = nullptr;
+pkt::Database* db = nullptr;
 
 extern "C" {
-	pkt_handle_t* Pkt_Init(const char* config_filename) {
+
+	pkt_handle_t* Pkt_Initialize(const char* config_filename) {
 		pkt_handle_t* handle = (pkt_handle_t*)malloc(sizeof(pkt_handle_t));
+
+		config = new pkt::Config();
+		config->load(config_filename);
+
+		db = new pkt::Database();
+		db->load(config->core.cache);
+
 		return handle;
 	}
 
 	void Pkt_Release(pkt_handle_t* h) {
+		delete db;
+		db = nullptr;
+
+		delete config;
+		config = nullptr;
+
 		free(h);
 	}
 
