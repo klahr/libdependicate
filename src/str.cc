@@ -1,0 +1,29 @@
+#include "str.h"
+#include <sstream>
+
+namespace pkt {
+	size_t String::split(const std::string& str, char delimiter, std::vector<std::string>& result) {
+		std::string token;
+		std::istringstream tokenStream(str);
+		while (std::getline(tokenStream, token, delimiter)) {
+			result.push_back(token);
+		}
+		return result.size();
+	}
+	
+	std::string String::getStringBeforeLast(const std::string& str, char delimeter) {
+		size_t p = str.rfind(delimeter);
+		if (p != std::string::npos) {
+			return str.substr(0, p);
+		}
+		return "";
+	}
+
+	std::string String::getStringAfterLast(const std::string& str, char delimeter) {
+		size_t p = str.rfind(delimeter);
+		if (p != std::string::npos) {
+			return str.substr(p + 1);
+		}
+		return "";
+	}
+}

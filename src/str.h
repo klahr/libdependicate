@@ -1,0 +1,16 @@
+#ifndef STRING_H
+#define STRING_H
+
+#include <string>
+#include <vector>
+
+namespace pkt {
+	class String {
+	public:
+		static size_t split(const std::string& str, char delimiter, std::vector<std::string>& result);
+		static std::string getStringBeforeLast(const std::string& str, char delimeter);
+		static std::string getStringAfterLast(const std::string& str, char delimeter);
+	};
+}
+
+#endif

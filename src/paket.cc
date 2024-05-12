@@ -5,12 +5,13 @@
 #include <stdio.h>
 #include "config.h"
 #include "database.h"
+#include "uri.h"
+#include "gitsource.h"
 
 pkt::Config* config = nullptr;
 pkt::Database* db = nullptr;
 
 extern "C" {
-
 	pkt_handle_t* Pkt_Initialize(const char* config_filename) {
 		pkt_handle_t* handle = (pkt_handle_t*)malloc(sizeof(pkt_handle_t));
 
@@ -18,7 +19,7 @@ extern "C" {
 		config->load(config_filename);
 
 		db = new pkt::Database();
-		db->load(config->core.cache);
+		db->load(config->core.cache.c_str());
 
 		return handle;
 	}
@@ -37,6 +38,11 @@ extern "C" {
 		if (repo == NULL) {
 			return -1;
 		}
+
+		pkt::Uri uri(repo);
+		pkt::ISource* source = new pkt::GitSource();
+		source->get(uri, config->core.cache.c_str());
+		return 0;
 
 		git_libgit2_init();
 

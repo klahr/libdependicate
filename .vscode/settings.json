@@ -25,6 +25,26 @@
 		"atomic": "cpp",
 		"memory_resource": "cpp",
 		"stop_token": "cpp",
-		"string_view": "cpp"
+		"string_view": "cpp",
+		"string": "cpp",
+		"vector": "cpp",
+		"*.ipp": "cpp",
+		"array": "cpp",
+		"bitset": "cpp",
+		"charconv": "cpp",
+		"compare": "cpp",
+		"functional": "cpp",
+		"memory": "cpp",
+		"tuple": "cpp",
+		"future": "cpp",
+		"iomanip": "cpp",
+		"limits": "cpp",
+		"numeric": "cpp",
+		"ranges": "cpp",
+		"sstream": "cpp",
+		"streambuf": "cpp",
+		"utility": "cpp",
+		"valarray": "cpp",
+		"*.rh": "cpp"
 	}
 }
