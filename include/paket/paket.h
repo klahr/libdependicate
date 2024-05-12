@@ -16,6 +16,7 @@ typedef struct {
 pkt_handle_t* Pkt_Initialize(const char* config_filename);
 void Pkt_Release(pkt_handle_t* h);
 int Pkt_Get(const char* repo);
+int Pkt_List();
 
 #ifdef __cplusplus
 }

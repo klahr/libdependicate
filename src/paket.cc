@@ -2,11 +2,13 @@
 
 #include <paket/paket.h>
 #include <git2.h>
+#include <filesystem>
 #include <stdio.h>
 #include "config.h"
 #include "database.h"
 #include "uri.h"
 #include "gitsource.h"
+#include "str.h"
 
 pkt::Config* config = nullptr;
 pkt::Database* db = nullptr;
@@ -58,6 +60,25 @@ extern "C" {
 		git_repository_free(r);
 		git_libgit2_shutdown();
 
+		return 0;
+	}
+
+	void listPackages(const std::filesystem::path& path) {
+		if (std::filesystem::exists(path) && std::filesystem::is_directory(path)) {
+			for (const auto& entry : std::filesystem::directory_iterator(path)) {
+				if (std::filesystem::is_directory(entry.status())) {
+					if (entry.path().filename().string().find('@') == std::string::npos) {
+						listPackages(entry.path());
+					} else {
+						printf("%s\n", pkt::String::getStringRightOf(entry.path(), config->core.cache).c_str());
+					}
+				}
+			}
+		}
+	}
+
+	int Pkt_List() {
+		listDirectories(std::filesystem::path(config->core.cache));
 		return 0;
 	}
 }

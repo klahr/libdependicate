@@ -26,4 +26,12 @@ namespace pkt {
 		}
 		return "";
 	}
+	
+	std::string String::getStringRightOf(const std::string& str, const std::string& subStr) {
+		size_t p = str.find(subStr);
+		if (p != std::string::npos) {
+			return str.substr(0, p) + str.substr(p + subStr.length());
+		}
+		return str;
+	}
 }
