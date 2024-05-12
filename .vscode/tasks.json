@@ -13,8 +13,6 @@
                 "-I",
                 "include",
                 "src/*.cc",
-                "-L./lib",
-                "-lpackage",
                 "-lstdc++",
                 "-lyaml-cpp",
                 "-g",
