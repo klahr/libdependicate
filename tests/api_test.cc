@@ -2,7 +2,8 @@
 
 #include <paket/paket.h>
 #include "testing.h"
-#include "gitsource.h"
+#include "sourcepackage.h"
+#include "dependencyresolver.h"
 #include "uri.h"
 
 TEST(Paket) {
@@ -11,10 +12,10 @@ TEST(Paket) {
 	//Pkt_Get("git://localhost/user/a@1.0.0");
 	//Pkt_List();
 
-	pkt::ISource* str = new pkt::GitSource();
-	str->getSourcePackage(pkt::Uri("git://localhost/user/a"));
-
-	delete str;
+	pkt::DependencyResolver* dr = new pkt::DependencyResolver();
+	std::vector<std::string> deps;
+	deps.push_back("git://localhost/user/a");
+	dr->getGraph(deps);
 
 	Pkt_Release(handle);
 }

@@ -8,6 +8,7 @@
 
 namespace pkt {
 	struct Node;
+	struct SourcePackage;
 
 	class DependencyResolver {
 	public:
@@ -17,7 +18,7 @@ namespace pkt {
 		Node* getGraph(const std::vector<std::string>& repos);
 
 	private:
-		Node* traverse(const std::string& repo);
+		void traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages);
 
 		Node* mRoot;
 	};
