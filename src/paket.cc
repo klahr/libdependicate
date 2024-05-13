@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include <paket/paket.h>
-#include <git2.h>
 #include <filesystem>
 #include <stdio.h>
 #include "config.h"
@@ -45,22 +44,6 @@ extern "C" {
 		pkt::ISource* source = new pkt::GitSource();
 		source->get(uri, config->core.cache.c_str());
 		return 0;
-
-		git_libgit2_init();
-
-		git_repository* r = NULL;
-
-		int err = git_clone(&r, repo, "./repos", NULL);
-		if (err != 0) {
-			const git_error* e = git_error_last();
-			printf("err: %d: %s\n", err, e && e->message ? e->message : "Unknown");
-			return -2;
-		}
-
-		git_repository_free(r);
-		git_libgit2_shutdown();
-
-		return 0;
 	}
 
 	void listPackages(const std::filesystem::path& path) {
@@ -78,7 +61,7 @@ extern "C" {
 	}
 
 	int Pkt_List() {
-		listDirectories(std::filesystem::path(config->core.cache));
+		listPackages(std::filesystem::path(config->core.cache));
 		return 0;
 	}
 }

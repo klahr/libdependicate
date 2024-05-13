@@ -2,6 +2,7 @@
 #define SOURCE_H
 
 namespace pkt {
+	class SourcePackage;
 	class Uri;
 
 	class ISource {
@@ -9,6 +10,7 @@ namespace pkt {
 		virtual ~ISource() {}
 
 		virtual int get(const Uri& path, const char* cacheDir) = 0;
+		virtual SourcePackage* getSourcePackage(const Uri& path) = 0;
 	};
 }
 

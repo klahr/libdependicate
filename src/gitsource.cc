@@ -2,6 +2,9 @@
 #include "uri.h"
 #include "str.h"
 #include "node.h"
+#include "filesystem.h"
+#include "package.h"
+#include "sourcepackage.h"
 #include <git2.h>
 #include <vector>
 #include <filesystem>
@@ -20,7 +23,49 @@ namespace pkt {
 
 		return 0;
 	}
-		
+	
+	int tagCallback(const char* name, git_oid* oid, void* payload) {
+		printf("Tag: %s\n", name);
+		SourcePackage* p = (SourcePackage*)payload;
+		p->tags.push_back(name);
+		return 0;
+	}
+
+	SourcePackage* GitSource::getSourcePackage(const Uri& path) {
+		git_libgit2_init();
+		git_repository* repo = nullptr;
+		int err = 0;
+		std::string tmp = Filesystem::getTemporaryPath("paket");
+
+		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
+		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
+		if ((err = git_clone(&repo, path.getUri().c_str(), tmp.c_str(), &opts))) {
+			handleError(err);
+			return nullptr;
+		}
+
+		std::filesystem::path packagePath = std::filesystem::path(tmp) / "package.yaml";
+		if (!std::filesystem::exists(packagePath)) {
+			fprintf(stderr, "err: missing 'package.yaml'\n");
+			return nullptr;
+		}
+
+		SourcePackage* p = new SourcePackage();
+		if ((err = git_tag_foreach(repo, tagCallback, p))) {
+			handleError(err);
+			return nullptr;
+		}
+
+		ReadPackage(packagePath.string().c_str(), p->package);
+
+		std::filesystem::remove_all(tmp);
+
+		git_repository_free(repo);
+		git_libgit2_shutdown();
+
+		return p;
+	}
+
 	int GitSource::clone(const char* repoPath, const char* cloneDir) const {
 		git_libgit2_init();
 		git_repository* repo = nullptr;
@@ -72,5 +117,10 @@ namespace pkt {
 		git_object_free(tagObj);
 
 		return 0;
+	}
+
+	void GitSource::handleError(int err) const {
+		const git_error *e = git_error_last();
+		fprintf(stderr, "err: %s\n", e->message);
 	}
 }

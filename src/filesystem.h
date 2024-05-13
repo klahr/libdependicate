@@ -9,6 +9,7 @@ namespace pkt {
 	class Filesystem {
 	public:
 		static void expandHomeDir(std::string& path);
+		static std::string getTemporaryPath(const char* prefix);
 	};
 }
 

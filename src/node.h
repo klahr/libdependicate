@@ -9,10 +9,10 @@
 namespace pkt {
 	struct Node {
 		enum class Type {
-			TypeRoot,
-			TypeUsername,
-			TypeProject,
-			TypeVersion
+			Root,
+			Username,
+			Project,
+			Version
 		}type;
 
 		std::string name;

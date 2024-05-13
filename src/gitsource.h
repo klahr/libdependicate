@@ -8,9 +8,13 @@ namespace pkt {
 		: public ISource
 	{
 	private:
-		int get(const Uri& path, const char* cacheDir);
+		// ISource
+		int get(const Uri& path, const char* cacheDir) override;
+		SourcePackage* getSourcePackage(const Uri& path) override;
+
 		int clone(const char* repoPath, const char* cloneDir) const;
 		int checkout(const char* cloneDir, const char* tag) const;
+		void handleError(int err) const;
 	};
 }
 

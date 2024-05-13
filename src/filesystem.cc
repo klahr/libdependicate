@@ -2,6 +2,7 @@
 
 #include "filesystem.h"
 #include <cstdlib>
+#include <filesystem>
 
 namespace pkt {
 	void Filesystem::expandHomeDir(std::string& path) {
@@ -14,5 +15,15 @@ namespace pkt {
 				path.replace(0, 1, userProfile);
 			}
 		}
+	}
+
+	std::string Filesystem::getTemporaryPath(const char* prefix) {
+		auto now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+		std::stringstream time;
+		time << std::put_time(std::localtime(&now), "%Y%m%d-%H%M%S");
+
+		std::filesystem::path tmp = std::filesystem::temp_directory_path() / prefix / time.str();
+
+		return tmp.string();
 	}
 }
