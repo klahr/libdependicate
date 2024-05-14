@@ -13,7 +13,7 @@ namespace pkt {
 			try {
 				auto package = toml::parse_file(filename);
 				core.cache = package["core"]["cache"].value_or("s");
-			}catch(toml::parse_error e) {
+			}catch(const toml::parse_error& e) {
 				fprintf(stderr, "err: %s", e.description().data());
 				loadDefaults();
 			}

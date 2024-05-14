@@ -34,6 +34,7 @@ namespace pkt {
 
 		for (auto p : sourcePackages) {
 			printf("dependency: %s %s\n", p->package.package.c_str(), p->version.str().c_str());
+			delete p;
 		}
 
 		return mRoot;

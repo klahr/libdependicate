@@ -26,7 +26,7 @@ namespace pkt {
 		return 0;
 	}
 	
-	int tagCallback(const char* name, git_oid* oid, void* payload) {
+	int tagCallback(const char* name, git_oid* /*oid*/, void* payload) {
 		SourcePackage* p = (SourcePackage*)payload;
 		Ref ref;
 		ref.value = String::getStringAfterLast(name, '/');

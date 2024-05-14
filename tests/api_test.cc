@@ -16,6 +16,7 @@ TEST(Paket) {
 	std::vector<std::string> deps;
 	deps.push_back("git://localhost/user/a");
 	dr->getGraph(deps);
+	delete dr;
 
 	Pkt_Release(handle);
 }
