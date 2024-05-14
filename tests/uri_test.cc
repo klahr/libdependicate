@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include "uri.h"
-#include "testing.h"
+#include <unit-check/uc.h>
 
 TEST(Uri_Parse) {
 	const char* url = "http://subdomain.example.com:8080/~some/path?param=hello";

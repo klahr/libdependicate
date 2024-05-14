@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include <package.h>
-#include "testing.h"
+#include <unit-check/uc.h>
 
 TEST(Package_Parse) {
 	pkt::Package p;

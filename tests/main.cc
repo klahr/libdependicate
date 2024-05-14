@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#include "testing.h"
+#include <unit-check/uc.h>
 
 int main() {
-	return Pkt_TestingResults();
+	return UC_PrintResults();
 }

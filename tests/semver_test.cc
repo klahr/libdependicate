@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include "semver.h"
-#include "testing.h"
+#include <unit-check/uc.h>
 
 TEST(Semver_Parse) {
 	pkt::Semver s;

@@ -15,6 +15,7 @@
                 "src/*.cc",
                 "-lstdc++",
                 "-lyaml-cpp",
+                "-lgit2",
                 "-g",
                 "-shared",
                 "-fPIC",
@@ -48,7 +49,7 @@
                 "-L",
                 "lib",
                 "-lpaket",
-				"-lgit2"
+                "-lunit-check"
             ],
             "dependsOn": "Build libpaket.so",
             "group": "build",

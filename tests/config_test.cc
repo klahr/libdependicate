@@ -2,8 +2,8 @@
 
 #include "config.h"
 #include "file.h"
-#include "testing.h"
 #include "filesystem.h"
+#include <unit-check/uc.h>
 
 TEST(Config_Parse) {
 	pkt::Config config;

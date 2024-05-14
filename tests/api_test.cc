@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include <paket/paket.h>
-#include "testing.h"
+#include <unit-check/uc.h>
 #include "sourcepackage.h"
 #include "dependencyresolver.h"
 #include "uri.h"
