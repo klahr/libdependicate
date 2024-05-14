@@ -8,6 +8,7 @@
 namespace pkt {
 	class Uri {
 	public:
+		Uri() {}
 		Uri(const char* uri);
 
 		const std::string& getUri() const {

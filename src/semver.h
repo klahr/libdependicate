@@ -4,33 +4,32 @@
 #define PKT_SEMVER_H
 
 #include <string>
+#include "semver.hpp"
+
+namespace semver {
+	class version;
+}
 
 namespace pkt {
 	class Semver {
 	public:
-		explicit Semver(const char* version);
+		enum class RangeOperator {
+			NONE,
+			CARET,
+			TILDE
+		};
 
-		unsigned int getMajor() const {
-			return mMajor;
-		}
+		void set(const char* version);
+		std::string str() const;
+		unsigned short getMajor() const;
+		unsigned short getMinor() const;
+		unsigned short getPatch() const;
 
-		unsigned int getMinor() const {
-			return mMinor;
-		}
-
-		unsigned int getPatch() const {
-			return mPatch;
-		}
-
-		const std::string& getPreRelease() const {
-			return mPreRelease;
-		}
+		bool satisfies(const Semver& version) const;
 
 	private:
-		unsigned int mMajor;
-		unsigned int mMinor;
-		unsigned int mPatch;
-		std::string mPreRelease;
+		std::string mRangeVersion;
+		semver::version mVersion;
 	};
 }
 

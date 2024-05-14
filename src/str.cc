@@ -16,7 +16,7 @@ namespace pkt {
 		if (p != std::string::npos) {
 			return str.substr(0, p);
 		}
-		return "";
+		return str;
 	}
 
 	std::string String::getStringAfterLast(const std::string& str, char delimeter) {
@@ -24,7 +24,7 @@ namespace pkt {
 		if (p != std::string::npos) {
 			return str.substr(p + 1);
 		}
-		return "";
+		return str;
 	}
 	
 	std::string String::getStringRightOf(const std::string& str, const std::string& subStr) {

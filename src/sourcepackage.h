@@ -2,13 +2,18 @@
 #define SOURCE_PACKAGE_H
 
 #include "package.h"
+#include "semver.h"
+#include "ref.h"
+#include "uri.h"
 #include <vector>
 #include <string>
 
 namespace pkt {
 	struct SourcePackage {
+		Uri uri;
 		Package package;
-		std::vector<std::string> tags;
+		Semver version;
+		std::vector<Ref> refs;
 	};
 }
 

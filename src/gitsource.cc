@@ -5,10 +5,12 @@
 #include "filesystem.h"
 #include "package.h"
 #include "sourcepackage.h"
+#include "ref.h"
 #include <git2.h>
 #include <vector>
 #include <filesystem>
 #include <iostream>
+#include <algorithm>
 
 namespace pkt {
 	int GitSource::get(const Uri& path, const char* cacheDir) {
@@ -25,10 +27,17 @@ namespace pkt {
 	}
 	
 	int tagCallback(const char* name, git_oid* oid, void* payload) {
-		printf("Tag: %s\n", name);
 		SourcePackage* p = (SourcePackage*)payload;
-		p->tags.push_back(name);
+		Ref ref;
+		ref.value = String::getStringAfterLast(name, '/');
+		ref.type = Ref::Type::TAG;
+		p->refs.push_back(ref);
+		printf("Tag (%s): %s\n", p->package.package.c_str(), name);
 		return 0;
+	}
+
+	bool compareRefs(const Ref& a, const Ref& b) {
+		return a.value > b.value;
 	}
 
 	SourcePackage* GitSource::getSourcePackage(const Uri& path) {
@@ -36,10 +45,11 @@ namespace pkt {
 		git_repository* repo = nullptr;
 		int err = 0;
 		std::string tmp = Filesystem::getTemporaryPath("paket");
+		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '@');
 
 		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
 		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
-		if ((err = git_clone(&repo, path.getUri().c_str(), tmp.c_str(), &opts))) {
+		if ((err = git_clone(&repo, cloneUrl.c_str(), tmp.c_str(), &opts))) {
 			handleError(err);
 			return nullptr;
 		}
@@ -51,12 +61,19 @@ namespace pkt {
 		}
 
 		SourcePackage* p = new SourcePackage();
+		p->uri = path;
 		if ((err = git_tag_foreach(repo, tagCallback, p))) {
 			handleError(err);
 			return nullptr;
 		}
 
+		std::sort(p->refs.begin(), p->refs.end(), compareRefs);
+
 		ReadPackage(packagePath.string().c_str(), p->package);
+		printf("%s\n", p->package.package.c_str());
+		if (path.getUri().find("@") != std::string::npos) {
+			p->version.set(String::getStringAfterLast(path.getUri(), '@').c_str());
+		}
 
 		std::filesystem::remove_all(tmp);
 
@@ -121,6 +138,6 @@ namespace pkt {
 
 	void GitSource::handleError(int err) const {
 		const git_error *e = git_error_last();
-		fprintf(stderr, "err: %s\n", e->message);
+		fprintf(stderr, "err: (%d) %s\n", err, e->message);
 	}
 }
