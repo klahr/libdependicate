@@ -5,11 +5,27 @@
 #include <sstream>
 
 namespace pkt {
+	Semver::Semver(const char* version) {
+		set(version);
+	}
+
 	void Semver::set(const char* version) {
 		if (version[0] == '~') {
 			mVersion.from_string(version+1);
 			std::stringstream v;
 			v << ">=" << mVersion.major << "." << mVersion.minor << "." << mVersion.patch << " <" << mVersion.major << "." << (mVersion.minor + 1) << ".0";
+			mRangeVersion = v.str();
+		} else if (version[0] == '^') {
+			mVersion.from_string(version+1);
+			std::stringstream v;
+			v << ">=" << mVersion.major << "." << mVersion.minor << "." << mVersion.patch << " <";
+			if (mVersion.major > 0) {
+			 	v << (mVersion.major + 1) << ".0.0";
+			} else if (mVersion.minor > 0) {
+				v << "0." << (mVersion.minor + 1) << ".0";
+			} else {
+				v << "0.0." << (mVersion.patch + 1);
+			}
 			mRangeVersion = v.str();
 		} else {
 			mRangeVersion.clear();

@@ -13,11 +13,8 @@ namespace semver {
 namespace pkt {
 	class Semver {
 	public:
-		enum class RangeOperator {
-			NONE,
-			CARET,
-			TILDE
-		};
+		Semver() {}
+		explicit Semver(const char* version);
 
 		void set(const char* version);
 		std::string str() const;
