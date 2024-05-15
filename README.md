@@ -16,7 +16,16 @@ See [sample/paket.yaml](sample/paket.yaml).
 
 ### Installation
 ```bash
-$ ...
+$ git clone https://git.sr.ht/~klahr/paket
+$ cd paket
+$ mkdir build
+$ cd build
+$ cmake ..
+$ make
+$ sudo make install
+```
+```bash
+$ sudo make uninstall # Uninstall.
 ```
 
 ### Help
@@ -105,15 +114,14 @@ cache = ~/.cache/paket
 ```
 .
 ├─ com.example/
-│  ├─ bunten/
-│  │  └─ 1.0.0/
-│  │     └─ paket.yaml
-│  ├─ buntent-dep/
-│  │  ├─ 1.0.0/
-│  │  │  └─ paket.yaml
-│  │  └─ 1.1.0/
-│  │     └─ paket.yaml
-│  └─ buntent-linux-dep/
+│  ├─ bunten@1.0.0/
+│  │  └─ package.yaml
+│  ├─ buntent-dep@1.0.0/
+│  │  └─ package.yaml
+│  ├─ buntent-dep@1.1.0/
+│  │  └─ package.yaml
+│  └─ buntent-linux-dep@master/
+│     └─ package.yaml
 └─ ...
 ```
 
