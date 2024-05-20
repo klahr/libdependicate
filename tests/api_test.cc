@@ -15,7 +15,7 @@ TEST(Paket) {
 	pkt::DependencyResolver* dr = new pkt::DependencyResolver();
 	std::vector<std::string> deps;
 	deps.push_back("git://localhost/user/a");
-	dr->getGraph(deps);
+	dr->getDependencies(deps, "/tmp/paket");
 	delete dr;
 
 	Pkt_Release(handle);

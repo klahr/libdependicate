@@ -14,14 +14,20 @@
 
 namespace pkt {
 	int GitSource::get(const Uri& path, const char* cacheDir) {
-		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(path.getAuthority());
+		std::string authority = path.getAuthority();
+		authority.erase(std::remove(authority.begin(), authority.end(), '~'), authority.end());
+		authority.erase(std::remove(authority.begin(), authority.end(), '^'), authority.end());
+		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
 
 		if (std::filesystem::exists(cloneDir)) {
 			return -2;
 		}
 
 		clone(String::getStringBeforeLast(path.getUri(), '@').c_str(), cloneDir.c_str());
-		checkout(cloneDir.c_str(), String::getStringAfterLast(path.getUri(), '@').c_str());
+		int result = checkout(cloneDir.c_str(), String::getStringAfterLast(authority, '@').c_str());
+		if (result < 0) {
+			fprintf(stderr, "err: failed to checkout '%s'", path.getUri().c_str());
+		}
 
 		return 0;
 	}

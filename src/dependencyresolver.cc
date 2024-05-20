@@ -1,5 +1,4 @@
 #include "dependencyresolver.h"
-#include "node.h"
 #include "uri.h"
 #include "repo.h"
 #include "gitsource.h"
@@ -8,22 +7,11 @@
 #include <algorithm>
 
 namespace pkt {
-	DependencyResolver::DependencyResolver()
-		: mRoot(new Node())
-	{
-		mRoot->name = "root";
-		mRoot->type = Node::Type::Root;
-	}
-	
-	DependencyResolver::~DependencyResolver() {
-		delete mRoot;
-	}
-
 	bool compareSourcePackages(SourcePackage* a, SourcePackage* b) {
 		return a->package.package > b->package.package;
 	}
 
-	Node* DependencyResolver::getGraph(const std::vector<std::string>& repos) {
+	int DependencyResolver::getDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
 		std::vector<SourcePackage*> sourcePackages;
 		for (auto r : repos) {
 			traverse(r, sourcePackages);
@@ -32,16 +20,23 @@ namespace pkt {
 		std::sort(sourcePackages.begin(), sourcePackages.end(), compareSourcePackages);
 		resolve(sourcePackages);
 
+		ISource* src = new GitSource();
 		for (auto p : sourcePackages) {
-			printf("dependency: %s %s\n", p->package.package.c_str(), p->version.str().c_str());
+			printf("cloning: %s %s\n", p->package.package.c_str(), p->version.str().c_str());
+			int result = src->get(p->uri, cacheDir);
+			if (result < 0) {
+				fprintf(stderr, "err: could not clone '%s'", p->uri.getUri().c_str());	
+			}
 			delete p;
 		}
+		delete src;
+		sourcePackages.clear();
 
-		return mRoot;
+		return 0;
 	}
 	
 	void DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
-		ISource* src = new pkt::GitSource();
+		ISource* src = new GitSource();
 		SourcePackage* p = src->getSourcePackage(Uri(repo.c_str()));
 		sourcePackages.push_back(p);
 		delete src;
