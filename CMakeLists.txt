@@ -1,14 +1,14 @@
 cmake_minimum_required (VERSION 3.15)
 project (paket
 	VERSION
-		0.1.0
+	0.1.0
 	DESCRIPTION
-		"Paket"
+	"Paket"
 	LANGUAGES
-		CXX
+	CXX
 )
 
-add_compile_options(-Wall -Wextra -pedantic -std=c++20)
+add_compile_options(-Wall -Wextra -pedantic -std=c++20 -g)
 
 set(CMAKE_INSTALL_PREFIX /usr CACHE PATH "Install path prefix." FORCE)
 

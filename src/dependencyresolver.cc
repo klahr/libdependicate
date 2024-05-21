@@ -13,7 +13,7 @@ namespace pkt {
 
 	int DependencyResolver::getDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
 		std::vector<SourcePackage*> sourcePackages;
-		for (auto r : repos) {
+		for (const auto& r : repos) {
 			traverse(r, sourcePackages);
 		}
 
@@ -22,10 +22,18 @@ namespace pkt {
 
 		ISource* src = new GitSource();
 		for (auto p : sourcePackages) {
-			printf("cloning: %s %s\n", p->package.package.c_str(), p->version.str().c_str());
+			printf("cloning: '%s %s' to '%s'\n", p->package.package.c_str(), p->version.str().c_str(), cacheDir);
 			int result = src->get(p->uri, cacheDir);
+			switch (result) {
+			case -2:
+				fprintf(stderr, "err: repo already cloned '%s'\n", p->uri.getUri().c_str());
+				break;
+			default:
+				fprintf(stderr, "err: could not clone '%s'\n", p->uri.getUri().c_str());
+				break;
+			}
+
 			if (result < 0) {
-				fprintf(stderr, "err: could not clone '%s'", p->uri.getUri().c_str());	
 			}
 			delete p;
 		}
@@ -34,15 +42,19 @@ namespace pkt {
 
 		return 0;
 	}
-	
+
 	void DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
 		ISource* src = new GitSource();
 		SourcePackage* p = src->getSourcePackage(Uri(repo.c_str()));
-		sourcePackages.push_back(p);
 		delete src;
+		if (p != nullptr) {
+			sourcePackages.push_back(p);
 
-		for (auto d : p->package.dependencies) {
-			traverse(d.source, sourcePackages);
+			for (const auto& d : p->package.dependencies) {
+				traverse(d.source, sourcePackages);
+			}
+		} else {
+			fprintf(stderr, "err: could not get source for repo '%s'\n", repo.c_str());
 		}
 	}
 
@@ -57,7 +69,7 @@ namespace pkt {
 		std::vector<Semver> toResolve;
 		std::string last;
 		SourcePackage* lastSourcePackage = nullptr;
-		for (auto p : sourcePackages) {
+		for (const auto& p : sourcePackages) {
 			if (last != p->package.package) {
 				if (last != "") {
 					printf("resolving: %s\n", lastSourcePackage->package.package.c_str());
@@ -77,10 +89,10 @@ namespace pkt {
 			printf("resolving: %s\n", lastSourcePackage->package.package.c_str());
 			resolveSemver(toResolve, lastSourcePackage->refs);
 		}
-		
+
 		printf("result\n");
 		printf("Will clone the following\n");
-		for (auto r : repos) {
+		for (const auto& r : repos) {
 			printf("%s#%s\n", r.uri.getUri().c_str(), r.ref.c_str());
 		}
 	}
@@ -88,11 +100,11 @@ namespace pkt {
 	Semver DependencyResolver::resolveSemver(const std::vector<Semver>& versions, const std::vector<Ref>& refs) const {
 		Semver v;
 
-		for (auto r : refs) {
+		for (const auto& r : refs) {
 			printf("testing ref: %s\n", r.value.c_str());
 			bool found = true;
 			Semver refVer;
-			for (auto v : versions) {
+			for (const auto& v : versions) {
 				printf("ver: %s\n", v.str().c_str());
 				refVer.set(r.value.c_str());
 				if (v.satisfies(refVer)) {
