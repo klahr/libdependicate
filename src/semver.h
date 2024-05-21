@@ -7,7 +7,7 @@
 #include "semver.hpp"
 
 namespace semver {
-	class version;
+	struct version;
 }
 
 namespace pkt {

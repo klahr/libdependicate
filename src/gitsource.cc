@@ -1,7 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
 #include "gitsource.h"
 #include "uri.h"
 #include "str.h"
-#include "node.h"
 #include "filesystem.h"
 #include "package.h"
 #include "sourcepackage.h"
@@ -9,7 +10,6 @@
 #include <git2.h>
 #include <vector>
 #include <filesystem>
-#include <iostream>
 #include <algorithm>
 
 namespace pkt {

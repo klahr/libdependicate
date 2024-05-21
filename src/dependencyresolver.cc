@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
 #include "dependencyresolver.h"
 #include "uri.h"
 #include "repo.h"

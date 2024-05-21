@@ -2,7 +2,7 @@
 #define SOURCE_H
 
 namespace pkt {
-	class SourcePackage;
+	struct SourcePackage;
 	class Uri;
 
 	class ISource {
