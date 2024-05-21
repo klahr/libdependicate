@@ -22,15 +22,18 @@ namespace pkt {
 		authority.erase(std::remove(authority.begin(), authority.end(), '^'), authority.end());
 		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
 
+		const std::string repo = String::getStringBeforeLast(path.getUri(), '@');
+		const std::string ref = String::getStringAfterLast(authority, '@');
+
 		if (std::filesystem::exists(cloneDir)) {
-			strncpy(last_error, "already installed", sizeof(last_error));
+			fprintf(stdout, "paket: found %s %s\n", repo.c_str(), ref.c_str());
 			return -2;
 		}
 
-		clone(String::getStringBeforeLast(path.getUri(), '@').c_str(), cloneDir.c_str());
-		int result = checkout(cloneDir.c_str(), String::getStringAfterLast(authority, '@').c_str());
+		fprintf(stdout, "paket: downloading %s %s\n", repo.c_str(), ref.c_str());
+		clone(repo.c_str(), cloneDir.c_str());
+		int result = checkout(cloneDir.c_str(), ref.c_str());
 		if (result < 0) {
-			fprintf(stderr, "err: failed to checkout '%s'", path.getUri().c_str());
 			return -3;
 		}
 

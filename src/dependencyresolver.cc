@@ -6,9 +6,12 @@
 #include "gitsource.h"
 #include "str.h"
 #include "sourcepackage.h"
+#include <cstring>
 #include <algorithm>
 
 namespace pkt {
+	extern char last_error[256];
+
 	bool compareSourcePackages(SourcePackage* a, SourcePackage* b) {
 		return a->package.package > b->package.package;
 	}
@@ -24,14 +27,13 @@ namespace pkt {
 
 		ISource* src = new GitSource();
 		for (auto p : sourcePackages) {
-			printf("cloning: '%s %s' to '%s'\n", p->package.package.c_str(), p->version.str().c_str(), cacheDir);
 			int result = src->install(p->uri, cacheDir);
 			switch (result) {
 			case -2:
-				fprintf(stderr, "err: repo already cloned '%s'\n", p->uri.getUri().c_str());
 				break;
+			case -3:
+				snprintf(last_error, sizeof(last_error), "could not clone `%s`", p->uri.getUri().c_str());
 			default:
-				fprintf(stderr, "err: could not clone '%s'\n", p->uri.getUri().c_str());
 				break;
 			}
 

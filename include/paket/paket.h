@@ -10,7 +10,6 @@ extern "C" {
 #endif
 
 typedef struct {
-
 }pkt_handle_t;
 
 pkt_handle_t* Pkt_Initialize(const char* config_filename);
@@ -24,4 +23,3 @@ const char* Pkt_LastError();
 #endif
 
 #endif
-
