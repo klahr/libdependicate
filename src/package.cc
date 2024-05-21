@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include "package.h"
+#include "error.h"
 #include <yaml-cpp/yaml.h>
 
 #define PKT_READ_STRING_VALUE(key) if (package[#key]) { p.key = package[#key].as<std::string>(); }
@@ -121,6 +122,6 @@ namespace pkt {
 			}	
 		}
 
-		return 0;
+		return Error::NoError;
 	}
 }

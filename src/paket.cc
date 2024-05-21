@@ -73,7 +73,7 @@ extern "C" {
 
 	int Pkt_List() {
 		listPackages(std::filesystem::path(config->core.cache));
-		return 0;
+		return pkt::Error::NoError;
 	}
 
 	const char* Pkt_LastError() {

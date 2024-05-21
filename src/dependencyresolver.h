@@ -16,7 +16,7 @@ namespace pkt {
 		int installDependencies(const std::vector<std::string>& repos, const char* cacheDir);
 
 	private:
-		void traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages);
+		int traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages);
 		void resolve(const std::vector<SourcePackage*>& sourcePackages) const;
 		Semver resolveSemver(const std::vector<Semver>& versions, const std::vector<Ref>& refs) const;
 	};

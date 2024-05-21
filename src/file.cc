@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include "file.h"
+#include "error.h"
 #include <cstring>
 #include <cstdio>
 
@@ -43,6 +44,6 @@ namespace pkt {
 		}
 		fclose(file);
 
-		return 0;
+		return Error::NoError;
 	}
 }

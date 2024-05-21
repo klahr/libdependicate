@@ -6,6 +6,7 @@
 #include "gitsource.h"
 #include "str.h"
 #include "sourcepackage.h"
+#include "error.h"
 #include <cstring>
 #include <algorithm>
 
@@ -19,35 +20,56 @@ namespace pkt {
 	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
 		std::vector<SourcePackage*> sourcePackages;
 		for (const auto& r : repos) {
-			traverse(r, sourcePackages);
+			int result = traverse(r, sourcePackages);
+			switch (result) {
+				case -4:
+					snprintf(last_error, sizeof(last_error), "a version is required `%s`", r.c_str());
+				return result;
+				default:
+				break;
+			}
 		}
 
 		std::sort(sourcePackages.begin(), sourcePackages.end(), compareSourcePackages);
 		resolve(sourcePackages);
 
 		ISource* src = new GitSource();
-		for (auto p : sourcePackages) {
-			int result = src->install(p->uri, cacheDir);
+		bool done = false;
+		int result = 0;
+		for (const auto& p : sourcePackages) {
+			result = src->install(p->uri, cacheDir);
 			switch (result) {
 			case -2:
 				break;
 			case -3:
 				snprintf(last_error, sizeof(last_error), "could not clone `%s`", p->uri.getUri().c_str());
+				break;
+			case -4:
+				snprintf(last_error, sizeof(last_error), "a version is required `%s`", p->uri.getUri().c_str());
+				done = true;
 			default:
 				break;
 			}
 
-			if (result < 0) {
+			if (done) {
+				break;
 			}
-			delete p;
 		}
-		delete src;
+
+		for (unsigned int i = 0; i < sourcePackages.size(); ++i) {
+			delete sourcePackages[i];
+		}
 		sourcePackages.clear();
 
-		return 0;
+		delete src;
+
+		return result;
 	}
 
-	void DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
+	int DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
+		if (repo.find("@") == std::string::npos) {
+			return -4;
+		}
 		ISource* src = new GitSource();
 		SourcePackage* p = src->getSourcePackage(Uri(repo.c_str()));
 		delete src;
@@ -55,11 +77,15 @@ namespace pkt {
 			sourcePackages.push_back(p);
 
 			for (const auto& d : p->package.dependencies) {
-				traverse(d.source, sourcePackages);
+				int result = traverse(d.source, sourcePackages);
+				if (result != 0) {
+					return result;
+				}
 			}
 		} else {
 			fprintf(stderr, "err: could not get source for repo '%s'\n", repo.c_str());
 		}
+		return Error::NoError;
 	}
 
 	void DependencyResolver::resolve(const std::vector<SourcePackage*>& sourcePackages) const {

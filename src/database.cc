@@ -2,6 +2,7 @@
 
 #include "database.h"
 #include "node.h"
+#include "error.h"
 
 namespace pkt {
 	Database::Database()
@@ -13,11 +14,11 @@ namespace pkt {
 	}
 
 	int Database::load(const char* /*path*/) {
-		return 0;
+		return Error::NoError;
 	}
 	
 	int Database::insert(const Uri& /*path*/) {
-		return 0;
+		return Error::NoError;
 	}
 
 	bool Database::exists(const Uri& /*path*/) {

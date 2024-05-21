@@ -2,6 +2,7 @@
 
 #include "config.h"
 #include "toml.hpp"
+#include "error.h"
 #include "filesystem.h"
 #include <filesystem>
 
@@ -27,7 +28,7 @@ namespace pkt {
 			}
 		}
 
-		return 0;
+		return Error::NoError;
 	}
 
 	void Config::loadDefaults() {

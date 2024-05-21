@@ -7,6 +7,7 @@
 #include "package.h"
 #include "sourcepackage.h"
 #include "ref.h"
+#include "error.h"
 #include <git2.h>
 #include <cstring>
 #include <vector>
@@ -21,6 +22,10 @@ namespace pkt {
 		authority.erase(std::remove(authority.begin(), authority.end(), '~'), authority.end());
 		authority.erase(std::remove(authority.begin(), authority.end(), '^'), authority.end());
 		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
+
+		if (path.getUri().find("@") == std::string::npos) {
+			return -2;
+		}
 
 		const std::string repo = String::getStringBeforeLast(path.getUri(), '@');
 		const std::string ref = String::getStringAfterLast(authority, '@');
@@ -37,7 +42,7 @@ namespace pkt {
 			return -3;
 		}
 
-		return 0;
+		return Error::NoError;
 	}
 	
 	int tagCallback(const char* name, git_oid* /*oid*/, void* payload) {
@@ -47,7 +52,7 @@ namespace pkt {
 		ref.type = Ref::Type::TAG;
 		p->refs.push_back(ref);
 		printf("Tag (%s): %s\n", p->package.package.c_str(), name);
-		return 0;
+		return Error::NoError;
 	}
 
 	bool compareRefs(const Ref& a, const Ref& b) {
@@ -111,7 +116,7 @@ namespace pkt {
 		git_repository_free(repo);
 		git_libgit2_shutdown();
 
-		return 0;
+		return Error::NoError;
 	}
 
 	int GitSource::checkout(const char* cloneDir, const char* tag) const {
@@ -147,7 +152,7 @@ namespace pkt {
 
 		git_object_free(tagObj);
 
-		return 0;
+		return Error::NoError;
 	}
 
 	void GitSource::handleError(int err) const {
