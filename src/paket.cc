@@ -24,7 +24,13 @@ extern "C" {
 		pkt_handle_t* handle = (pkt_handle_t*)malloc(sizeof(pkt_handle_t));
 
 		config = new pkt::Config();
-		config->load(config_filename);
+		switch (config->load(config_filename)) {
+			case pkt::Error::CreateDirectory:
+				snprintf(pkt::last_error, sizeof(pkt::last_error), "could not create cache directory");
+			break;
+			default:
+			break;
+		}
 
 		db = new pkt::Database();
 		db->load(config->core.cache.c_str());
@@ -44,7 +50,7 @@ extern "C" {
 
 	int Pkt_Install(const char* repos) {
 		if (repos == NULL) {
-			return -1;
+			return pkt::Error::NoRepos;
 		}
 
 		std::vector<std::string> reposToClone;

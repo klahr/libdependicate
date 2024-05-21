@@ -24,7 +24,7 @@ namespace pkt {
 
 		if (!std::filesystem::exists(std::filesystem::path(core.cache)) || !std::filesystem::is_directory(core.cache)) {
 			if (!std::filesystem::create_directory(std::filesystem::path(core.cache))) {
-				return -2;
+				return Error::CreateDirectory;
 			}
 		}
 

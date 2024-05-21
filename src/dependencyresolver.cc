@@ -22,7 +22,7 @@ namespace pkt {
 		for (const auto& r : repos) {
 			int result = traverse(r, sourcePackages);
 			switch (result) {
-				case -4:
+				case Error::MissingVersion:
 					snprintf(last_error, sizeof(last_error), "a version is required `%s`", r.c_str());
 				return result;
 				default:
@@ -39,12 +39,9 @@ namespace pkt {
 		for (const auto& p : sourcePackages) {
 			result = src->install(p->uri, cacheDir);
 			switch (result) {
-			case -2:
+			case Error::PackageExists:
 				break;
-			case -3:
-				snprintf(last_error, sizeof(last_error), "could not clone `%s`", p->uri.getUri().c_str());
-				break;
-			case -4:
+			case Error::MissingVersion:
 				snprintf(last_error, sizeof(last_error), "a version is required `%s`", p->uri.getUri().c_str());
 				done = true;
 			default:
@@ -68,7 +65,7 @@ namespace pkt {
 
 	int DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
 		if (repo.find("@") == std::string::npos) {
-			return -4;
+			return Error::MissingVersion;
 		}
 		ISource* src = new GitSource();
 		SourcePackage* p = src->getSourcePackage(Uri(repo.c_str()));

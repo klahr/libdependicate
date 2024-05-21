@@ -24,7 +24,7 @@ namespace pkt {
 		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
 
 		if (path.getUri().find("@") == std::string::npos) {
-			return -2;
+			return Error::MissingVersion;
 		}
 
 		const std::string repo = String::getStringBeforeLast(path.getUri(), '@');
@@ -32,7 +32,7 @@ namespace pkt {
 
 		if (std::filesystem::exists(cloneDir)) {
 			fprintf(stdout, "paket: found %s %s\n", repo.c_str(), ref.c_str());
-			return -2;
+			return Error::PackageExists;
 		}
 
 		fprintf(stdout, "paket: downloading %s %s\n", repo.c_str(), ref.c_str());
@@ -124,14 +124,14 @@ namespace pkt {
 		git_repository* repo = nullptr;
 		
 		if (git_repository_open(&repo, cloneDir)) {
-			return -2;
+			return Error::OpenRepository;
 		}
 
 		git_object* tagObj = nullptr;
 		if (git_revparse_single(&tagObj, repo, ("refs/tags/" + std::string(tag)).c_str())) {
 			git_repository_free(repo);
 			git_libgit2_shutdown();
-			return -3;
+			return Error::RevParseSingle;
 		}
 
 		git_checkout_options checkout_opts = GIT_CHECKOUT_OPTIONS_INIT;
@@ -140,14 +140,14 @@ namespace pkt {
 			git_object_free(tagObj);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
-			return -4;
+			return Error::Checkout;
 		}
 
 		if (git_repository_set_head_detached(repo, git_object_id(tagObj))) {
 			git_object_free(tagObj);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
-			return -5;
+			return Error::SetHeadDetached;
 		}
 
 		git_object_free(tagObj);
