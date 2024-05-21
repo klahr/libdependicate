@@ -13,7 +13,7 @@ namespace pkt {
 
 	class DependencyResolver {
 	public:
-		int getDependencies(const std::vector<std::string>& repos, const char* cacheDir);
+		int installDependencies(const std::vector<std::string>& repos, const char* cacheDir);
 
 	private:
 		void traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages);

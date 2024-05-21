@@ -4,7 +4,7 @@ DEPS        = $(wildcard include/*.h)
 HEADER_DIR  = /usr/include
 INCLUDE     = -I./include
 INSTALL_DIR = /usr/lib
-LDFLAGS     = -shared
+LDFLAGS     = -shared -lgit2 -lyaml-cpp
 OBJ         = $(SRC:$(SRC_DIR)/%.cc=$(OBJ_DIR)/%.o)
 OBJ_DIR     = obj
 OUT         = libpaket.so

@@ -9,7 +9,7 @@ namespace pkt {
 	{
 	private:
 		// ISource
-		int get(const Uri& path, const char* cacheDir) override;
+		int install(const Uri& path, const char* cacheDir) override;
 		SourcePackage* getSourcePackage(const Uri& path) override;
 
 		int clone(const char* repoPath, const char* cloneDir) const;

@@ -13,7 +13,7 @@ namespace pkt {
 		return a->package.package > b->package.package;
 	}
 
-	int DependencyResolver::getDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
+	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
 		std::vector<SourcePackage*> sourcePackages;
 		for (const auto& r : repos) {
 			traverse(r, sourcePackages);
@@ -25,7 +25,7 @@ namespace pkt {
 		ISource* src = new GitSource();
 		for (auto p : sourcePackages) {
 			printf("cloning: '%s %s' to '%s'\n", p->package.package.c_str(), p->version.str().c_str(), cacheDir);
-			int result = src->get(p->uri, cacheDir);
+			int result = src->install(p->uri, cacheDir);
 			switch (result) {
 			case -2:
 				fprintf(stderr, "err: repo already cloned '%s'\n", p->uri.getUri().c_str());

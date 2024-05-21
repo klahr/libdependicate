@@ -8,18 +8,22 @@
 #include "sourcepackage.h"
 #include "ref.h"
 #include <git2.h>
+#include <cstring>
 #include <vector>
 #include <filesystem>
 #include <algorithm>
 
 namespace pkt {
-	int GitSource::get(const Uri& path, const char* cacheDir) {
+	extern char last_error[256];
+
+	int GitSource::install(const Uri& path, const char* cacheDir) {
 		std::string authority = path.getAuthority();
 		authority.erase(std::remove(authority.begin(), authority.end(), '~'), authority.end());
 		authority.erase(std::remove(authority.begin(), authority.end(), '^'), authority.end());
 		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
 
 		if (std::filesystem::exists(cloneDir)) {
+			strncpy(last_error, "already installed", sizeof(last_error));
 			return -2;
 		}
 
@@ -27,6 +31,7 @@ namespace pkt {
 		int result = checkout(cloneDir.c_str(), String::getStringAfterLast(authority, '@').c_str());
 		if (result < 0) {
 			fprintf(stderr, "err: failed to checkout '%s'", path.getUri().c_str());
+			return -3;
 		}
 
 		return 0;

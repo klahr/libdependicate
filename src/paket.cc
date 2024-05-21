@@ -3,14 +3,21 @@
 #include <paket/paket.h>
 #include <filesystem>
 #include <stdio.h>
+#include <vector>
 #include "config.h"
 #include "database.h"
 #include "uri.h"
 #include "gitsource.h"
+#include "dependencyresolver.h"
 #include "str.h"
+#include "error.h"
 
 pkt::Config* config = nullptr;
 pkt::Database* db = nullptr;
+
+namespace pkt {
+	extern char last_error[256];
+}
 
 extern "C" {
 	pkt_handle_t* Pkt_Initialize(const char* config_filename) {
@@ -35,15 +42,19 @@ extern "C" {
 		free(h);
 	}
 
-	int Pkt_Get(const char* repo) {
-		if (repo == NULL) {
+	int Pkt_Install(const char* repos) {
+		if (repos == NULL) {
 			return -1;
 		}
 
-		pkt::Uri uri(repo);
-		pkt::ISource* source = new pkt::GitSource();
-		source->get(uri, config->core.cache.c_str());
-		return 0;
+		std::vector<std::string> reposToClone;
+		pkt::String::split(repos, ',', reposToClone);
+	
+		pkt::DependencyResolver* dr = new pkt::DependencyResolver();
+		int result = dr->installDependencies(reposToClone, config->core.cache.c_str());
+		delete dr;
+
+		return result;
 	}
 
 	void listPackages(const std::filesystem::path& path) {
@@ -63,5 +74,9 @@ extern "C" {
 	int Pkt_List() {
 		listPackages(std::filesystem::path(config->core.cache));
 		return 0;
+	}
+
+	const char* Pkt_LastError() {
+		return pkt::last_error;
 	}
 }
