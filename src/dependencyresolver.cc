@@ -44,6 +44,7 @@ namespace pkt {
 			result = src->install(p->uri, cacheDir);
 			switch (result) {
 			case ErrorCode::PackageExists:
+				result = ErrorCode::NoError;
 				break;
 			case ErrorCode::MissingVersion:
 				snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", p->uri.getUri().c_str());

@@ -14,6 +14,7 @@ typedef struct {
 
 pkt_handle_t* Pkt_Initialize(const char* config_filename);
 void Pkt_Release(pkt_handle_t* h);
+int Pkt_Init(const char* package_name);
 int Pkt_Install(const char* repos);
 int Pkt_List();
 const char* Pkt_LastError();

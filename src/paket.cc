@@ -4,6 +4,7 @@
 #include <filesystem>
 #include <stdio.h>
 #include <vector>
+#include <fstream>
 #include "config.h"
 #include "database.h"
 #include "uri.h"
@@ -42,6 +43,24 @@ extern "C" {
 		config = nullptr;
 
 		free(h);
+	}
+
+	int Pkt_Init(const char* package_name) {
+		if (std::filesystem::exists("package.yaml")) {
+			return pkt::ErrorCode::FileExists;
+		}
+		
+		std::ofstream file("package.yaml");
+		if (!file) {
+			return pkt::ErrorCode::CreateFile;
+		}
+
+		file << "package: " << package_name << std::endl;
+		file << "version: 0.1.0";
+
+		file.close();
+
+		return pkt::ErrorCode::NoError;
 	}
 
 	int Pkt_Install(const char* repos) {

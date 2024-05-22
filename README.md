@@ -48,13 +48,13 @@ COMMANDS:
 ```
 ### Add
 ```bash
-$ paket add https://git.sr.ht/~klahr/bunten@1.0.0
+$ paket add https://git.sr.ht/~klahr/bunten#1.0.0
 added com.example.bunten-dep 1.0.0
 ```
 
 ### Get
 ```bash
-$ paket get https://git.sr.ht/~klahr/bunten-dep@1.0.0
+$ paket get https://git.sr.ht/~klahr/bunten-dep#1.0.0
 got com.example.bunten-dep 1.0.0
 ```
 
@@ -70,7 +70,7 @@ dependency https://git.sr.ht/~klahr/bunten-dep 1.0.0
 
 ### Init
 ```bash
-$ paket init --package com.example.bunten
+$ paket init com.example.bunten
 ```
 
 ### Remove
@@ -114,13 +114,13 @@ cache = ~/.cache/paket
 ```
 .
 ├─ com.example/
-│  ├─ bunten@1.0.0/
+│  ├─ bunten#1.0.0/
 │  │  └─ package.yaml
-│  ├─ buntent-dep@1.0.0/
+│  ├─ buntent-dep#1.0.0/
 │  │  └─ package.yaml
-│  ├─ buntent-dep@1.1.0/
+│  ├─ buntent-dep#1.1.0/
 │  │  └─ package.yaml
-│  └─ buntent-linux-dep@master/
+│  └─ buntent-linux-dep#master/
 │     └─ package.yaml
 └─ ...
 ```

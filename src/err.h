@@ -23,6 +23,8 @@ namespace pkt {
 		ReadFile = -12,
 		Clone = -13,
 		PackageNotFound = -14,
+		FileExists = -15,
+		CreateFile = -16,
 	};
 }
 
