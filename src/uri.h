@@ -9,7 +9,7 @@ namespace pkt {
 	class Uri {
 	public:
 		Uri() {}
-		Uri(const char* uri);
+		Uri(const std::string& uri);
 
 		const std::string& getUri() const {
 			return mUri;
@@ -22,6 +22,10 @@ namespace pkt {
 		const std::string& getAuthority() const {
 			return mAuthority;
 		}
+
+		const std::string& getPath() const {
+			return mPath;
+		}
 		
 		const std::string& getHost() const {
 			return mHost;
@@ -29,6 +33,10 @@ namespace pkt {
 
 		const std::string& getQuery() const {
 			return mQuery;
+		}
+
+		const std::string& getFragment() const {
+			return mFragment;
 		}
 
 		unsigned short getPort() const {
@@ -39,8 +47,10 @@ namespace pkt {
 		std::string mUri;
 		std::string mScheme;
 		std::string mAuthority;
+		std::string mPath;
 		std::string mHost;
 		std::string mQuery;
+		std::string mFragment;
 		unsigned short mPort;
 	};
 }

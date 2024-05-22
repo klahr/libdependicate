@@ -69,7 +69,7 @@ namespace pkt {
 	}
 
 	int DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
-		if (repo.find("@") == std::string::npos) {
+		if (repo.find("#") == std::string::npos) {
 			return ErrorCode::MissingVersion;
 		}
 		ISource* src = new GitSource();
@@ -108,7 +108,7 @@ namespace pkt {
 					Semver v = resolveSemver(toResolve, lastSourcePackage->refs);
 					Repo r;
 					r.ref = v.str();
-					r.uri = Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '@').c_str());
+					r.uri = Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#').c_str());
 					repos.push_back(r);
 				}
 				last = p->package.package;

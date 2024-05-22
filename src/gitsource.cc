@@ -16,17 +16,16 @@
 
 namespace pkt {
 	int GitSource::install(const Uri& path, const char* cacheDir) {
-		std::string authority = path.getAuthority();
-		authority.erase(std::remove(authority.begin(), authority.end(), '~'), authority.end());
-		authority.erase(std::remove(authority.begin(), authority.end(), '^'), authority.end());
-		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
+		std::string ref = path.getFragment();
+		ref.erase(std::remove(ref.begin(), ref.end(), '~'), ref.end());
+		ref.erase(std::remove(ref.begin(), ref.end(), '^'), ref.end());
+		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / path.getHost() / (path.getPath().substr(1) + "#" + ref);
 
-		if (path.getUri().find("@") == std::string::npos) {
+		if (ref == "") {
 			return ErrorCode::MissingVersion;
 		}
 
-		const std::string repo = String::getStringBeforeLast(path.getUri(), '@');
-		const std::string ref = String::getStringAfterLast(authority, '@');
+		const std::string repo = String::getStringBeforeLast(path.getUri(), '#');
 
 		if (std::filesystem::exists(cloneDir)) {
 			fprintf(stdout, "paket: found %s %s\n", repo.c_str(), ref.c_str());
@@ -62,7 +61,7 @@ namespace pkt {
 		git_repository* repo = nullptr;
 		int err = 0;
 		std::string tmp = Filesystem::getTemporaryPath("paket");
-		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '@');
+		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
 		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
 		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
@@ -97,8 +96,8 @@ namespace pkt {
 
 		ReadPackage(packagePath.string().c_str(), p->package);
 		printf("%s\n", p->package.package.c_str());
-		if (path.getUri().find("@") != std::string::npos) {
-			p->version.set(String::getStringAfterLast(path.getUri(), '@').c_str());
+		if (path.getUri().find("#") != std::string::npos) {
+			p->version.set(path.getFragment().c_str());
 		}
 
 		std::filesystem::remove_all(tmp);

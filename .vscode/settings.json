@@ -99,6 +99,7 @@
 		"stdfloat": "cpp",
 		"text_encoding": "cpp",
 		"thread": "cpp",
-		"filesystem": "cpp"
+		"filesystem": "cpp",
+		"regex": "cpp"
 	}
 }

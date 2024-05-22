@@ -10,7 +10,7 @@
 TEST(Paket) {
 	pkt_handle_t* handle = Pkt_Initialize("samples/config");
 
-	int result = Pkt_Install("git://localhost/user/a@1.0.0");
+	int result = Pkt_Install("git://localhost/user/library-h#2.1.1");
 	if (result != pkt::ErrorCode::NoError) {
 		printf("%s\n", Pkt_LastError());
 	}

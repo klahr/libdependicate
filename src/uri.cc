@@ -2,35 +2,27 @@
 
 #include "uri.h"
 #include <cstring>
+#include <regex>
 
 namespace pkt {
-	Uri::Uri(const char* uri) {
-		char scheme[32] = {0};
-		char authority[256] = {0};
-		char query[256] = {0};
-		sscanf(uri, "%31[^:]:%254[^?#]?%254[^\n]", scheme, authority, query);
-		mUri.assign(uri);
-		if (strlen(scheme) > 0) {
-			mScheme.assign(scheme);
-		}
-		if (strlen(authority) > 0) {
-			char offset = 0;
-			size_t length = strlen(authority);
-			for (size_t i = 0; i < length; ++i) {
-				if (authority[i] == '/') {
-					++offset;
-				} else {
-					break;
-				}
-			}
-			mAuthority.assign(authority + offset);
+	Uri::Uri(const std::string& uri) {
+		std::regex uriRegex(R"(^([^:/?#]+)://([^/?#]*)([^?#]*)(\?([^#]*))?(#(.*))?$)");
+		std::smatch match;
 
-			char host[256];
-			sscanf(mAuthority.c_str(), "%255[^:]:%hu", host, &mPort);
-			mHost.assign(host);
-		}
-		if (strlen(query) > 0) {
-			mQuery.assign(query);
+		if (std::regex_match(uri, match, uriRegex)) {
+			mUri = uri;
+			mScheme = match[1].str();
+			mAuthority = match[2].str();
+			mPath = match[3].str();
+			mQuery = match[5].matched ? match[5].str() : "";
+			mFragment = match[7].matched ? match[7].str() : "";
+
+			std::regex authorityRegex(R"(^([^:]*)(?::(\d+))?$)");
+			std::smatch authorityMatch;
+			if (std::regex_match(mAuthority, authorityMatch, authorityRegex)) {
+				mHost = authorityMatch[1].str();
+				mPort = authorityMatch[2].matched ? std::stoi(authorityMatch[2].str()) : 0;
+			}
 		}
 	}
 }

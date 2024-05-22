@@ -63,7 +63,7 @@ extern "C" {
 		if (std::filesystem::exists(path) && std::filesystem::is_directory(path)) {
 			for (const auto& entry : std::filesystem::directory_iterator(path)) {
 				if (std::filesystem::is_directory(entry.status())) {
-					if (entry.path().filename().string().find('@') == std::string::npos) {
+					if (entry.path().filename().string().find('#') == std::string::npos) {
 						listPackages(entry.path());
 					} else {
 						printf("%s\n", pkt::String::getStringRightOf(entry.path(), config->core.cache).c_str());
