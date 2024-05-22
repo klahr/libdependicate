@@ -55,8 +55,14 @@ extern "C" {
 			return pkt::ErrorCode::CreateFile;
 		}
 
+		file << "name: My Package" << std::endl;
+		file << "description: This is my package" << std::endl;
 		file << "package: " << package_name << std::endl;
-		file << "version: 0.1.0";
+		file << "version: 0.1.0" << std::endl;
+		file << "authors:" << std::endl;
+		file << "  - name: John Doe" << std::endl;
+		file << "    email: john.doe@example.com" << std::endl;
+		file << "license: NOASSERTION";
 
 		file.close();
 
