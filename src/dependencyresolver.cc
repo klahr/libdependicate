@@ -75,7 +75,7 @@ namespace pkt {
 
 			for (const auto& d : p->package.dependencies) {
 				int result = traverse(d.source, sourcePackages);
-				if (result != 0) {
+				if (result != Error::NoError) {
 					return result;
 				}
 			}

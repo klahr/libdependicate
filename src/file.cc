@@ -17,12 +17,12 @@ namespace pkt {
 
 	int File::load(const char* filename) {
 		if  (!filename) {
-			return -1;
+			return Error::BadArgs;
 		}
 
 		FILE* file = fopen(filename, "rb");
 		if (file == NULL) {
-			return -2;
+			return Error::FileNotFound;
 		}
 
 		fseek(file, 0, SEEK_END);
@@ -32,7 +32,7 @@ namespace pkt {
 		mContent = new char[mLength+1];
 		if (mContent == nullptr) {
 			fclose(file);
-			return -3;
+			return Error::Alloc;
 		}
 		memset(mContent, 0, mLength + 1);
 
@@ -40,7 +40,7 @@ namespace pkt {
 		if (bytes_read < mLength) {
 			delete[] mContent;
 			fclose(file);
-			return -4;
+			return Error::ReadFile;
 		}
 		fclose(file);
 

@@ -39,7 +39,7 @@ namespace pkt {
 		clone(repo.c_str(), cloneDir.c_str());
 		int result = checkout(cloneDir.c_str(), ref.c_str());
 		if (result < 0) {
-			return -3;
+			return result;
 		}
 
 		return Error::NoError;
@@ -109,8 +109,8 @@ namespace pkt {
 		int err = git_clone(&repo, repoPath, cloneDir, nullptr);
 		if (err != 0) {
 			const git_error* e = git_error_last();
-			fprintf(stderr, "err: %d: %s\n", err, e && e->message ? e->message : "Unknown");
-			return -2;
+			handleError(err);
+			return Error::Clone;
 		}
 
 		git_repository_free(repo);
@@ -156,7 +156,7 @@ namespace pkt {
 	}
 
 	void GitSource::handleError(int err) const {
-		const git_error *e = git_error_last();
-		fprintf(stderr, "err: (%d) %s\n", err, e->message);
+		const git_error* e = git_error_last();
+		snprintf(last_error, sizeof(last_error), "(%d) %s", err, e->message);
 	}
 }

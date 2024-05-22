@@ -12,6 +12,11 @@ namespace pkt {
 		RevParseSingle = -6,
 		Checkout = -7,
 		SetHeadDetached = -8,
+		FileNotFound = -9,
+		Alloc = -10,
+		BadArgs = -11,
+		ReadFile = -12,
+		Clone = -13,
 	};
 }
 
