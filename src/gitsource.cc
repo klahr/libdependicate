@@ -8,6 +8,7 @@
 #include "sourcepackage.h"
 #include "ref.h"
 #include "err.h"
+#include "logging.h"
 #include <git2.h>
 #include <cstring>
 #include <vector>
@@ -48,7 +49,9 @@ namespace pkt {
 		ref.value = String::getStringAfterLast(name, '/');
 		ref.type = Ref::Type::TAG;
 		p->refs.push_back(ref);
-		printf("Tag (%s): %s\n", p->package.package.c_str(), name);
+		if (Logging::verbose) {
+			printf("debug: ref: %s\n", name);
+		}
 		return ErrorCode::NoError;
 	}
 
@@ -82,6 +85,9 @@ namespace pkt {
 			return nullptr;
 		}
 
+		if (Logging::verbose) {
+			printf("debug: getting refs for `%s`\n", cloneUrl.c_str());
+		}
 		SourcePackage* p = new SourcePackage();
 		p->uri = path;
 		if ((err = git_tag_foreach(repo, tagCallback, p))) {
@@ -95,7 +101,6 @@ namespace pkt {
 		std::sort(p->refs.begin(), p->refs.end(), compareRefs);
 
 		ReadPackage(packagePath.string().c_str(), p->package);
-		printf("%s\n", p->package.package.c_str());
 		if (path.getUri().find("#") != std::string::npos) {
 			p->version.set(path.getFragment().c_str());
 		}
@@ -107,9 +112,15 @@ namespace pkt {
 
 		bool hasRef = false;
 		for (const auto& p : p->refs) {
-			if (p.value == path.getFragment()) {
+			std::string version = path.getFragment();
+			if (!version.empty()) {
+				if (version.starts_with("~") || version.starts_with("^")) {
+					version = version.substr(1);
+				}
+			}
+			if (p.value == version) {
 				hasRef = true;
-				break;
+				//break;
 			}
 		}
 

@@ -17,7 +17,7 @@ namespace pkt {
 
 	private:
 		int traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages);
-		void resolve(const std::vector<SourcePackage*>& sourcePackages) const;
+		int resolve(const std::vector<SourcePackage*>& sourcePackages, const char* cacheDir) const;
 		Semver resolveSemver(const std::vector<Semver>& versions, const std::vector<Ref>& refs) const;
 	};
 }

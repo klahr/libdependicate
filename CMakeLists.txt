@@ -20,6 +20,7 @@ add_library(${PROJECT_NAME} SHARED
 	src/file.cc
 	src/filesystem.cc
 	src/gitsource.cc
+	src/logging.cc
 	src/package.cc
 	src/paket.cc
 	src/semver.cc

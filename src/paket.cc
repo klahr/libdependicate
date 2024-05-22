@@ -7,6 +7,7 @@
 #include <fstream>
 #include <cstring>
 #include "config.h"
+#include "logging.h"
 #include "database.h"
 #include "uri.h"
 #include "gitsource.h"
@@ -115,5 +116,9 @@ extern "C" {
 
 	const char* Pkt_LastError() {
 		return pkt::Error::last;
+	}
+
+	void Pkt_SetVerboseLogging(int enabled) {
+		pkt::Logging::verbose = enabled != 0;
 	}
 }

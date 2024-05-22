@@ -5,6 +5,7 @@
 #include "repo.h"
 #include "gitsource.h"
 #include "str.h"
+#include "logging.h"
 #include "sourcepackage.h"
 #include "err.h"
 #include <cstring>
@@ -18,6 +19,11 @@ namespace pkt {
 	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
 		std::vector<SourcePackage*> sourcePackages;
 		for (const auto& r : repos) {
+			/*ISource* src = new GitSource();
+			SourcePackage* p = src->getSourcePackage(Uri(r.c_str()));
+			sourcePackages.push_back(p);
+			delete src;
+			*/
 			int result = traverse(r, sourcePackages);
 			switch (result) {
 				case ErrorCode::NoError:
@@ -35,36 +41,12 @@ namespace pkt {
 		}
 
 		std::sort(sourcePackages.begin(), sourcePackages.end(), compareSourcePackages);
-		resolve(sourcePackages);
-
-		ISource* src = new GitSource();
-		bool done = false;
-		int result = 0;
-		for (const auto& p : sourcePackages) {
-			result = src->install(p->uri, cacheDir);
-			switch (result) {
-			case ErrorCode::PackageExists:
-				result = ErrorCode::NoError;
-				break;
-			case ErrorCode::MissingVersion:
-				snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", p->uri.getUri().c_str());
-				done = true;
-				break;
-			default:
-				break;
-			}
-
-			if (done) {
-				break;
-			}
-		}
+		int result = resolve(sourcePackages, cacheDir);
 
 		for (unsigned int i = 0; i < sourcePackages.size(); ++i) {
 			delete sourcePackages[i];
 		}
 		sourcePackages.clear();
-
-		delete src;
 
 		return result;
 	}
@@ -91,13 +73,8 @@ namespace pkt {
 		return ErrorCode::NoError;
 	}
 
-	void DependencyResolver::resolve(const std::vector<SourcePackage*>& sourcePackages) const {
-		printf("Will resolve\n");
-		for (auto p : sourcePackages) {
-			printf("  %s\n", p->package.package.c_str());
-		}
-
-		std::vector<Repo> repos;
+	int DependencyResolver::resolve(const std::vector<SourcePackage*>& sourcePackages, const char* cacheDir) const {
+		std::vector<Uri> repos;
 
 		std::vector<Semver> toResolve;
 		std::string last;
@@ -105,12 +82,11 @@ namespace pkt {
 		for (const auto& p : sourcePackages) {
 			if (last != p->package.package) {
 				if (last != "") {
-					printf("resolving: %s\n", lastSourcePackage->package.package.c_str());
+					if (Logging::verbose) {
+						printf("debug: resolving `%s`\n", lastSourcePackage->package.package.c_str());
+					}
 					Semver v = resolveSemver(toResolve, lastSourcePackage->refs);
-					Repo r;
-					r.ref = v.str();
-					r.uri = Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#').c_str());
-					repos.push_back(r);
+					repos.push_back(Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#') + "#" + v.str()));
 				}
 				last = p->package.package;
 				lastSourcePackage = p;
@@ -119,31 +95,59 @@ namespace pkt {
 			toResolve.push_back(p->version);
 		}
 		if (toResolve.size() > 0) {
-			printf("resolving: %s\n", lastSourcePackage->package.package.c_str());
-			resolveSemver(toResolve, lastSourcePackage->refs);
+			if (Logging::verbose) {
+				printf("debug: resolving `%s`\n", lastSourcePackage->package.package.c_str());
+			}
+			Semver v = resolveSemver(toResolve, lastSourcePackage->refs);
+			repos.push_back(Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#') + "#" + v.str()));
 		}
 
-		printf("result\n");
-		printf("Will clone the following\n");
+		int result = ErrorCode::NoError;
 		for (const auto& r : repos) {
-			printf("%s#%s\n", r.uri.getUri().c_str(), r.ref.c_str());
+			if (Logging::verbose) {
+				printf("debug: fetching `%s`\n", r.getUri().c_str());
+			}
+			ISource* src = new GitSource();
+			bool done = false;
+			int result = 0;
+			result = src->install(r, cacheDir);
+			switch (result) {
+			case ErrorCode::PackageExists:
+				result = ErrorCode::NoError;
+				break;
+			case ErrorCode::MissingVersion:
+				snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", r.getUri().c_str());
+				done = true;
+				break;
+			default:
+				break;
+			}
+
+			if (done) {
+				break;
+			}
 		}
+
+		return result;
 	}
 
 	Semver DependencyResolver::resolveSemver(const std::vector<Semver>& versions, const std::vector<Ref>& refs) const {
 		Semver v;
 
+		bool found = false;
 		for (const auto& r : refs) {
-			printf("testing ref: %s\n", r.value.c_str());
-			bool found = true;
+			found = true;
 			Semver refVer;
 			for (const auto& v : versions) {
-				printf("ver: %s\n", v.str().c_str());
 				refVer.set(r.value.c_str());
 				if (v.satisfies(refVer)) {
-					printf("satisfied: yes\n");
+					if (Logging::verbose) {
+						printf("debug: testing `%s` with `%s`: satisfied\n", v.str().c_str(), r.value.c_str());
+					}
 				} else {
-					printf("satisfied: no\n");
+					if (Logging::verbose) {
+						printf("debug: testing `%s` with `%s`: not satisfied\n", v.str().c_str(), r.value.c_str());
+					}
 					found = false;
 					break;
 				}
@@ -151,8 +155,15 @@ namespace pkt {
 
 			if (found) {
 				v = refVer;
-				printf("Found: %s\n", v.str().c_str());
 				break;
+			}
+		}
+
+		if (Logging::verbose) {
+			if (found) {
+				printf("debug: resolved with `%s`\n", v.str().c_str());
+			} else {
+				printf("debug: not resolved\n");
 			}
 		}
 

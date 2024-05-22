@@ -18,6 +18,7 @@ int Pkt_Init(const char* package_name);
 int Pkt_Install(const char* repos);
 int Pkt_List(char* result, unsigned int length);
 const char* Pkt_LastError();
+void Pkt_SetVerboseLogging(int enabled);
 
 #ifdef __cplusplus
 }
