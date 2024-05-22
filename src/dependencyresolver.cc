@@ -85,7 +85,6 @@ namespace pkt {
 				}
 			}
 		} else {
-			snprintf(Error::last, sizeof(Error::last), "could not get source for repo `%s`", repo.c_str());
 			return ErrorCode::PackageNotFound;
 		}
 		return ErrorCode::NoError;

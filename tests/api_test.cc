@@ -10,9 +10,9 @@
 TEST(Paket) {
 	pkt_handle_t* handle = Pkt_Initialize("samples/config");
 
-	int result = Pkt_Install("git://localhost/user/a");
+	int result = Pkt_Install("git://localhost/user/a@1.0.0");
 	if (result != pkt::ErrorCode::NoError) {
-		printf("%s", Pkt_LastError());
+		printf("%s\n", Pkt_LastError());
 	}
 
 	Pkt_Release(handle);

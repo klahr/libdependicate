@@ -68,12 +68,18 @@ namespace pkt {
 		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
 		if ((err = git_clone(&repo, cloneUrl.c_str(), tmp.c_str(), &opts))) {
 			handleError(err);
+			std::filesystem::remove_all(tmp);
+			git_repository_free(repo);
+			git_libgit2_shutdown();
 			return nullptr;
 		}
 
 		std::filesystem::path packagePath = std::filesystem::path(tmp) / "package.yaml";
 		if (!std::filesystem::exists(packagePath)) {
 			snprintf(Error::last, sizeof(Error::last), "missing `package.yaml`");
+			std::filesystem::remove_all(tmp);
+			git_repository_free(repo);
+			git_libgit2_shutdown();
 			return nullptr;
 		}
 
@@ -81,6 +87,9 @@ namespace pkt {
 		p->uri = path;
 		if ((err = git_tag_foreach(repo, tagCallback, p))) {
 			handleError(err);
+			std::filesystem::remove_all(tmp);
+			git_repository_free(repo);
+			git_libgit2_shutdown();
 			return nullptr;
 		}
 
@@ -107,6 +116,8 @@ namespace pkt {
 		int err = git_clone(&repo, repoPath, cloneDir, nullptr);
 		if (err != 0) {
 			handleError(err);
+			git_repository_free(repo);
+			git_libgit2_shutdown();
 			return ErrorCode::Clone;
 		}
 
