@@ -105,6 +105,20 @@ namespace pkt {
 		git_repository_free(repo);
 		git_libgit2_shutdown();
 
+		bool hasRef = false;
+		for (const auto& p : p->refs) {
+			if (p.value == path.getFragment()) {
+				hasRef = true;
+				break;
+			}
+		}
+
+		if (!hasRef) {
+			delete p;
+			p = nullptr;
+			snprintf(Error::last, sizeof(Error::last), "unknown version `%s`", path.getFragment().c_str());
+		}
+
 		return p;
 	}
 
@@ -130,12 +144,15 @@ namespace pkt {
 		git_libgit2_init();
 		git_repository* repo = nullptr;
 		
-		if (git_repository_open(&repo, cloneDir)) {
+		int err = git_repository_open(&repo, cloneDir);
+		if (err != 0) {
+			handleError(err);
 			return ErrorCode::OpenRepository;
 		}
 
 		git_object* tagObj = nullptr;
-		if (git_revparse_single(&tagObj, repo, ("refs/tags/" + std::string(tag)).c_str())) {
+		err = git_revparse_single(&tagObj, repo, ("refs/tags/" + std::string(tag)).c_str());
+		if (err != 0) {
 			git_repository_free(repo);
 			git_libgit2_shutdown();
 			return ErrorCode::RevParseSingle;
@@ -143,14 +160,16 @@ namespace pkt {
 
 		git_checkout_options checkout_opts = GIT_CHECKOUT_OPTIONS_INIT;
 		checkout_opts.checkout_strategy = GIT_CHECKOUT_FORCE;
-		if (git_checkout_tree(repo, tagObj, &checkout_opts)) {
+		err = git_checkout_tree(repo, tagObj, &checkout_opts);
+		if (err != 0) {
 			git_object_free(tagObj);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
 			return ErrorCode::Checkout;
 		}
 
-		if (git_repository_set_head_detached(repo, git_object_id(tagObj))) {
+		err = git_repository_set_head_detached(repo, git_object_id(tagObj));
+		if (err != 0) {
 			git_object_free(tagObj);
 			git_repository_free(repo);
 			git_libgit2_shutdown();

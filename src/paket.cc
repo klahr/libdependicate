@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <vector>
 #include <fstream>
+#include <cstring>
 #include "config.h"
 #include "database.h"
 #include "uri.h"
@@ -86,22 +87,29 @@ extern "C" {
 		return result;
 	}
 
-	void listPackages(const std::filesystem::path& path) {
+	void listPackages(const std::filesystem::path& path, std::stringstream& paths) {
 		if (std::filesystem::exists(path) && std::filesystem::is_directory(path)) {
 			for (const auto& entry : std::filesystem::directory_iterator(path)) {
 				if (std::filesystem::is_directory(entry.status())) {
 					if (entry.path().filename().string().find('#') == std::string::npos) {
-						listPackages(entry.path());
+						listPackages(entry.path(), paths);
 					} else {
-						printf("%s\n", pkt::String::getStringRightOf(entry.path(), config->core.cache).c_str());
+						if (!paths.str().empty()) {
+							paths << ",";
+						}
+						paths << pkt::String::getStringRightOf(entry.path(), config->core.cache).c_str();
 					}
 				}
 			}
 		}
 	}
 
-	int Pkt_List() {
-		listPackages(std::filesystem::path(config->core.cache));
+	int Pkt_List(char* result, unsigned int length) {
+		std::stringstream paths;
+		listPackages(std::filesystem::path(config->core.cache), paths);
+
+		strncpy(result, paths.str().c_str(), length);
+
 		return pkt::ErrorCode::NoError;
 	}
 
