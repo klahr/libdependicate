@@ -7,7 +7,7 @@
 #include "package.h"
 #include "sourcepackage.h"
 #include "ref.h"
-#include "error.h"
+#include "err.h"
 #include <git2.h>
 #include <cstring>
 #include <vector>
@@ -15,8 +15,6 @@
 #include <algorithm>
 
 namespace pkt {
-	extern char last_error[256];
-
 	int GitSource::install(const Uri& path, const char* cacheDir) {
 		std::string authority = path.getAuthority();
 		authority.erase(std::remove(authority.begin(), authority.end(), '~'), authority.end());
@@ -24,7 +22,7 @@ namespace pkt {
 		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / std::filesystem::path(authority);
 
 		if (path.getUri().find("@") == std::string::npos) {
-			return Error::MissingVersion;
+			return ErrorCode::MissingVersion;
 		}
 
 		const std::string repo = String::getStringBeforeLast(path.getUri(), '@');
@@ -32,7 +30,7 @@ namespace pkt {
 
 		if (std::filesystem::exists(cloneDir)) {
 			fprintf(stdout, "paket: found %s %s\n", repo.c_str(), ref.c_str());
-			return Error::PackageExists;
+			return ErrorCode::PackageExists;
 		}
 
 		fprintf(stdout, "paket: downloading %s %s\n", repo.c_str(), ref.c_str());
@@ -42,7 +40,7 @@ namespace pkt {
 			return result;
 		}
 
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 	
 	int tagCallback(const char* name, git_oid* /*oid*/, void* payload) {
@@ -52,7 +50,7 @@ namespace pkt {
 		ref.type = Ref::Type::TAG;
 		p->refs.push_back(ref);
 		printf("Tag (%s): %s\n", p->package.package.c_str(), name);
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 
 	bool compareRefs(const Ref& a, const Ref& b) {
@@ -75,7 +73,7 @@ namespace pkt {
 
 		std::filesystem::path packagePath = std::filesystem::path(tmp) / "package.yaml";
 		if (!std::filesystem::exists(packagePath)) {
-			fprintf(stderr, "err: missing 'package.yaml'\n");
+			snprintf(Error::last, sizeof(Error::last), "missing `package.yaml`");
 			return nullptr;
 		}
 
@@ -108,15 +106,14 @@ namespace pkt {
 
 		int err = git_clone(&repo, repoPath, cloneDir, nullptr);
 		if (err != 0) {
-			const git_error* e = git_error_last();
 			handleError(err);
-			return Error::Clone;
+			return ErrorCode::Clone;
 		}
 
 		git_repository_free(repo);
 		git_libgit2_shutdown();
 
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 
 	int GitSource::checkout(const char* cloneDir, const char* tag) const {
@@ -124,14 +121,14 @@ namespace pkt {
 		git_repository* repo = nullptr;
 		
 		if (git_repository_open(&repo, cloneDir)) {
-			return Error::OpenRepository;
+			return ErrorCode::OpenRepository;
 		}
 
 		git_object* tagObj = nullptr;
 		if (git_revparse_single(&tagObj, repo, ("refs/tags/" + std::string(tag)).c_str())) {
 			git_repository_free(repo);
 			git_libgit2_shutdown();
-			return Error::RevParseSingle;
+			return ErrorCode::RevParseSingle;
 		}
 
 		git_checkout_options checkout_opts = GIT_CHECKOUT_OPTIONS_INIT;
@@ -140,23 +137,23 @@ namespace pkt {
 			git_object_free(tagObj);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
-			return Error::Checkout;
+			return ErrorCode::Checkout;
 		}
 
 		if (git_repository_set_head_detached(repo, git_object_id(tagObj))) {
 			git_object_free(tagObj);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
-			return Error::SetHeadDetached;
+			return ErrorCode::SetHeadDetached;
 		}
 
 		git_object_free(tagObj);
 
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 
 	void GitSource::handleError(int err) const {
 		const git_error* e = git_error_last();
-		snprintf(last_error, sizeof(last_error), "(%d) %s", err, e->message);
+		snprintf(Error::last, sizeof(Error::last), "(%d) %s", err, e->message);
 	}
 }

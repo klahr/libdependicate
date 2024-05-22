@@ -6,13 +6,11 @@
 #include "gitsource.h"
 #include "str.h"
 #include "sourcepackage.h"
-#include "error.h"
+#include "err.h"
 #include <cstring>
 #include <algorithm>
 
 namespace pkt {
-	extern char last_error[256];
-
 	bool compareSourcePackages(SourcePackage* a, SourcePackage* b) {
 		return a->package.package > b->package.package;
 	}
@@ -22,11 +20,17 @@ namespace pkt {
 		for (const auto& r : repos) {
 			int result = traverse(r, sourcePackages);
 			switch (result) {
-				case Error::MissingVersion:
-					snprintf(last_error, sizeof(last_error), "a version is required `%s`", r.c_str());
-				return result;
+				case ErrorCode::NoError:
+					break;
+				case ErrorCode::MissingVersion:
+					snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", r.c_str());
+					return result;
 				default:
-				break;
+					for (unsigned int i = 0; i < sourcePackages.size(); ++i) {
+						delete sourcePackages[i];
+					}
+					sourcePackages.clear();
+					return result;
 			}
 		}
 
@@ -39,11 +43,12 @@ namespace pkt {
 		for (const auto& p : sourcePackages) {
 			result = src->install(p->uri, cacheDir);
 			switch (result) {
-			case Error::PackageExists:
+			case ErrorCode::PackageExists:
 				break;
-			case Error::MissingVersion:
-				snprintf(last_error, sizeof(last_error), "a version is required `%s`", p->uri.getUri().c_str());
+			case ErrorCode::MissingVersion:
+				snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", p->uri.getUri().c_str());
 				done = true;
+				break;
 			default:
 				break;
 			}
@@ -65,7 +70,7 @@ namespace pkt {
 
 	int DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
 		if (repo.find("@") == std::string::npos) {
-			return Error::MissingVersion;
+			return ErrorCode::MissingVersion;
 		}
 		ISource* src = new GitSource();
 		SourcePackage* p = src->getSourcePackage(Uri(repo.c_str()));
@@ -75,14 +80,15 @@ namespace pkt {
 
 			for (const auto& d : p->package.dependencies) {
 				int result = traverse(d.source, sourcePackages);
-				if (result != Error::NoError) {
+				if (result != ErrorCode::NoError) {
 					return result;
 				}
 			}
 		} else {
-			fprintf(stderr, "err: could not get source for repo '%s'\n", repo.c_str());
+			snprintf(Error::last, sizeof(Error::last), "could not get source for repo `%s`", repo.c_str());
+			return ErrorCode::PackageNotFound;
 		}
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 
 	void DependencyResolver::resolve(const std::vector<SourcePackage*>& sourcePackages) const {

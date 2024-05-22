@@ -16,6 +16,7 @@ add_library(${PROJECT_NAME} SHARED
 	src/config.cc
 	src/database.cc
 	src/dependencyresolver.cc
+	src/err.cc
 	src/file.cc
 	src/filesystem.cc
 	src/gitsource.cc

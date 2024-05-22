@@ -10,14 +10,10 @@
 #include "gitsource.h"
 #include "dependencyresolver.h"
 #include "str.h"
-#include "error.h"
+#include "err.h"
 
 pkt::Config* config = nullptr;
 pkt::Database* db = nullptr;
-
-namespace pkt {
-	extern char last_error[256];
-}
 
 extern "C" {
 	pkt_handle_t* Pkt_Initialize(const char* config_filename) {
@@ -25,8 +21,8 @@ extern "C" {
 
 		config = new pkt::Config();
 		switch (config->load(config_filename)) {
-			case pkt::Error::CreateDirectory:
-				snprintf(pkt::last_error, sizeof(pkt::last_error), "could not create cache directory");
+			case pkt::ErrorCode::CreateDirectory:
+				snprintf(pkt::Error::last, sizeof(pkt::Error::last), "could not create cache directory");
 			break;
 			default:
 			break;
@@ -50,7 +46,7 @@ extern "C" {
 
 	int Pkt_Install(const char* repos) {
 		if (repos == NULL) {
-			return pkt::Error::NoRepos;
+			return pkt::ErrorCode::NoRepos;
 		}
 
 		std::vector<std::string> reposToClone;
@@ -79,10 +75,10 @@ extern "C" {
 
 	int Pkt_List() {
 		listPackages(std::filesystem::path(config->core.cache));
-		return pkt::Error::NoError;
+		return pkt::ErrorCode::NoError;
 	}
 
 	const char* Pkt_LastError() {
-		return pkt::last_error;
+		return pkt::Error::last;
 	}
 }

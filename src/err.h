@@ -2,7 +2,12 @@
 #define PKT_ERROR_H
 
 namespace pkt {
-	enum Error {
+	class Error {
+	public:
+		static char last[256];
+	};
+
+	enum ErrorCode {
 		NoError = 0,
 		CreateDirectory = -1,
 		NoRepos = -2,
@@ -17,6 +22,7 @@ namespace pkt {
 		BadArgs = -11,
 		ReadFile = -12,
 		Clone = -13,
+		PackageNotFound = -14,
 	};
 }
 

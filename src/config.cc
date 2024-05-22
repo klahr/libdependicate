@@ -2,7 +2,7 @@
 
 #include "config.h"
 #include "toml.hpp"
-#include "error.h"
+#include "err.h"
 #include "filesystem.h"
 #include <filesystem>
 
@@ -15,7 +15,7 @@ namespace pkt {
 				auto package = toml::parse_file(filename);
 				core.cache = package["core"]["cache"].value_or("s");
 			}catch(const toml::parse_error& e) {
-				fprintf(stderr, "err: %s", e.description().data());
+				snprintf(Error::last, sizeof(Error::last), "%s", e.description().data());
 				loadDefaults();
 			}
 		}
@@ -24,11 +24,11 @@ namespace pkt {
 
 		if (!std::filesystem::exists(std::filesystem::path(core.cache)) || !std::filesystem::is_directory(core.cache)) {
 			if (!std::filesystem::create_directory(std::filesystem::path(core.cache))) {
-				return Error::CreateDirectory;
+				return ErrorCode::CreateDirectory;
 			}
 		}
 
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 
 	void Config::loadDefaults() {

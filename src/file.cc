@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 #include "file.h"
-#include "error.h"
+#include "err.h"
 #include <cstring>
 #include <cstdio>
 
@@ -17,12 +17,12 @@ namespace pkt {
 
 	int File::load(const char* filename) {
 		if  (!filename) {
-			return Error::BadArgs;
+			return ErrorCode::BadArgs;
 		}
 
 		FILE* file = fopen(filename, "rb");
 		if (file == NULL) {
-			return Error::FileNotFound;
+			return ErrorCode::FileNotFound;
 		}
 
 		fseek(file, 0, SEEK_END);
@@ -32,7 +32,7 @@ namespace pkt {
 		mContent = new char[mLength+1];
 		if (mContent == nullptr) {
 			fclose(file);
-			return Error::Alloc;
+			return ErrorCode::Alloc;
 		}
 		memset(mContent, 0, mLength + 1);
 
@@ -40,10 +40,10 @@ namespace pkt {
 		if (bytes_read < mLength) {
 			delete[] mContent;
 			fclose(file);
-			return Error::ReadFile;
+			return ErrorCode::ReadFile;
 		}
 		fclose(file);
 
-		return Error::NoError;
+		return ErrorCode::NoError;
 	}
 }

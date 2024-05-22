@@ -5,11 +5,15 @@
 #include "sourcepackage.h"
 #include "dependencyresolver.h"
 #include "uri.h"
+#include "err.h"
 
 TEST(Paket) {
 	pkt_handle_t* handle = Pkt_Initialize("samples/config");
 
-	Pkt_Install("git://localhost/user/a");
+	int result = Pkt_Install("git://localhost/user/a");
+	if (result != pkt::ErrorCode::NoError) {
+		printf("%s", Pkt_LastError());
+	}
 
 	Pkt_Release(handle);
 }
