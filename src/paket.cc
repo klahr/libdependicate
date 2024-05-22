@@ -47,11 +47,13 @@ extern "C" {
 
 	int Pkt_Init(const char* package_name) {
 		if (std::filesystem::exists("package.yaml")) {
+			snprintf(pkt::Error::last, sizeof(pkt::Error::last), "package already initialized");
 			return pkt::ErrorCode::FileExists;
 		}
 		
 		std::ofstream file("package.yaml");
 		if (!file) {
+			snprintf(pkt::Error::last, sizeof(pkt::Error::last), "could not create `package.yaml`");
 			return pkt::ErrorCode::CreateFile;
 		}
 
