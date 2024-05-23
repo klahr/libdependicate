@@ -73,7 +73,7 @@ extern "C" {
 		return pkt::ErrorCode::NoError;
 	}
 
-	int Pkt_Install(const char* repos) {
+	int Pkt_Get(const char* repos) {
 		if (repos == NULL) {
 			return pkt::ErrorCode::NoRepos;
 		}
