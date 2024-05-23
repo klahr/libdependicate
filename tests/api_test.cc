@@ -9,8 +9,9 @@
 
 TEST(Paket) {
 	pkt_handle_t* handle = Pkt_Initialize("samples/config");
+	Pkt_SetVerboseLogging(1);
 
-	int result = Pkt_Install("git://localhost/user/library-h#2.1.1");
+	int result = Pkt_Install("/home/klarre/dev/sourcehut/~klahr/paket/tests/data/user/library-h");
 	if (result != pkt::ErrorCode::NoError) {
 		printf("%s\n", Pkt_LastError());
 	}

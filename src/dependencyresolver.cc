@@ -17,7 +17,7 @@ namespace pkt {
 		return a->package.package > b->package.package;
 	}
 
-	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir, const char* lockFilePath) {
+	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir, const char* lockFilePath) const {
 		std::vector<SourcePackage*> sourcePackages;
 		for (const auto& r : repos) {
 			int result = traverse(r, sourcePackages);
@@ -47,7 +47,7 @@ namespace pkt {
 		return result;
 	}
 
-	int DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) {
+	int DependencyResolver::traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages) const {
 		if (repo.find("#") == std::string::npos) {
 			return ErrorCode::MissingVersion;
 		}
@@ -98,6 +98,19 @@ namespace pkt {
 			repos.push_back(Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#') + "#" + v.str()));
 		}
 
+		int result = fetchRepos(repos, cacheDir);
+
+		if (strlen(lockFilePath) > 0) {
+			if (Logging::verbose) {
+				printf("debug: writing `%s`\n", lockFilePath);
+			}
+			WritePackageLock(repos, lockFilePath);
+		}
+
+		return result;
+	}
+
+	int DependencyResolver::fetchRepos(const std::vector<Uri>& repos, const char* cacheDir) const {
 		int result = ErrorCode::NoError;
 		for (const auto& r : repos) {
 			if (Logging::verbose) {
@@ -123,14 +136,6 @@ namespace pkt {
 				break;
 			}
 		}
-
-		if (strlen(lockFilePath) > 0) {
-			if (Logging::verbose) {
-				printf("debug: writing `%s`\n", lockFilePath);
-			}
-			WritePackageLock(repos, lockFilePath);
-		}
-
 		return result;
 	}
 

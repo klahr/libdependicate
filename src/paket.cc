@@ -84,9 +84,8 @@ extern "C" {
 		std::vector<std::string> reposToClone;
 		pkt::String::split(repos, ',', reposToClone);
 	
-		pkt::DependencyResolver* dr = new pkt::DependencyResolver();
-		int result = dr->installDependencies(reposToClone, config->core.cache.c_str(), lockFilePath);
-		delete dr;
+		pkt::DependencyResolver dr;
+		int result = dr.installDependencies(reposToClone, config->core.cache.c_str(), lockFilePath);
 
 		return result;
 	}
@@ -129,11 +128,24 @@ extern "C" {
 		std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(lockFile)) {
+			if (pkt::Logging::verbose) {
+				printf("debug: found lock file `%s`\n", lockFile.string().c_str());
+			}
 			pkt::PackageLock pl;
 			int result = pkt::ReadPackageLock(lockFile.string().c_str(), pl);
-			// TODO: Install dependencies in pl.
+			if (result == pkt::ErrorCode::NoError) {
+				std::vector<pkt::Uri> repos;
+				for (const auto& d : pl.dependencies) {
+					repos.push_back(pkt::Uri(d.source));
+				}
+				pkt::DependencyResolver dr;
+				result = dr.fetchRepos(repos, config->core.cache.c_str());
+			}
 			return result;
 		} else if (std::filesystem::exists(packageFile)) {
+			if (pkt::Logging::verbose) {
+				printf("debug: no lock file found, resolving `%s`\n", packageFile.string().c_str());
+			}
 			pkt::Package p;
 			pkt::ReadPackage(packageFile.string().c_str(), p);
 			if (!p.dependencies.empty()) {
