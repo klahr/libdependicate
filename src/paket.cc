@@ -14,6 +14,7 @@
 #include "dependencyresolver.h"
 #include "str.h"
 #include "err.h"
+#include "package.h"
 
 pkt::Config* config = nullptr;
 pkt::Database* db = nullptr;
@@ -120,5 +121,29 @@ extern "C" {
 
 	void Pkt_SetVerboseLogging(int enabled) {
 		pkt::Logging::verbose = enabled != 0;
+	}
+
+	int Pkt_Install(const char* working_directory) {
+		std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
+		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
+		if (std::filesystem::exists(lockFile)) {
+			return pkt::ErrorCode::NoError;
+		} else if (std::filesystem::exists(packageFile)) {
+			pkt::Package p;
+			pkt::ReadPackage(packageFile.string().c_str(), p);
+			if (!p.dependencies.empty()) {
+				std::stringstream repos;
+				for (const auto& d : p.dependencies) {
+					if (!repos.str().empty()) {
+						repos << ",";
+					}
+					repos << d.source;
+				}
+				return Pkt_Get(repos.str().c_str());
+			}
+			return pkt::ErrorCode::NoError;
+		} else {
+			return pkt::ErrorCode::FileNotFound;
+		}
 	}
 }

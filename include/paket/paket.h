@@ -12,13 +12,14 @@ extern "C" {
 typedef struct {
 }pkt_handle_t;
 
-pkt_handle_t* Pkt_Initialize(const char* config_filename);
-void Pkt_Release(pkt_handle_t* h);
-int Pkt_Init(const char* package_name);
-int Pkt_Get(const char* repos);
-int Pkt_List(char* result, unsigned int length);
-const char* Pkt_LastError();
-void Pkt_SetVerboseLogging(int enabled);
+int           Pkt_Get               (const char* repos);
+int           Pkt_Init              (const char* package_name);
+pkt_handle_t* Pkt_Initialize        (const char* config_filename);
+int           Pkt_Install           (const char* working_directory);
+const char*   Pkt_LastError         ();
+int           Pkt_List              (char* result, unsigned int length);
+void          Pkt_Release           (pkt_handle_t* h);
+void          Pkt_SetVerboseLogging (int enabled);
 
 #ifdef __cplusplus
 }

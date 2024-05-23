@@ -120,7 +120,7 @@ namespace pkt {
 			}
 			if (p.value == version) {
 				hasRef = true;
-				//break;
+				break;
 			}
 		}
 

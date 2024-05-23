@@ -19,11 +19,6 @@ namespace pkt {
 	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
 		std::vector<SourcePackage*> sourcePackages;
 		for (const auto& r : repos) {
-			/*ISource* src = new GitSource();
-			SourcePackage* p = src->getSourcePackage(Uri(r.c_str()));
-			sourcePackages.push_back(p);
-			delete src;
-			*/
 			int result = traverse(r, sourcePackages);
 			switch (result) {
 				case ErrorCode::NoError:
