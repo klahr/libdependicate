@@ -12,6 +12,7 @@ extern "C" {
 typedef struct {
 }pkt_handle_t;
 
+int           Pkt_Add               (const char* repo, const char* working_directory);
 int           Pkt_Get               (const char* repos);
 int           Pkt_Init              (const char* package_name);
 pkt_handle_t* Pkt_Initialize        (const char* config_filename);

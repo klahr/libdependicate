@@ -59,6 +59,12 @@ namespace pkt {
 		return a.value > b.value;
 	}
 
+	void gitProgress(const char* /*path*/, size_t completedSteps, size_t totalSteps, void* /*payload*/) {
+		if (Logging::verbose) {
+			printf("debug: receiving (%ld/%ld)\n", completedSteps, totalSteps);
+		}
+	}
+
 	SourcePackage* GitSource::getSourcePackage(const Uri& path) {
 		git_libgit2_init();
 		git_repository* repo = nullptr;
@@ -67,6 +73,7 @@ namespace pkt {
 		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
 		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
+		opts.checkout_opts.progress_cb = gitProgress;
 		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
 		if ((err = git_clone(&repo, cloneUrl.c_str(), tmp.c_str(), &opts))) {
 			handleError(err);
@@ -137,7 +144,10 @@ namespace pkt {
 		git_libgit2_init();
 		git_repository* repo = nullptr;
 
-		int err = git_clone(&repo, repoPath, cloneDir, nullptr);
+		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
+		opts.checkout_opts.progress_cb = gitProgress;
+		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
+		int err = git_clone(&repo, repoPath, cloneDir, &opts);
 		if (err != 0) {
 			handleError(err);
 			git_repository_free(repo);

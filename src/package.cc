@@ -124,4 +124,9 @@ namespace pkt {
 
 		return ErrorCode::NoError;
 	}
+	
+	int WritePackage(const Package& p, const char* filename) {
+		// TODO: Implement.
+		return ErrorCode::NoError;
+	}
 }

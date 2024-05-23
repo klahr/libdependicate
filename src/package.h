@@ -67,6 +67,7 @@ namespace pkt {
 	};
 
 	int ReadPackage(const char* filename, Package& p);
+	int WritePackage(const Package& p, const char* filename);
 }
 
 #endif

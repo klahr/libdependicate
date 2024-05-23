@@ -76,6 +76,24 @@ extern "C" {
 		return pkt::ErrorCode::NoError;
 	}
 
+	int Pkt_Add(const char* repo, const char* working_directory) {
+		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
+		if (std::filesystem::exists(packageFile)) {
+			if (pkt::Logging::verbose) {
+				printf("debug: no lock file found, resolving `%s`\n", packageFile.string().c_str());
+			}
+			pkt::Package p;
+			pkt::ReadPackage(packageFile.string().c_str(), p);
+			p.dependencies.push_back(pkt::Dependency{
+				.source = repo
+			});
+			// TODO: pkt::WritePackage(p, packageFile.string().c_str());
+			return pkt::ErrorCode::NoError;
+		} else {
+			return pkt::ErrorCode::FileNotFound;
+		}
+	}
+
 	int Pkt_Get(const char* repos) {
 		if (repos == NULL) {
 			return pkt::ErrorCode::NoRepos;
