@@ -11,6 +11,7 @@
 #include "database.h"
 #include "uri.h"
 #include "gitsource.h"
+#include "packagelock.h"
 #include "dependencyresolver.h"
 #include "str.h"
 #include "err.h"
@@ -18,6 +19,7 @@
 
 pkt::Config* config = nullptr;
 pkt::Database* db = nullptr;
+char lockFilePath[256] = {0};
 
 extern "C" {
 	pkt_handle_t* Pkt_Initialize(const char* config_filename) {
@@ -83,7 +85,7 @@ extern "C" {
 		pkt::String::split(repos, ',', reposToClone);
 	
 		pkt::DependencyResolver* dr = new pkt::DependencyResolver();
-		int result = dr->installDependencies(reposToClone, config->core.cache.c_str());
+		int result = dr->installDependencies(reposToClone, config->core.cache.c_str(), lockFilePath);
 		delete dr;
 
 		return result;
@@ -127,7 +129,10 @@ extern "C" {
 		std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(lockFile)) {
-			return pkt::ErrorCode::NoError;
+			pkt::PackageLock pl;
+			int result = pkt::ReadPackageLock(lockFile.string().c_str(), pl);
+			// TODO: Install dependencies in pl.
+			return result;
 		} else if (std::filesystem::exists(packageFile)) {
 			pkt::Package p;
 			pkt::ReadPackage(packageFile.string().c_str(), p);
@@ -139,6 +144,7 @@ extern "C" {
 					}
 					repos << d.source;
 				}
+				strncpy(lockFilePath, lockFile.string().c_str(), sizeof(lockFilePath));
 				return Pkt_Get(repos.str().c_str());
 			}
 			return pkt::ErrorCode::NoError;

@@ -13,11 +13,11 @@ namespace pkt {
 
 	class DependencyResolver {
 	public:
-		int installDependencies(const std::vector<std::string>& repos, const char* cacheDir);
+		int installDependencies(const std::vector<std::string>& repos, const char* cacheDir, const char* lockFilePath);
 
 	private:
 		int traverse(const std::string& repo, std::vector<SourcePackage*>& sourcePackages);
-		int resolve(const std::vector<SourcePackage*>& sourcePackages, const char* cacheDir) const;
+		int resolve(const std::vector<SourcePackage*>& sourcePackages, const char* cacheDir, const char* lockFilePath) const;
 		Semver resolveSemver(const std::vector<Semver>& versions, const std::vector<Ref>& refs) const;
 	};
 }

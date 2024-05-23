@@ -8,6 +8,7 @@
 #include "logging.h"
 #include "sourcepackage.h"
 #include "err.h"
+#include "packagelock.h"
 #include <cstring>
 #include <algorithm>
 
@@ -16,7 +17,7 @@ namespace pkt {
 		return a->package.package > b->package.package;
 	}
 
-	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir) {
+	int DependencyResolver::installDependencies(const std::vector<std::string>& repos, const char* cacheDir, const char* lockFilePath) {
 		std::vector<SourcePackage*> sourcePackages;
 		for (const auto& r : repos) {
 			int result = traverse(r, sourcePackages);
@@ -36,7 +37,7 @@ namespace pkt {
 		}
 
 		std::sort(sourcePackages.begin(), sourcePackages.end(), compareSourcePackages);
-		int result = resolve(sourcePackages, cacheDir);
+		int result = resolve(sourcePackages, cacheDir, lockFilePath);
 
 		for (unsigned int i = 0; i < sourcePackages.size(); ++i) {
 			delete sourcePackages[i];
@@ -68,7 +69,7 @@ namespace pkt {
 		return ErrorCode::NoError;
 	}
 
-	int DependencyResolver::resolve(const std::vector<SourcePackage*>& sourcePackages, const char* cacheDir) const {
+	int DependencyResolver::resolve(const std::vector<SourcePackage*>& sourcePackages, const char* cacheDir, const char* lockFilePath) const {
 		std::vector<Uri> repos;
 
 		std::vector<Semver> toResolve;
@@ -121,6 +122,13 @@ namespace pkt {
 			if (done) {
 				break;
 			}
+		}
+
+		if (strlen(lockFilePath) > 0) {
+			if (Logging::verbose) {
+				printf("debug: writing `%s`\n", lockFilePath);
+			}
+			WritePackageLock(repos, lockFilePath);
 		}
 
 		return result;
