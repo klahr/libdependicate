@@ -16,16 +16,18 @@ See [sample/package.yaml](sample/package.yaml).
 
 ### Installation
 ```bash
-$ git clone https://git.sr.ht/~klahr/libpakki
-$ cd libpakki
-$ mkdir build
-$ cd build
-$ cmake ..
-$ make
-$ sudo make install
+# install
+git clone https://git.sr.ht/~klahr/libpakki
+cd ./libpakki
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
 ```
 ```bash
-$ sudo make uninstall # Uninstall.
+# uninstall
+sudo make uninstall
 ```
 
 ## Maintainers
