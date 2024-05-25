@@ -24,7 +24,7 @@ namespace pakki {
 				case ErrorCode::NoError:
 					break;
 				case ErrorCode::MissingVersion:
-					snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", r.c_str());
+					snprintf(Error::last, sizeof(Error::last), "a version is required `%s´", r.c_str());
 					return result;
 				default:
 					for (unsigned int i = 0; i < sourcePackages.size(); ++i) {
@@ -78,7 +78,7 @@ namespace pakki {
 			if (last != p->package.package) {
 				if (last != "") {
 					if (Logging::verbose) {
-						printf("debug: resolving `%s`\n", lastSourcePackage->package.package.c_str());
+						printf("debug: resolving `%s´\n", lastSourcePackage->package.package.c_str());
 					}
 					Semver v = resolveSemver(toResolve, lastSourcePackage->refs);
 					repos.push_back(Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#') + "#" + v.str()));
@@ -91,7 +91,7 @@ namespace pakki {
 		}
 		if (toResolve.size() > 0) {
 			if (Logging::verbose) {
-				printf("debug: resolving `%s`\n", lastSourcePackage->package.package.c_str());
+				printf("debug: resolving `%s´`\n", lastSourcePackage->package.package.c_str());
 			}
 			Semver v = resolveSemver(toResolve, lastSourcePackage->refs);
 			repos.push_back(Uri(String::getStringBeforeLast(lastSourcePackage->uri.getUri().c_str(), '#') + "#" + v.str()));
@@ -101,7 +101,7 @@ namespace pakki {
 
 		if (strlen(lockFilePath) > 0) {
 			if (Logging::verbose) {
-				printf("debug: writing `%s`\n", lockFilePath);
+				printf("debug: writing `%s´\n", lockFilePath);
 			}
 			WritePackageLock(repos, lockFilePath);
 		}
@@ -113,7 +113,7 @@ namespace pakki {
 		int result = ErrorCode::NoError;
 		for (const auto& r : repos) {
 			if (Logging::verbose) {
-				printf("debug: fetching `%s`\n", r.getUri().c_str());
+				printf("debug: fetching `%s´\n", r.getUri().c_str());
 			}
 			ISource* src = new GitSource();
 			bool done = false;
@@ -124,7 +124,7 @@ namespace pakki {
 				result = ErrorCode::NoError;
 				break;
 			case ErrorCode::MissingVersion:
-				snprintf(Error::last, sizeof(Error::last), "a version is required `%s`", r.getUri().c_str());
+				snprintf(Error::last, sizeof(Error::last), "a version is required `%s´", r.getUri().c_str());
 				done = true;
 				break;
 			default:
@@ -149,11 +149,11 @@ namespace pakki {
 				refVer.set(r.value.c_str());
 				if (v.satisfies(refVer)) {
 					if (Logging::verbose) {
-						printf("debug: testing `%s` with `%s`: satisfied\n", v.str().c_str(), r.value.c_str());
+						printf("debug: testing `%s´ with `%s´: satisfied\n", v.str().c_str(), r.value.c_str());
 					}
 				} else {
 					if (Logging::verbose) {
-						printf("debug: testing `%s` with `%s`: not satisfied\n", v.str().c_str(), r.value.c_str());
+						printf("debug: testing `%s´ with `%s´: not satisfied\n", v.str().c_str(), r.value.c_str());
 					}
 					found = false;
 					break;
@@ -168,7 +168,7 @@ namespace pakki {
 
 		if (Logging::verbose) {
 			if (found) {
-				printf("debug: resolved with `%s`\n", v.str().c_str());
+				printf("debug: resolved with `%s´\n", v.str().c_str());
 			} else {
 				printf("debug: not resolved\n");
 			}

@@ -47,15 +47,16 @@ extern "C" {
 		free(h);
 	}
 
-	int Pakki_Init(const char* package_name) {
-		if (std::filesystem::exists("package.yaml")) {
+	int Pakki_Init(const char* package_name, const char* working_directory) {
+		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
+		if (std::filesystem::exists(packageFile)) {
 			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "package already initialized");
 			return pakki::ErrorCode::FileExists;
 		}
 		
-		std::ofstream file("package.yaml");
+		std::ofstream file(packageFile);
 		if (!file) {
-			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "could not create `package.yaml`");
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "could not create `%s´", packageFile.c_str());
 			return pakki::ErrorCode::CreateFile;
 		}
 
@@ -77,7 +78,7 @@ extern "C" {
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(packageFile)) {
 			if (pakki::Logging::verbose) {
-				printf("debug: no lock file found, resolving `%s`\n", packageFile.string().c_str());
+				printf("debug: no lock file found, resolving `%s´\n", packageFile.string().c_str());
 			}
 			pakki::Package p;
 			pakki::ReadPackage(packageFile.string().c_str(), p);
@@ -90,6 +91,7 @@ extern "C" {
 			// TODO: pakki::WritePackage(p, packageFile.string().c_str());
 			return pakki::ErrorCode::NoError;
 		} else {
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "file `package.yaml´ not found in directory `%s´", working_directory);
 			return pakki::ErrorCode::FileNotFound;
 		}
 	}
@@ -147,7 +149,7 @@ extern "C" {
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(lockFile)) {
 			if (pakki::Logging::verbose) {
-				printf("debug: found lock file `%s`\n", lockFile.string().c_str());
+				printf("debug: found lock file `%s´\n", lockFile.string().c_str());
 			}
 			pakki::PackageLock pl;
 			int result = pakki::ReadPackageLock(lockFile.string().c_str(), pl);
@@ -162,7 +164,7 @@ extern "C" {
 			return result;
 		} else if (std::filesystem::exists(packageFile)) {
 			if (pakki::Logging::verbose) {
-				printf("debug: no lock file found, resolving `%s`\n", packageFile.string().c_str());
+				printf("debug: no lock file found, resolving `%s´\n", packageFile.string().c_str());
 			}
 			pakki::Package p;
 			pakki::ReadPackage(packageFile.string().c_str(), p);
@@ -179,6 +181,7 @@ extern "C" {
 			}
 			return pakki::ErrorCode::NoError;
 		} else {
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "neither `package.yaml´ nor `package-lock.yaml´ was found in the directory `%s´", working_directory);
 			return pakki::ErrorCode::FileNotFound;
 		}
 	}

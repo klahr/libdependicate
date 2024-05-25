@@ -85,7 +85,7 @@ namespace pakki {
 
 		std::filesystem::path packagePath = std::filesystem::path(tmp) / "package.yaml";
 		if (!std::filesystem::exists(packagePath)) {
-			snprintf(Error::last, sizeof(Error::last), "missing `package.yaml`");
+			snprintf(Error::last, sizeof(Error::last), "missing `package.yaml´");
 			std::filesystem::remove_all(tmp);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
@@ -93,7 +93,7 @@ namespace pakki {
 		}
 
 		if (Logging::verbose) {
-			printf("debug: getting refs for `%s`\n", cloneUrl.c_str());
+			printf("debug: getting refs for `%s´\n", cloneUrl.c_str());
 		}
 		SourcePackage* p = new SourcePackage();
 		p->uri = path;
@@ -134,7 +134,7 @@ namespace pakki {
 		if (!hasRef) {
 			delete p;
 			p = nullptr;
-			snprintf(Error::last, sizeof(Error::last), "unknown version `%s`", path.getFragment().c_str());
+			snprintf(Error::last, sizeof(Error::last), "unknown version `%s´", path.getFragment().c_str());
 		}
 
 		return p;

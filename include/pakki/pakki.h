@@ -14,7 +14,7 @@ typedef struct {
 
 int             Pakki_Add               (const char* repo, const char* working_directory);
 int             Pakki_Get               (const char* repos);
-int             Pakki_Init              (const char* package_name);
+int             Pakki_Init              (const char* package_name, const char* working_directory);
 pakki_handle_t* Pakki_Initialize        (const char* config_filename);
 int             Pakki_Install           (const char* working_directory);
 const char*     Pakki_LastError         ();
