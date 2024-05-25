@@ -1,0 +1,8 @@
+name: My Package
+description: This is my package
+package: hello
+version: 0.1.0
+authors:
+  - name: John Doe
+    email: john.doe@example.com
+license: NOASSERTION

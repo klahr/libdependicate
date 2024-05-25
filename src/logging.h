@@ -1,7 +1,7 @@
-#ifndef PKT_LOGGING_H
-#define PKT_LOGGING_H
+#ifndef PAKKI_LOGGING_H
+#define PAKKI_LOGGING_H
 
-namespace pkt {
+namespace pakki {
 	class Logging {
 	public:
 		static bool verbose;

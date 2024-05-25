@@ -1,5 +1,5 @@
 #include "logging.h"
 
-namespace pkt {
+namespace pakki {
 	bool Logging::verbose = false;
 }

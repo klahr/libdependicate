@@ -1,9 +1,9 @@
-#ifndef PKT_REF_H
-#define PKT_REF_H
+#ifndef PAKKI_REF_H
+#define PAKKI_REF_H
 
 #include <string>
 
-namespace pkt {
+namespace pakki {
 	struct Ref {
 		enum class Type {
 			COMMIT,

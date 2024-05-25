@@ -6,7 +6,7 @@
 #include "filesystem.h"
 #include <filesystem>
 
-namespace pkt {
+namespace pakki {
 	int Config::load(const char* filename) {
 		if (!filename) {
 			loadDefaults();
@@ -32,6 +32,6 @@ namespace pkt {
 	}
 
 	void Config::loadDefaults() {
-		core.cache = "~/.cache/paket";
+		core.cache = "~/.cache/pakki";
 	}
 }

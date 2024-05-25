@@ -1,9 +1,9 @@
 cmake_minimum_required (VERSION 3.15)
-project (paket
+project (pakki
 	VERSION
 	0.1.0
 	DESCRIPTION
-	"Paket"
+	"libpakki"
 	LANGUAGES
 	CXX
 )
@@ -23,7 +23,7 @@ add_library(${PROJECT_NAME} SHARED
 	src/logging.cc
 	src/package.cc
 	src/packagelock.cc
-	src/paket.cc
+	src/pakki.cc
 	src/semver.cc
 	src/str.cc
 	src/uri.cc
@@ -40,7 +40,7 @@ include_directories(
 	include
 )
 
-install(DIRECTORY include/paket/ DESTINATION ${CMAKE_INSTALL_PREFIX}/include/paket FILES_MATCHING PATTERN "*.h")
+install(DIRECTORY include/pakki/ DESTINATION ${CMAKE_INSTALL_PREFIX}/include/pakki FILES_MATCHING PATTERN "*.h")
 install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
 
-add_custom_target(uninstall COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/include/paket; rm -rf ${CMAKE_INSTALL_PREFIX}/lib/libpaket*)
+add_custom_target(uninstall COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/include/pakki; rm -rf ${CMAKE_INSTALL_PREFIX}/lib/libpakki*)

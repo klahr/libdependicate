@@ -1,14 +1,13 @@
-#ifndef SOURCE_PACKAGE_H
-#define SOURCE_PACKAGE_H
+#ifndef PAKKI_SOURCE_PACKAGE_H
+#define PAKKI_SOURCE_PACKAGE_H
 
 #include "package.h"
 #include "semver.h"
 #include "ref.h"
 #include "uri.h"
 #include <vector>
-#include <string>
 
-namespace pkt {
+namespace pakki {
 	struct SourcePackage {
 		Uri uri;
 		Package package;

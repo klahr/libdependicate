@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include <filesystem>
 
-namespace pkt {
+namespace pakki {
 	void Filesystem::expandHomeDir(std::string& path) {
 		if (!path.empty() && path[0] == '~') {
 			const char* home = getenv("HOME");

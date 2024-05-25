@@ -1,7 +1,7 @@
-#ifndef SOURCE_H
-#define SOURCE_H
+#ifndef PAKKI_SOURCE_H
+#define PAKKI_SOURCE_H
 
-namespace pkt {
+namespace pakki {
 	struct SourcePackage;
 	class Uri;
 

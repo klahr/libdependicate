@@ -1,9 +1,9 @@
-#ifndef GIT_SOURCE_H
-#define GIT_SOURCE_H
+#ifndef PAKKI_GIT_SOURCE_H
+#define PAKKI_GIT_SOURCE_H
 
 #include "source.h"
 
-namespace pkt {
+namespace pakki {
 	class GitSource
 		: public ISource
 	{

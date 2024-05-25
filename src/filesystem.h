@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef FILESYSTEM_H
-#define FILESYSTEM_H
+#ifndef PAKKI_FILESYSTEM_H
+#define PAKKI_FILESYSTEM_H
 
 #include <string>
 
-namespace pkt {
+namespace pakki {
 	class Filesystem {
 	public:
 		static void expandHomeDir(std::string& path);

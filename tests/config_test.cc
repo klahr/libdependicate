@@ -6,10 +6,10 @@
 #include <unit-check/uc.h>
 
 TEST(Config_Parse) {
-	pkt::Config config;
+	pakki::Config config;
 	config.load("samples/config");
 	
-	std::string cacheDir = "~/.cache/paket";
-	pkt::Filesystem::expandHomeDir(cacheDir);
+	std::string cacheDir = "~/.cache/pakki";
+	pakki::Filesystem::expandHomeDir(cacheDir);
 	ASSERT_TRUE(config.core.cache == cacheDir, "cache");
 }

@@ -1,0 +1,2 @@
+dependencies:
+  - source: git://localhost/user/library-j#2.2.0

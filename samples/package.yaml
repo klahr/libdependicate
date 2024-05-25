@@ -1,5 +1,5 @@
 name: Bunten
-description: A sample package for Paket.
+description: A sample package for libpakki.
 package: com.example.bunten
 url: https://git.sr.ht/~klahr/bunten
 readme: https://git.sr.ht/~klahr/bunten/README.md

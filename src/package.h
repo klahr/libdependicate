@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PKT_PACKAGE_H
-#define PKT_PACKAGE_H
+#ifndef PAKKI_PACKAGE_H
+#define PAKKI_PACKAGE_H
 
 #include <string>
 #include <vector>
 #include <map>
 
-namespace pkt {
+namespace pakki {
 	struct Author {
 		std::string name;
 		std::string email;

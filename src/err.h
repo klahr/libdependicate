@@ -1,7 +1,7 @@
-#ifndef PKT_ERROR_H
-#define PKT_ERROR_H
+#ifndef PAKKI_ERROR_H
+#define PAKKI_ERROR_H
 
-namespace pkt {
+namespace pakki {
 	class Error {
 	public:
 		static char last[256];

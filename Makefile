@@ -7,7 +7,7 @@ INSTALL_DIR = /usr/lib
 LDFLAGS     = -shared -lgit2 -lyaml-cpp
 OBJ         = $(SRC:$(SRC_DIR)/%.cc=$(OBJ_DIR)/%.o)
 OBJ_DIR     = obj
-OUT         = libpaket.so
+OUT         = libpakki.so
 OUT_DIR     = lib
 SRC_DIR     = src
 SRC         = $(wildcard $(SRC_DIR)/*.cc)
@@ -25,12 +25,12 @@ $(OUT): $(OBJ)
 
 install:
 	@cp -p $(OUT_DIR)/$(OUT) $(INSTALL_DIR)
-	@mkdir -p $(HEADER_DIR)/paket
-	@cp -p include/paket/*.h $(HEADER_DIR)/paket
+	@mkdir -p $(HEADER_DIR)/pakki
+	@cp -p include/pakki/*.h $(HEADER_DIR)/pakki
 
 uninstall:
 	@rm -f $(INSTALL_DIR)/$(OUT)
-	@rm -rf $(HEADER_DIR)/paket
+	@rm -rf $(HEADER_DIR)/pakki
 
 clean:
 	rm -f $(OBJ) $(OUT_DIR)/$(OUT)

@@ -1,5 +1,5 @@
 #include "err.h"
 
-namespace pkt {
+namespace pakki {
 	char Error::last[256] = {0};
 }

@@ -15,7 +15,7 @@
 #include <filesystem>
 #include <algorithm>
 
-namespace pkt {
+namespace pakki {
 	int GitSource::install(const Uri& path, const char* cacheDir) {
 		std::string ref = path.getFragment();
 		ref.erase(std::remove(ref.begin(), ref.end(), '~'), ref.end());
@@ -29,11 +29,11 @@ namespace pkt {
 		const std::string repo = String::getStringBeforeLast(path.getUri(), '#');
 
 		if (std::filesystem::exists(cloneDir)) {
-			fprintf(stdout, "paket: found %s %s\n", repo.c_str(), ref.c_str());
+			fprintf(stdout, "pakki: found %s %s\n", repo.c_str(), ref.c_str());
 			return ErrorCode::PackageExists;
 		}
 
-		fprintf(stdout, "paket: downloading %s %s\n", repo.c_str(), ref.c_str());
+		fprintf(stdout, "pakki: downloading %s %s\n", repo.c_str(), ref.c_str());
 		clone(repo.c_str(), cloneDir.c_str());
 		int result = checkout(cloneDir.c_str(), ref.c_str());
 		if (result < 0) {
@@ -69,7 +69,7 @@ namespace pkt {
 		git_libgit2_init();
 		git_repository* repo = nullptr;
 		int err = 0;
-		std::string tmp = Filesystem::getTemporaryPath("paket");
+		std::string tmp = Filesystem::getTemporaryPath("pakki");
 		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
 		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;

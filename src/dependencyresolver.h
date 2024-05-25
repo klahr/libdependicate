@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PKT_DEPENDENCY_RESOLVER_H
-#define PKT_DEPENDENCY_RESOLVER_H
+#ifndef PAKKI_DEPENDENCY_RESOLVER_H
+#define PAKKI_DEPENDENCY_RESOLVER_H
 
 #include <vector>
 #include <string>
@@ -9,7 +9,7 @@
 #include "ref.h"
 #include "uri.h"
 
-namespace pkt {
+namespace pakki {
 	struct SourcePackage;
 
 	class DependencyResolver {

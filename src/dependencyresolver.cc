@@ -2,7 +2,6 @@
 
 #include "dependencyresolver.h"
 #include "uri.h"
-#include "repo.h"
 #include "gitsource.h"
 #include "str.h"
 #include "logging.h"
@@ -12,7 +11,7 @@
 #include <cstring>
 #include <algorithm>
 
-namespace pkt {
+namespace pakki {
 	bool compareSourcePackages(SourcePackage* a, SourcePackage* b) {
 		return a->package.package > b->package.package;
 	}

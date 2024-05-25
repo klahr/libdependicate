@@ -4,7 +4,7 @@
 #include <unit-check/uc.h>
 
 TEST(Semver_Parse) {
-	pkt::Semver s;
+	pakki::Semver s;
 	s.set("1.2.3-alpha");
 	ASSERT_TRUE(s.getMajor() == 1, "major");
 	ASSERT_TRUE(s.getMinor() == 2, "minor");
@@ -12,8 +12,8 @@ TEST(Semver_Parse) {
 }
 
 TEST(Semver_Range) {
-	pkt::Semver t;
-	pkt::Semver d;
+	pakki::Semver t;
+	pakki::Semver d;
 
 	t.set("1.5.0");
 	d.set("~1.4.0");
@@ -30,7 +30,7 @@ TEST(Semver_Range) {
 	d.set("~1.4.0");
 	ASSERT_FALSE(d.satisfies(t), "~1.4.0 not satisfies 1.3.9");
 
-	ASSERT_TRUE(pkt::Semver("^1.0.0").satisfies(pkt::Semver("1.0.13")), "^1.0.0 satisfies 1.0.13");
-	ASSERT_TRUE(pkt::Semver("^0.1.0").satisfies(pkt::Semver("0.1.13")), "^0.1.0 satisfies 0.1.13");
-	ASSERT_FALSE(pkt::Semver("^0.1.0").satisfies(pkt::Semver("0.2.13")), "^0.1.0 not satisfies 0.2.13");
+	ASSERT_TRUE(pakki::Semver("^1.0.0").satisfies(pakki::Semver("1.0.13")), "^1.0.0 satisfies 1.0.13");
+	ASSERT_TRUE(pakki::Semver("^0.1.0").satisfies(pakki::Semver("0.1.13")), "^0.1.0 satisfies 0.1.13");
+	ASSERT_FALSE(pakki::Semver("^0.1.0").satisfies(pakki::Semver("0.2.13")), "^0.1.0 not satisfies 0.2.13");
 }

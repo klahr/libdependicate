@@ -4,7 +4,7 @@
 #include "node.h"
 #include "err.h"
 
-namespace pkt {
+namespace pakki {
 	Database::Database()
 		: mRoot(nullptr)
 	{}

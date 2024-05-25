@@ -4,7 +4,7 @@
 #include <cstring>
 #include <regex>
 
-namespace pkt {
+namespace pakki {
 	Uri::Uri(const std::string& uri) {
 		std::regex uriRegex(R"(^([^:/?#]+)://([^/?#]*)([^?#]*)(\?([^#]*))?(#(.*))?$)");
 		std::smatch match;

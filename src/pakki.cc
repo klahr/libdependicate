@@ -1,46 +1,43 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#include <paket/paket.h>
+#include <pakki/pakki.h>
 #include <filesystem>
 #include <stdio.h>
-#include <vector>
 #include <fstream>
 #include <cstring>
 #include "config.h"
 #include "logging.h"
 #include "database.h"
-#include "uri.h"
-#include "gitsource.h"
 #include "packagelock.h"
 #include "dependencyresolver.h"
 #include "str.h"
 #include "err.h"
 #include "package.h"
 
-pkt::Config* config = nullptr;
-pkt::Database* db = nullptr;
+pakki::Config* config = nullptr;
+pakki::Database* db = nullptr;
 char lockFilePath[256] = {0};
 
 extern "C" {
-	pkt_handle_t* Pkt_Initialize(const char* config_filename) {
-		pkt_handle_t* handle = (pkt_handle_t*)malloc(sizeof(pkt_handle_t));
+	pakki_handle_t* Pakki_Initialize(const char* config_filename) {
+		pakki_handle_t* handle = (pakki_handle_t*)malloc(sizeof(pakki_handle_t));
 
-		config = new pkt::Config();
+		config = new pakki::Config();
 		switch (config->load(config_filename)) {
-			case pkt::ErrorCode::CreateDirectory:
-				snprintf(pkt::Error::last, sizeof(pkt::Error::last), "could not create cache directory");
+			case pakki::ErrorCode::CreateDirectory:
+				snprintf(pakki::Error::last, sizeof(pakki::Error::last), "could not create cache directory");
 			break;
 			default:
 			break;
 		}
 
-		db = new pkt::Database();
+		db = new pakki::Database();
 		db->load(config->core.cache.c_str());
 
 		return handle;
 	}
 
-	void Pkt_Release(pkt_handle_t* h) {
+	void Pakki_Release(pakki_handle_t* h) {
 		delete db;
 		db = nullptr;
 
@@ -50,16 +47,16 @@ extern "C" {
 		free(h);
 	}
 
-	int Pkt_Init(const char* package_name) {
+	int Pakki_Init(const char* package_name) {
 		if (std::filesystem::exists("package.yaml")) {
-			snprintf(pkt::Error::last, sizeof(pkt::Error::last), "package already initialized");
-			return pkt::ErrorCode::FileExists;
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "package already initialized");
+			return pakki::ErrorCode::FileExists;
 		}
 		
 		std::ofstream file("package.yaml");
 		if (!file) {
-			snprintf(pkt::Error::last, sizeof(pkt::Error::last), "could not create `package.yaml`");
-			return pkt::ErrorCode::CreateFile;
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "could not create `package.yaml`");
+			return pakki::ErrorCode::CreateFile;
 		}
 
 		file << "name: My Package" << std::endl;
@@ -73,36 +70,39 @@ extern "C" {
 
 		file.close();
 
-		return pkt::ErrorCode::NoError;
+		return pakki::ErrorCode::NoError;
 	}
 
-	int Pkt_Add(const char* repo, const char* working_directory) {
+	int Pakki_Add(const char* repo, const char* working_directory) {
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(packageFile)) {
-			if (pkt::Logging::verbose) {
+			if (pakki::Logging::verbose) {
 				printf("debug: no lock file found, resolving `%s`\n", packageFile.string().c_str());
 			}
-			pkt::Package p;
-			pkt::ReadPackage(packageFile.string().c_str(), p);
-			p.dependencies.push_back(pkt::Dependency{
-				.source = repo
+			pakki::Package p;
+			pakki::ReadPackage(packageFile.string().c_str(), p);
+			p.dependencies.push_back(pakki::Dependency{
+				.package = "",
+				.source = repo,
+				.when = "",
+				.checksum = "",
 			});
-			// TODO: pkt::WritePackage(p, packageFile.string().c_str());
-			return pkt::ErrorCode::NoError;
+			// TODO: pakki::WritePackage(p, packageFile.string().c_str());
+			return pakki::ErrorCode::NoError;
 		} else {
-			return pkt::ErrorCode::FileNotFound;
+			return pakki::ErrorCode::FileNotFound;
 		}
 	}
 
-	int Pkt_Get(const char* repos) {
+	int Pakki_Get(const char* repos) {
 		if (repos == NULL) {
-			return pkt::ErrorCode::NoRepos;
+			return pakki::ErrorCode::NoRepos;
 		}
 
 		std::vector<std::string> reposToClone;
-		pkt::String::split(repos, ',', reposToClone);
+		pakki::String::split(repos, ',', reposToClone);
 	
-		pkt::DependencyResolver dr;
+		pakki::DependencyResolver dr;
 		int result = dr.installDependencies(reposToClone, config->core.cache.c_str(), lockFilePath);
 
 		return result;
@@ -118,54 +118,54 @@ extern "C" {
 						if (!paths.str().empty()) {
 							paths << ",";
 						}
-						paths << pkt::String::getStringRightOf(entry.path(), config->core.cache).c_str();
+						paths << pakki::String::getStringRightOf(entry.path(), config->core.cache).c_str();
 					}
 				}
 			}
 		}
 	}
 
-	int Pkt_List(char* result, unsigned int length) {
+	int Pakki_List(char* result, unsigned int length) {
 		std::stringstream paths;
 		listPackages(std::filesystem::path(config->core.cache), paths);
 
 		strncpy(result, paths.str().c_str(), length);
 
-		return pkt::ErrorCode::NoError;
+		return pakki::ErrorCode::NoError;
 	}
 
-	const char* Pkt_LastError() {
-		return pkt::Error::last;
+	const char* Pakki_LastError() {
+		return pakki::Error::last;
 	}
 
-	void Pkt_SetVerboseLogging(int enabled) {
-		pkt::Logging::verbose = enabled != 0;
+	void Pakki_SetVerboseLogging(int enabled) {
+		pakki::Logging::verbose = enabled != 0;
 	}
 
-	int Pkt_Install(const char* working_directory) {
+	int Pakki_Install(const char* working_directory) {
 		std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(lockFile)) {
-			if (pkt::Logging::verbose) {
+			if (pakki::Logging::verbose) {
 				printf("debug: found lock file `%s`\n", lockFile.string().c_str());
 			}
-			pkt::PackageLock pl;
-			int result = pkt::ReadPackageLock(lockFile.string().c_str(), pl);
-			if (result == pkt::ErrorCode::NoError) {
-				std::vector<pkt::Uri> repos;
+			pakki::PackageLock pl;
+			int result = pakki::ReadPackageLock(lockFile.string().c_str(), pl);
+			if (result == pakki::ErrorCode::NoError) {
+				std::vector<pakki::Uri> repos;
 				for (const auto& d : pl.dependencies) {
-					repos.push_back(pkt::Uri(d.source));
+					repos.push_back(pakki::Uri(d.source));
 				}
-				pkt::DependencyResolver dr;
+				pakki::DependencyResolver dr;
 				result = dr.fetchRepos(repos, config->core.cache.c_str());
 			}
 			return result;
 		} else if (std::filesystem::exists(packageFile)) {
-			if (pkt::Logging::verbose) {
+			if (pakki::Logging::verbose) {
 				printf("debug: no lock file found, resolving `%s`\n", packageFile.string().c_str());
 			}
-			pkt::Package p;
-			pkt::ReadPackage(packageFile.string().c_str(), p);
+			pakki::Package p;
+			pakki::ReadPackage(packageFile.string().c_str(), p);
 			if (!p.dependencies.empty()) {
 				std::stringstream repos;
 				for (const auto& d : p.dependencies) {
@@ -175,11 +175,11 @@ extern "C" {
 					repos << d.source;
 				}
 				strncpy(lockFilePath, lockFile.string().c_str(), sizeof(lockFilePath));
-				return Pkt_Get(repos.str().c_str());
+				return Pakki_Get(repos.str().c_str());
 			}
-			return pkt::ErrorCode::NoError;
+			return pakki::ErrorCode::NoError;
 		} else {
-			return pkt::ErrorCode::FileNotFound;
+			return pakki::ErrorCode::FileNotFound;
 		}
 	}
 }

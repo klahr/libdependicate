@@ -5,7 +5,7 @@
 #include <cstring>
 #include <cstdio>
 
-namespace pkt {
+namespace pakki {
 	File::File()
 		: mContent(nullptr)
 		, mLength(0)

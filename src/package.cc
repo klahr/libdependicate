@@ -4,21 +4,21 @@
 #include "err.h"
 #include <yaml-cpp/yaml.h>
 
-#define PKT_READ_STRING_VALUE(key) if (package[#key]) { p.key = package[#key].as<std::string>(); }
+#define PAKKI_READ_STRING_VALUE(key) if (package[#key]) { p.key = package[#key].as<std::string>(); }
 
-namespace pkt {
+namespace pakki {
 	int ReadPackage(const char* filename, Package& p) {
 		YAML::Node package = YAML::LoadFile(filename);
 
-		PKT_READ_STRING_VALUE(name);
-		PKT_READ_STRING_VALUE(description);
-		PKT_READ_STRING_VALUE(package);
-		PKT_READ_STRING_VALUE(url);
-		PKT_READ_STRING_VALUE(readme);
-		PKT_READ_STRING_VALUE(changelog);
-		PKT_READ_STRING_VALUE(documentation);
-		PKT_READ_STRING_VALUE(license);
-		PKT_READ_STRING_VALUE(version);
+		PAKKI_READ_STRING_VALUE(name);
+		PAKKI_READ_STRING_VALUE(description);
+		PAKKI_READ_STRING_VALUE(package);
+		PAKKI_READ_STRING_VALUE(url);
+		PAKKI_READ_STRING_VALUE(readme);
+		PAKKI_READ_STRING_VALUE(changelog);
+		PAKKI_READ_STRING_VALUE(documentation);
+		PAKKI_READ_STRING_VALUE(license);
+		PAKKI_READ_STRING_VALUE(version);
 
 		if (package["authors"] && package["authors"].IsSequence()) {
 			for (std::size_t i = 0; i < package["authors"].size(); ++i) {
