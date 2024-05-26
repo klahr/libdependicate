@@ -25,6 +25,7 @@ namespace pakki {
 		PackageNotFound = -14,
 		FileExists = -15,
 		CreateFile = -16,
+		Exists = -17,
 	};
 }
 

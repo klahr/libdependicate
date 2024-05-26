@@ -117,7 +117,6 @@ namespace pakki {
 			}
 			ISource* src = new GitSource();
 			bool done = false;
-			int result = 0;
 			result = src->install(r, cacheDir);
 			switch (result) {
 			case ErrorCode::PackageExists:
@@ -127,9 +126,19 @@ namespace pakki {
 				snprintf(Error::last, sizeof(Error::last), "a version is required `%s´", r.getUri().c_str());
 				done = true;
 				break;
+			case ErrorCode::Clone:
+				snprintf(Error::last, sizeof(Error::last), "could not clone `%s´", r.getUri().c_str());
+				done = true;
+				break;
+			case ErrorCode::Checkout:
+				snprintf(Error::last, sizeof(Error::last), "could not checkout `%s´", r.getUri().c_str());
+				done = true;
+				break;
 			default:
 				break;
 			}
+
+			delete src;
 
 			if (done) {
 				break;

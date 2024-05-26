@@ -29,13 +29,16 @@ namespace pakki {
 		const std::string repo = String::getStringBeforeLast(path.getUri(), '#');
 
 		if (std::filesystem::exists(cloneDir)) {
-			fprintf(stdout, "pakki: found %s %s\n", repo.c_str(), ref.c_str());
+			fprintf(stdout, "pakki: found cached %s %s\n", repo.c_str(), ref.c_str());
 			return ErrorCode::PackageExists;
 		}
 
 		fprintf(stdout, "pakki: downloading %s %s\n", repo.c_str(), ref.c_str());
-		clone(repo.c_str(), cloneDir.c_str());
-		int result = checkout(cloneDir.c_str(), ref.c_str());
+		int result = clone(repo.c_str(), cloneDir.c_str());
+		if (result < 0) {
+			return result;
+		}
+		result = checkout(cloneDir.c_str(), ref.c_str());
 		if (result < 0) {
 			return result;
 		}
