@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build libpaket.so",
+            "label": "Build libpakki.so",
             "type": "shell",
             "command": "g++",
             "args": [
@@ -20,7 +20,7 @@
                 "-shared",
                 "-fPIC",
                 "-o",
-                "lib/libpaket.so"
+                "lib/libpakki.so"
             ],
             "group": "build",
             "problemMatcher": "$gcc",
@@ -48,10 +48,10 @@
                 "tests/bin/tests",
                 "-L",
                 "lib",
-                "-lpaket",
+                "-lpakki",
                 "-lunit-check"
             ],
-            "dependsOn": "Build libpaket.so",
+            "dependsOn": "Build libpakki.so",
             "group": "build",
             "problemMatcher": "$gcc",
             "presentation": {

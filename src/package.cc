@@ -3,6 +3,7 @@
 #include "package.h"
 #include "err.h"
 #include <yaml-cpp/yaml.h>
+#include <fstream>
 
 #define PAKKI_READ_STRING_VALUE(key) if (package[#key]) { p.key = package[#key].as<std::string>(); }
 
@@ -124,9 +125,29 @@ namespace pakki {
 
 		return ErrorCode::NoError;
 	}
-	
-	int WritePackage(const Package& p, const char* filename) {
-		// TODO: Implement.
+
+	int AddDependency(const char* filename, const char* dependency) {
+		Package p;
+		YAML::Node package = YAML::LoadFile(filename);
+
+		if (!package["dependencies"]) {
+			package["dependencies"] = YAML::Node(YAML::NodeType::Sequence);
+		}
+
+		for (std::size_t i = 0; i < package["dependencies"].size(); ++i) {
+			if (package["dependencies"][i]["source"].as<std::string>() == dependency) {
+				snprintf(pakki::Error::last, sizeof(pakki::Error::last), "dependency `%s´ is already added", dependency);
+				return ErrorCode::Exists;
+			}
+		}
+
+		YAML::Node node;
+		node["source"] = dependency;
+		package["dependencies"].push_back(node);
+		std::ofstream file(filename);
+		file << package;
+		file.close();
+
 		return ErrorCode::NoError;
 	}
 }

@@ -77,19 +77,13 @@ extern "C" {
 	int Pakki_Add(const char* repo, const char* working_directory) {
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(packageFile)) {
-			if (pakki::Logging::verbose) {
-				printf("debug: no lock file found, resolving `%s´\n", packageFile.string().c_str());
+			int result  = pakki::AddDependency(packageFile.c_str(), repo);
+			if (result == pakki::ErrorCode::NoError) {
+				std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
+				std::filesystem::remove(lockFile);
+				return Pakki_Install(working_directory);
 			}
-			pakki::Package p;
-			pakki::ReadPackage(packageFile.string().c_str(), p);
-			p.dependencies.push_back(pakki::Dependency{
-				.package = "",
-				.source = repo,
-				.when = "",
-				.checksum = "",
-			});
-			// TODO: pakki::WritePackage(p, packageFile.string().c_str());
-			return pakki::ErrorCode::NoError;
+			return result;
 		} else {
 			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "file `package.yaml´ not found in directory `%s´", working_directory);
 			return pakki::ErrorCode::FileNotFound;
