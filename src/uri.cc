@@ -5,11 +5,14 @@
 #include <regex>
 
 namespace pakki {
-	Uri::Uri(const std::string& uri) {
+	Uri::Uri(const std::string& uri)
+		: mValid(false)
+	{
 		std::regex uriRegex(R"(^([^:/?#]+)://([^/?#]*)([^?#]*)(\?([^#]*))?(#(.*))?$)");
 		std::smatch match;
 
 		if (std::regex_match(uri, match, uriRegex)) {
+			mValid = true;
 			mUri = uri;
 			mScheme = match[1].str();
 			mAuthority = match[2].str();

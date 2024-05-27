@@ -12,7 +12,6 @@ extern "C" {
 typedef struct {
 }pakki_handle_t;
 
-int             Pakki_Add               (const char* repo, const char* working_directory);
 int             Pakki_Get               (const char* repos);
 int             Pakki_Init              (const char* package_name, const char* working_directory);
 pakki_handle_t* Pakki_Initialize        (const char* config_filename);

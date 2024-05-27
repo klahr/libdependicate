@@ -43,6 +43,10 @@ namespace pakki {
 			return mPort;
 		}
 
+		bool isValid() const {
+			return mValid;
+		}
+
 	private:
 		std::string mUri;
 		std::string mScheme;
@@ -52,6 +56,7 @@ namespace pakki {
 		std::string mQuery;
 		std::string mFragment;
 		unsigned short mPort;
+		bool mValid;
 	};
 }
 

@@ -26,6 +26,7 @@ namespace pakki {
 		FileExists = -15,
 		CreateFile = -16,
 		Exists = -17,
+		InvalidUri = -18,
 	};
 }
 

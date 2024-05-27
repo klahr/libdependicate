@@ -67,7 +67,6 @@ namespace pakki {
 	};
 
 	int ReadPackage(const char* filename, Package& p);
-	int AddDependency(const char* filename, const char* dependency);
 }
 
 #endif

@@ -125,29 +125,4 @@ namespace pakki {
 
 		return ErrorCode::NoError;
 	}
-
-	int AddDependency(const char* filename, const char* dependency) {
-		Package p;
-		YAML::Node package = YAML::LoadFile(filename);
-
-		if (!package["dependencies"]) {
-			package["dependencies"] = YAML::Node(YAML::NodeType::Sequence);
-		}
-
-		for (std::size_t i = 0; i < package["dependencies"].size(); ++i) {
-			if (package["dependencies"][i]["source"].as<std::string>() == dependency) {
-				snprintf(pakki::Error::last, sizeof(pakki::Error::last), "dependency `%s´ is already added", dependency);
-				return ErrorCode::Exists;
-			}
-		}
-
-		YAML::Node node;
-		node["source"] = dependency;
-		package["dependencies"].push_back(node);
-		std::ofstream file(filename);
-		file << package;
-		file.close();
-
-		return ErrorCode::NoError;
-	}
 }

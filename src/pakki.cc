@@ -74,22 +74,6 @@ extern "C" {
 		return pakki::ErrorCode::NoError;
 	}
 
-	int Pakki_Add(const char* repo, const char* working_directory) {
-		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
-		if (std::filesystem::exists(packageFile)) {
-			int result  = pakki::AddDependency(packageFile.c_str(), repo);
-			if (result == pakki::ErrorCode::NoError) {
-				std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
-				std::filesystem::remove(lockFile);
-				return Pakki_Install(working_directory);
-			}
-			return result;
-		} else {
-			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "file `package.yaml´ not found in directory `%s´", working_directory);
-			return pakki::ErrorCode::FileNotFound;
-		}
-	}
-
 	int Pakki_Get(const char* repos) {
 		if (repos == NULL) {
 			return pakki::ErrorCode::NoRepos;
