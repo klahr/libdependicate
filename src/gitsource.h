@@ -17,9 +17,6 @@ namespace pakki {
 		int clone(git_repository** repo, const char* repoPath, const char* cloneDir) const;
 		int checkout(const char* cloneDir, const char* tag) const;
 		void handleError(int err) const;
-
-		int init() const;
-		int shutdown() const;
 	};
 }
 
