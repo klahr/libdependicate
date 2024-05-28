@@ -83,8 +83,8 @@ namespace pakki {
 			char command[512];
 			snprintf(command, sizeof(command), "echo url=%s | git credential fill", url);
 
-			char output[512];
-			if (CmdExecutor::exec(command, output, sizeof(output)) != 0) {
+			std::stringstream result;
+			if (CmdExecutor::exec(command, result) != 0) {
 				if (Logging::verbose) {
 					printf("debug: failed executing command: `%s´\n", command);
 				}
@@ -92,6 +92,8 @@ namespace pakki {
 
 			char username[128] = {0};
 			char password[128] = {0};
+			char* output = new char[result.str().size()+1];
+			strncpy(output, result.str().c_str(), result.str().size()+1);
 
 			char* line = strtok(output, "\n");
 			while (line) {
@@ -102,6 +104,8 @@ namespace pakki {
 				}
 				line = strtok(nullptr, "\n");
 			}
+
+			delete[] output;
 
 			if (strlen(username) != 0 && strlen(password) != 0) {
 				return git_credential_userpass_plaintext_new(out, username, password);

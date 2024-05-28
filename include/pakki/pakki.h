@@ -19,6 +19,7 @@ int             Pakki_Install           (const char* working_directory);
 const char*     Pakki_LastError         ();
 int             Pakki_List              (char* result, unsigned int length);
 void            Pakki_Release           (pakki_handle_t* h);
+int             Pakki_Run               (const char* name, const char* working_directory);
 void            Pakki_SetVerboseLogging (int enabled);
 
 #ifdef __cplusplus

@@ -46,3 +46,6 @@ hooks:
 x-fields:
   min-version: 6000.0.0
   max-version: 6000.0.0
+scripts:
+  list: |
+    ls -al

@@ -10,6 +10,7 @@
 #include "database.h"
 #include "packagelock.h"
 #include "dependencyresolver.h"
+#include "cmdexecutor.h"
 #include "str.h"
 #include "err.h"
 #include "package.h"
@@ -45,6 +46,24 @@ extern "C" {
 		config = nullptr;
 
 		free(h);
+	}
+
+	int Pakki_Run(const char* name, const char* working_directory) {
+		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
+		if (!std::filesystem::exists(packageFile)) {
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "no file found `%s´", packageFile.c_str());
+			return pakki::ErrorCode::FileNotFound;
+		}
+
+		pakki::Package p;
+		pakki::ReadPackage(packageFile.string().c_str(), p);
+		auto itr = p.scripts.find(name);
+		if (itr != p.scripts.end()) {
+			std::stringstream result;
+			pakki::CmdExecutor::exec(itr->second.c_str(), result);
+			printf("%s", result.str().c_str());
+		}
+		return pakki::ErrorCode::NoError;
 	}
 
 	int Pakki_Init(const char* package_name, const char* working_directory) {

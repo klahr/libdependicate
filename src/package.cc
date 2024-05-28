@@ -123,6 +123,12 @@ namespace pakki {
 			}	
 		}
 
+		if (package["scripts"] && package["scripts"].IsMap()) {
+			for (YAML::const_iterator itr = package["scripts"].begin(); itr != package["scripts"].end(); ++itr) {
+				p.scripts[itr->first.as<std::string>()] = itr->second.as<std::string>();
+			}	
+		}
+
 		return ErrorCode::NoError;
 	}
 }

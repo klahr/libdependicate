@@ -64,6 +64,7 @@ namespace pakki {
 		Build build;
 		Hooks hooks;
 		std::map<std::string, std::string> x_fields;
+		std::map<std::string, std::string> scripts;
 	};
 
 	int ReadPackage(const char* filename, Package& p);
