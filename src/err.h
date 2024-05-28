@@ -27,6 +27,7 @@ namespace pakki {
 		CreateFile = -16,
 		Exists = -17,
 		InvalidUri = -18,
+		OpenPipe = -19,
 	};
 }
 

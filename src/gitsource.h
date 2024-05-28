@@ -3,6 +3,8 @@
 
 #include "source.h"
 
+struct git_repository;
+
 namespace pakki {
 	class GitSource
 		: public ISource
@@ -12,7 +14,7 @@ namespace pakki {
 		int install(const Uri& path, const char* cacheDir) override;
 		SourcePackage* getSourcePackage(const Uri& path) override;
 
-		int clone(const char* repoPath, const char* cloneDir) const;
+		int clone(git_repository** repo, const char* repoPath, const char* cloneDir) const;
 		int checkout(const char* cloneDir, const char* tag) const;
 		void handleError(int err) const;
 	};

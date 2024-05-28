@@ -9,10 +9,12 @@
 #include "ref.h"
 #include "err.h"
 #include "logging.h"
+#include "cmdexecutor.h"
 #include <git2.h>
 #include <cstring>
 #include <vector>
 #include <filesystem>
+#include "config.h"
 #include <algorithm>
 
 namespace pakki {
@@ -26,15 +28,18 @@ namespace pakki {
 			return ErrorCode::MissingVersion;
 		}
 
-		const std::string repo = String::getStringBeforeLast(path.getUri(), '#');
+		const std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
 		if (std::filesystem::exists(cloneDir)) {
-			fprintf(stdout, "pakki: found cached %s %s\n", repo.c_str(), ref.c_str());
+			fprintf(stdout, "pakki: found cached %s %s\n", cloneUrl.c_str(), ref.c_str());
 			return ErrorCode::PackageExists;
 		}
 
-		fprintf(stdout, "pakki: downloading %s %s\n", repo.c_str(), ref.c_str());
-		int result = clone(repo.c_str(), cloneDir.c_str());
+		fprintf(stdout, "pakki: downloading %s %s\n", cloneUrl.c_str(), ref.c_str());
+		git_repository* repo = nullptr;
+		git_libgit2_init();
+		int result = clone(&repo, cloneUrl.c_str(), cloneDir.c_str());
+		git_libgit2_shutdown();
 		if (result < 0) {
 			return result;
 		}
@@ -68,6 +73,82 @@ namespace pakki {
 		}
 	}
 
+	int credential_callback(git_credential** out, const char* url, const char* username_from_url, unsigned int allowed_types, void* payload) {
+		if (allowed_types & GIT_CREDENTIAL_USERPASS_PLAINTEXT) {
+			char command[512];
+			snprintf(command, sizeof(command), "echo url=%s | git credential fill", url);
+
+			char output[512];
+			int res = CmdExecutor::exec(command, output, sizeof(output));
+
+			char username[128] = {0};
+			char password[128] = {0};
+
+			char* line = strtok(output, "\n");
+			while (line) {
+				if (strncmp(line, "username=", 9) == 0) {
+					strcpy(username, line + 9);
+				} else if (strncmp(line, "password=", 9) == 0) {
+					strcpy(password, line + 9);
+				}
+				line = strtok(nullptr, "\n");
+			}
+
+			if (strlen(username) != 0 && strlen(password) != 0) {
+				return git_credential_userpass_plaintext_new(out, username, password);
+			}
+		}
+
+		if (allowed_types & GIT_CREDENTIAL_SSH_KEY) {
+			const char* home = getenv("HOME");
+			if (!home) {
+				if (Logging::verbose) {
+					printf("debug: could not get HOME environment variable\n");
+				}
+				return -1;
+			}
+
+			const char* keys[] = {
+				"/.ssh/id_rsa",
+				"/.ssh/id_dsa",
+				"/.ssh/id_ecdsa",
+				"/.ssh/id_ed25519",
+				nullptr
+			};
+
+			char pubKeyPath[512];
+			char privKeyPath[512];
+
+			for (int i = 0; keys[i] != NULL; i++) {
+				snprintf(pubKeyPath, sizeof(pubKeyPath), "%s%s.pub", home, keys[i]);
+				snprintf(privKeyPath, sizeof(privKeyPath), "%s%s", home, keys[i]);
+				if (std::filesystem::exists(privKeyPath)) {
+					if (Logging::verbose) {
+						printf("debug: will attempt key `%s´\n", privKeyPath);
+					}
+					int err = git_credential_ssh_key_new(out, username_from_url ? username_from_url : "git", pubKeyPath, privKeyPath, nullptr);
+					if (err == 0) {
+						if (Logging::verbose) {
+							printf("debug: server accepts key `%s´\n", privKeyPath);
+						}
+						return 0;
+					} else if (err == GIT_EAUTH) {
+						char passphrase[128] = {0};
+						printf("pakki: enter passphrase for `%s´: ", passphrase);
+						if (fgets(passphrase, sizeof(passphrase), stdin)) {
+							passphrase[strcspn(passphrase, "\n")] = 0;
+							err = git_credential_ssh_key_new(out, username_from_url ? username_from_url : "git", pubKeyPath, privKeyPath, passphrase);
+							if (err == 0) {
+								return 0;
+							}
+						}
+					}
+				}
+			}
+		}
+		return -1;
+	}
+
 	SourcePackage* GitSource::getSourcePackage(const Uri& path) {
 		git_libgit2_init();
 		git_repository* repo = nullptr;
@@ -75,11 +156,7 @@ namespace pakki {
 		std::string tmp = Filesystem::getTemporaryPath("pakki");
 		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
-		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
-		opts.checkout_opts.progress_cb = gitProgress;
-		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
-		if ((err = git_clone(&repo, cloneUrl.c_str(), tmp.c_str(), &opts))) {
-			handleError(err);
+		if ((err = clone(&repo, cloneUrl.c_str(), tmp.c_str()))) {
 			std::filesystem::remove_all(tmp);
 			git_repository_free(repo);
 			git_libgit2_shutdown();
@@ -143,24 +220,16 @@ namespace pakki {
 		return p;
 	}
 
-	int GitSource::clone(const char* repoPath, const char* cloneDir) const {
-		git_libgit2_init();
-		git_repository* repo = nullptr;
-
+	int GitSource::clone(git_repository** repo, const char* repoPath, const char* cloneDir) const {
 		git_clone_options opts = GIT_CLONE_OPTIONS_INIT;
 		opts.checkout_opts.progress_cb = gitProgress;
 		opts.fetch_opts.depth = GIT_FETCH_DEPTH_FULL; // TODO: Make shallow.
-		int err = git_clone(&repo, repoPath, cloneDir, &opts);
+		opts.fetch_opts.callbacks.credentials = credential_callback;
+		int err = git_clone(repo, repoPath, cloneDir, &opts);
 		if (err != 0) {
 			handleError(err);
-			git_repository_free(repo);
-			git_libgit2_shutdown();
 			return ErrorCode::Clone;
 		}
-
-		git_repository_free(repo);
-		git_libgit2_shutdown();
-
 		return ErrorCode::NoError;
 	}
 

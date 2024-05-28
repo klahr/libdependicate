@@ -13,6 +13,7 @@ add_compile_options(-Wall -Wextra -pedantic -std=c++20 -g)
 set(CMAKE_INSTALL_PREFIX /usr CACHE PATH "Install path prefix." FORCE)
 
 add_library(${PROJECT_NAME} SHARED
+	src/cmdexecutor.cc
 	src/config.cc
 	src/database.cc
 	src/dependencyresolver.cc

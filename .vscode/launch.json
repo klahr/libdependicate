@@ -17,7 +17,7 @@
 			],
 			"externalConsole": false,
 			"MIMode": "gdb",
-			"preLaunchTask": "Build tests",
+			//"preLaunchTask": "Build tests",
 			"miDebuggerPath": "/usr/bin/gdb"
 		}
 	]

@@ -12,7 +12,6 @@ namespace pakki {
 		struct {
 			std::string cache;
 		}core;
-	
 	private:
 		void loadDefaults();
 	};

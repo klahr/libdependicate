@@ -13,10 +13,11 @@ namespace pakki {
 		} else {
 			try {
 				auto package = toml::parse_file(filename);
-				core.cache = package["core"]["cache"].value_or("s");
+				core.cache = package["core"]["cache"].value_or("~/.cache/pakki");
 			}catch(const toml::parse_error& e) {
 				snprintf(Error::last, sizeof(Error::last), "%s", e.description().data());
 				loadDefaults();
+				return ErrorCode::ReadFile;
 			}
 		}
 
