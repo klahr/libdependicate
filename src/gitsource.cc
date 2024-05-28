@@ -22,7 +22,12 @@ namespace pakki {
 		std::string ref = path.getFragment();
 		ref.erase(std::remove(ref.begin(), ref.end(), '~'), ref.end());
 		ref.erase(std::remove(ref.begin(), ref.end(), '^'), ref.end());
-		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / path.getHost() / (path.getPath().substr(1) + "#" + ref);
+		std::string host = path.getHost();
+		size_t at = host.find_first_of('@');
+		if (at != std::string::npos) {
+			host = host.substr(at + 1);
+		}
+		std::filesystem::path cloneDir = std::filesystem::path(cacheDir) / host / (path.getPath().substr(1) + "#" + ref);
 
 		if (ref == "") {
 			return ErrorCode::MissingVersion;
@@ -73,13 +78,17 @@ namespace pakki {
 		}
 	}
 
-	int credential_callback(git_credential** out, const char* url, const char* username_from_url, unsigned int allowed_types, void* payload) {
+	int credential_callback(git_credential** out, const char* url, const char* username_from_url, unsigned int allowed_types, void* /*payload*/) {
 		if (allowed_types & GIT_CREDENTIAL_USERPASS_PLAINTEXT) {
 			char command[512];
 			snprintf(command, sizeof(command), "echo url=%s | git credential fill", url);
 
 			char output[512];
-			int res = CmdExecutor::exec(command, output, sizeof(output));
+			if (CmdExecutor::exec(command, output, sizeof(output)) != 0) {
+				if (Logging::verbose) {
+					printf("debug: failed executing command: `%s´\n", command);
+				}
+			}
 
 			char username[128] = {0};
 			char password[128] = {0};
