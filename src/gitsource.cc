@@ -42,9 +42,9 @@ namespace pakki {
 
 		fprintf(stdout, "pakki: downloading %s %s\n", cloneUrl.c_str(), ref.c_str());
 		git_repository* repo = nullptr;
-		git_libgit2_init();
+		init();
 		int result = clone(&repo, cloneUrl.c_str(), cloneDir.c_str());
-		git_libgit2_shutdown();
+		shutdown();
 		if (result < 0) {
 			return result;
 		}
@@ -163,7 +163,7 @@ namespace pakki {
 	}
 
 	SourcePackage* GitSource::getSourcePackage(const Uri& path) {
-		git_libgit2_init();
+		init();
 		git_repository* repo = nullptr;
 		int err = 0;
 		std::string tmp = Filesystem::getTemporaryPath("pakki");
@@ -172,7 +172,7 @@ namespace pakki {
 		if ((err = clone(&repo, cloneUrl.c_str(), tmp.c_str()))) {
 			std::filesystem::remove_all(tmp);
 			git_repository_free(repo);
-			git_libgit2_shutdown();
+			shutdown();
 			return nullptr;
 		}
 
@@ -181,7 +181,7 @@ namespace pakki {
 			snprintf(Error::last, sizeof(Error::last), "missing `package.yaml´");
 			std::filesystem::remove_all(tmp);
 			git_repository_free(repo);
-			git_libgit2_shutdown();
+			shutdown();
 			return nullptr;
 		}
 
@@ -194,7 +194,7 @@ namespace pakki {
 			handleError(err);
 			std::filesystem::remove_all(tmp);
 			git_repository_free(repo);
-			git_libgit2_shutdown();
+			shutdown();
 			return nullptr;
 		}
 
@@ -208,7 +208,7 @@ namespace pakki {
 		std::filesystem::remove_all(tmp);
 
 		git_repository_free(repo);
-		git_libgit2_shutdown();
+		shutdown();
 
 		bool hasRef = false;
 		for (const auto& p : p->refs) {
@@ -247,7 +247,7 @@ namespace pakki {
 	}
 
 	int GitSource::checkout(const char* cloneDir, const char* tag) const {
-		git_libgit2_init();
+		init();
 		git_repository* repo = nullptr;
 		
 		int err = git_repository_open(&repo, cloneDir);
@@ -260,7 +260,7 @@ namespace pakki {
 		err = git_revparse_single(&tagObj, repo, ("refs/tags/" + std::string(tag)).c_str());
 		if (err != 0) {
 			git_repository_free(repo);
-			git_libgit2_shutdown();
+			shutdown();
 			return ErrorCode::RevParseSingle;
 		}
 
@@ -270,7 +270,7 @@ namespace pakki {
 		if (err != 0) {
 			git_object_free(tagObj);
 			git_repository_free(repo);
-			git_libgit2_shutdown();
+			shutdown();
 			return ErrorCode::Checkout;
 		}
 
@@ -278,7 +278,7 @@ namespace pakki {
 		if (err != 0) {
 			git_object_free(tagObj);
 			git_repository_free(repo);
-			git_libgit2_shutdown();
+			shutdown();
 			return ErrorCode::SetHeadDetached;
 		}
 
@@ -290,5 +290,13 @@ namespace pakki {
 	void GitSource::handleError(int err) const {
 		const git_error* e = git_error_last();
 		snprintf(Error::last, sizeof(Error::last), "(%d) %s", err, e->message);
+	}
+	
+	int GitSource::init() const {
+		return git_libgit2_init();
+	}
+
+	int GitSource::shutdown() const {
+		return git_libgit2_shutdown();
 	}
 }
