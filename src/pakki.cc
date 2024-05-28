@@ -62,6 +62,9 @@ extern "C" {
 			std::stringstream result;
 			pakki::CmdExecutor::exec(itr->second.c_str(), result);
 			printf("%s", result.str().c_str());
+		} else {
+			snprintf(pakki::Error::last, sizeof(pakki::Error::last), "no script with name `%s´ found", name);
+			return pakki::ErrorCode::NotFound;
 		}
 		return pakki::ErrorCode::NoError;
 	}

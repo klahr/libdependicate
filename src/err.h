@@ -28,6 +28,7 @@ namespace pakki {
 		Exists = -17,
 		InvalidUri = -18,
 		OpenPipe = -19,
+		NotFound = -20,
 	};
 }
 
