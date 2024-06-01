@@ -202,6 +202,7 @@ namespace pakki {
 			handleError(err);
 			std::filesystem::remove_all(tmp);
 			git_repository_free(repo);
+			delete p;
 			return nullptr;
 		}
 
