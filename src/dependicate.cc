@@ -144,7 +144,7 @@ extern "C" {
 		dependicate::Logging::verbose = enabled != 0;
 	}
 
-	int Depencicate_Install(const char* working_directory) {
+	int Dependicate_Install(const char* working_directory) {
 		std::filesystem::path lockFile = std::filesystem::path(working_directory) / "package-lock.yaml";
 		std::filesystem::path packageFile = std::filesystem::path(working_directory) / "package.yaml";
 		if (std::filesystem::exists(lockFile)) {
