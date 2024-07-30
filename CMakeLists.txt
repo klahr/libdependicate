@@ -1,9 +1,9 @@
 cmake_minimum_required (VERSION 3.15)
-project (pakki
+project (dependicate
 	VERSION
 	0.1.0
 	DESCRIPTION
-	"libpakki"
+	"libdependicate"
 	LANGUAGES
 	CXX
 )
@@ -24,7 +24,7 @@ add_library(${PROJECT_NAME} SHARED
 	src/logging.cc
 	src/package.cc
 	src/packagelock.cc
-	src/pakki.cc
+	src/dependicate.cc
 	src/semver.cc
 	src/str.cc
 	src/uri.cc
@@ -41,7 +41,7 @@ include_directories(
 	include
 )
 
-install(DIRECTORY include/pakki/ DESTINATION ${CMAKE_INSTALL_PREFIX}/include/pakki FILES_MATCHING PATTERN "*.h")
+install(DIRECTORY include/dependicate/ DESTINATION ${CMAKE_INSTALL_PREFIX}/include/dependicate FILES_MATCHING PATTERN "*.h")
 install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
 
-add_custom_target(uninstall COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/include/pakki; rm -rf ${CMAKE_INSTALL_PREFIX}/lib/libpakki*)
+add_custom_target(uninstall COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/include/dependicate; rm -rf ${CMAKE_INSTALL_PREFIX}/lib/libdependicate*)
