@@ -4,11 +4,11 @@
 #include <unit-check/uc.h>
 
 TEST(Package_Parse) {
-	pakki::Package p;
-	pakki::ReadPackage("samples/package.yaml", p);
+	dependicate::Package p;
+	dependicate::ReadPackage("samples/package.yaml", p);
 
 	ASSERT_TRUE(p.name == "Bunten", "name");
-	ASSERT_TRUE(p.description == "A sample package for libpakki.", "description");
+	ASSERT_TRUE(p.description == "A sample package for libdependicate.", "description");
 	ASSERT_TRUE(p.package == "com.example.bunten", "package");
 	ASSERT_TRUE(p.url == "https://git.sr.ht/~klahr/bunten", "url");
 	ASSERT_TRUE(p.readme == "https://git.sr.ht/~klahr/bunten/README.md", "readme");

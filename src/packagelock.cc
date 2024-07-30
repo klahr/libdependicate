@@ -3,7 +3,7 @@
 #include <fstream>
 #include <yaml-cpp/yaml.h>
 
-namespace pakki {
+namespace dependicate {
 	int ReadPackageLock(const char* filename, PackageLock& pl) {
 		YAML::Node packageLock = YAML::LoadFile(filename);
 

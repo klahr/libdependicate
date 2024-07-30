@@ -1,7 +1,7 @@
-#ifndef PAKKI_ERROR_H
-#define PAKKI_ERROR_H
+#ifndef DEPENDICATE_ERROR_H
+#define DEPENDICATE_ERROR_H
 
-namespace pakki {
+namespace dependicate {
 	class Error {
 	public:
 		static char last[256];

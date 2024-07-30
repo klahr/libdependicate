@@ -1,8 +1,15 @@
 name: My Package
 description: This is my package
-package: hello
+package: helloz
 version: 0.1.0
 authors:
   - name: John Doe
     email: john.doe@example.com
 license: NOASSERTION
+dependencies:
+  - source: ssh://git@github.com/klahr/dependicate-dep-private.git#0.1.0
+  - source: git://localhost/user/library-h#2.1.0
+scripts:
+  clean: |
+    ls -al
+    echo "Hello"

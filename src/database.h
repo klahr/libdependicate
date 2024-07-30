@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_DATABASE_H
-#define PAKKI_DATABASE_H
+#ifndef DEPENDICATE_DATABASE_H
+#define DEPENDICATE_DATABASE_H
 
-namespace pakki {
+namespace dependicate {
 	class Uri;
 	struct Node;
 

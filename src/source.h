@@ -1,7 +1,7 @@
-#ifndef PAKKI_SOURCE_H
-#define PAKKI_SOURCE_H
+#ifndef DEPENDICATE_SOURCE_H
+#define DEPENDICATE_SOURCE_H
 
-namespace pakki {
+namespace dependicate {
 	struct SourcePackage;
 	class Uri;
 

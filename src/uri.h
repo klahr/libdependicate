@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_URI_H
-#define PAKKI_URI_H
+#ifndef DEPENDICATE_URI_H
+#define DEPENDICATE_URI_H
 
 #include <string>
 
-namespace pakki {
+namespace dependicate {
 	class Uri {
 	public:
 		Uri() {}

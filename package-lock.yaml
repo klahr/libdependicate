@@ -1,2 +1,4 @@
 dependencies:
+  - source: ssh://git@github.com/klahr/dependicate-dep-private.git#0.1.0
   - source: git://localhost/user/library-j#2.2.0
+  - source: git://localhost/user/library-h#2.1.0

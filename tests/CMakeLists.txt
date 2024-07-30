@@ -3,14 +3,14 @@ project (tests
 	VERSION
 	0.1.0
 	DESCRIPTION
-	"libpakki Tests"
+	"libdependicate Tests"
 	LANGUAGES
 	CXX
 )
 
 add_compile_options(-Wall -Wextra -pedantic -std=c++20 -g)
 
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/.. ${CMAKE_CURRENT_BINARY_DIR}/libpakki)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/.. ${CMAKE_CURRENT_BINARY_DIR}/libdependicate)
 
 add_executable(${PROJECT_NAME}
 	api_test.cc
@@ -21,12 +21,12 @@ add_executable(${PROJECT_NAME}
 	uri_test.cc
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE pakki -lunit-check)
+target_link_libraries(${PROJECT_NAME} PRIVATE dependicate -lunit-check)
 
 include_directories(
 	${CMAKE_CURRENT_SOURCE_DIR}/../include
 	${CMAKE_CURRENT_SOURCE_DIR}/../src
 )
 
-add_dependencies(${PROJECT_NAME} pakki)
+add_dependencies(${PROJECT_NAME} dependicate)
 

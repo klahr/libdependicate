@@ -3,7 +3,7 @@
 #include <cstdio>
 #include <cstring>
 
-namespace pakki {
+namespace dependicate {
 	int CmdExecutor::exec(const char* command, std::stringstream& result) {
 		FILE* pipe = popen(command, "r");
 		if (!pipe) {

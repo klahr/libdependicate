@@ -17,7 +17,7 @@
 #include "config.h"
 #include <algorithm>
 
-namespace pakki {
+namespace dependicate {
 	class Git {
 	public:
 		Git() {
@@ -47,11 +47,11 @@ namespace pakki {
 		const std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
 		if (std::filesystem::exists(cloneDir)) {
-			fprintf(stdout, "pakki: found cached %s %s\n", cloneUrl.c_str(), ref.c_str());
+			fprintf(stdout, "dependicate: found cached %s %s\n", cloneUrl.c_str(), ref.c_str());
 			return ErrorCode::PackageExists;
 		}
 
-		fprintf(stdout, "pakki: downloading %s %s\n", cloneUrl.c_str(), ref.c_str());
+		fprintf(stdout, "dependicate: downloading %s %s\n", cloneUrl.c_str(), ref.c_str());
 		git_repository* repo = nullptr;
 		Git git;
 		int result = clone(&repo, cloneUrl.c_str(), cloneDir.c_str());
@@ -157,7 +157,7 @@ namespace pakki {
 						return 0;
 					} else if (err == GIT_EAUTH) {
 						char passphrase[128] = {0};
-						printf("pakki: enter passphrase for `%s´: ", passphrase);
+						printf("dependicate: enter passphrase for `%s´: ", passphrase);
 						if (fgets(passphrase, sizeof(passphrase), stdin)) {
 							passphrase[strcspn(passphrase, "\n")] = 0;
 							err = git_credential_ssh_key_new(out, username_from_url ? username_from_url : "git", pubKeyPath, privKeyPath, passphrase);
@@ -176,7 +176,7 @@ namespace pakki {
 		Git git;
 		git_repository* repo = nullptr;
 		int err = 0;
-		std::string tmp = Filesystem::getTemporaryPath("pakki");
+		std::string tmp = Filesystem::getTemporaryPath("dependicate");
 		std::string cloneUrl = String::getStringBeforeLast(path.getUri(), '#');
 
 		if ((err = clone(&repo, cloneUrl.c_str(), tmp.c_str()))) {

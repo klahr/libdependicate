@@ -4,7 +4,7 @@
 #include <cstring>
 #include <regex>
 
-namespace pakki {
+namespace dependicate {
 	Uri::Uri(const std::string& uri)
 		: mValid(false)
 	{

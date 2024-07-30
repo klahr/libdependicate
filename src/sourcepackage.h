@@ -1,5 +1,5 @@
-#ifndef PAKKI_SOURCE_PACKAGE_H
-#define PAKKI_SOURCE_PACKAGE_H
+#ifndef DEPENDICATE_SOURCE_PACKAGE_H
+#define DEPENDICATE_SOURCE_PACKAGE_H
 
 #include "package.h"
 #include "semver.h"
@@ -7,7 +7,7 @@
 #include "uri.h"
 #include <vector>
 
-namespace pakki {
+namespace dependicate {
 	struct SourcePackage {
 		Uri uri;
 		Package package;

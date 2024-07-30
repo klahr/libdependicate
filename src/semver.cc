@@ -4,7 +4,7 @@
 #include <cstring>
 #include <sstream>
 
-namespace pakki {
+namespace dependicate {
 	Semver::Semver(const char* version) {
 		set(version);
 	}

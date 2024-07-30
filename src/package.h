@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_PACKAGE_H
-#define PAKKI_PACKAGE_H
+#ifndef DEPENDICATE_PACKAGE_H
+#define DEPENDICATE_PACKAGE_H
 
 #include <string>
 #include <vector>
 #include <map>
 
-namespace pakki {
+namespace dependicate {
 	struct Author {
 		std::string name;
 		std::string email;

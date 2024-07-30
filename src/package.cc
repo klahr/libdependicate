@@ -5,21 +5,21 @@
 #include <yaml-cpp/yaml.h>
 #include <fstream>
 
-#define PAKKI_READ_STRING_VALUE(key) if (package[#key]) { p.key = package[#key].as<std::string>(); }
+#define DEPENDICATE_READ_STRING_VALUE(key) if (package[#key]) { p.key = package[#key].as<std::string>(); }
 
-namespace pakki {
+namespace dependicate {
 	int ReadPackage(const char* filename, Package& p) {
 		YAML::Node package = YAML::LoadFile(filename);
 
-		PAKKI_READ_STRING_VALUE(name);
-		PAKKI_READ_STRING_VALUE(description);
-		PAKKI_READ_STRING_VALUE(package);
-		PAKKI_READ_STRING_VALUE(url);
-		PAKKI_READ_STRING_VALUE(readme);
-		PAKKI_READ_STRING_VALUE(changelog);
-		PAKKI_READ_STRING_VALUE(documentation);
-		PAKKI_READ_STRING_VALUE(license);
-		PAKKI_READ_STRING_VALUE(version);
+		DEPENDICATE_READ_STRING_VALUE(name);
+		DEPENDICATE_READ_STRING_VALUE(description);
+		DEPENDICATE_READ_STRING_VALUE(package);
+		DEPENDICATE_READ_STRING_VALUE(url);
+		DEPENDICATE_READ_STRING_VALUE(readme);
+		DEPENDICATE_READ_STRING_VALUE(changelog);
+		DEPENDICATE_READ_STRING_VALUE(documentation);
+		DEPENDICATE_READ_STRING_VALUE(license);
+		DEPENDICATE_READ_STRING_VALUE(version);
 
 		if (package["authors"] && package["authors"].IsSequence()) {
 			for (std::size_t i = 0; i < package["authors"].size(); ++i) {

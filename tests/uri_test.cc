@@ -5,7 +5,7 @@
 
 TEST(Uri_Parse) {
 	const char* url = "http://subdomain.example.com:8080/~some/path?param=hello#1.2.3";
-	pakki::Uri uri(url);
+	dependicate::Uri uri(url);
 	ASSERT_TRUE(uri.getUri() == url, "uri");
 	ASSERT_TRUE(uri.getScheme() == "http", "scheme");
 	ASSERT_TRUE(uri.getHost() == "subdomain.example.com", "host");

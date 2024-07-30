@@ -1,9 +1,9 @@
-#ifndef PAKKI_CMD_EXECUTOR_H
-#define PAKKI_CMD_EXECUTOR_H
+#ifndef DEPENDICATE_CMD_EXECUTOR_H
+#define DEPENDICATE_CMD_EXECUTOR_H
 
 #include <sstream>
 
-namespace pakki {
+namespace dependicate {
 	class CmdExecutor {
 	public:
 		static int exec(const char* command, std::stringstream& result);

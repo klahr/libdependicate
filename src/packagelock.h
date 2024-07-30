@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_PACKAGE_LOCK_H
-#define PAKKI_PACKAGE_LOCK_H
+#ifndef DEPENDICATE_PACKAGE_LOCK_H
+#define DEPENDICATE_PACKAGE_LOCK_H
 
 #include <string>
 #include <vector>
 #include "uri.h"
 
-namespace pakki {
+namespace dependicate {
 	struct LockDependency {
 		std::string source;
 	};

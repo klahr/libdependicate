@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_SEMVER_H
-#define PAKKI_SEMVER_H
+#ifndef DEPENDICATE_SEMVER_H
+#define DEPENDICATE_SEMVER_H
 
 #include <string>
 #include "semver.hpp"
@@ -10,7 +10,7 @@ namespace semver {
 	struct version;
 }
 
-namespace pakki {
+namespace dependicate {
 	class Semver {
 	public:
 		Semver() {}

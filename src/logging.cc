@@ -1,5 +1,5 @@
 #include "logging.h"
 
-namespace pakki {
+namespace dependicate {
 	bool Logging::verbose = false;
 }

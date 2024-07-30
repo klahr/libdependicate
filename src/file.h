@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_FILE_H
-#define PAKKI_FILE_H
+#ifndef DEPENDICATE_FILE_H
+#define DEPENDICATE_FILE_H
 
-namespace pakki {
+namespace dependicate {
 	class File {
 	public:
 		File();

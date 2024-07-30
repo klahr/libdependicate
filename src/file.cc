@@ -5,7 +5,7 @@
 #include <cstring>
 #include <cstdio>
 
-namespace pakki {
+namespace dependicate {
 	File::File()
 		: mContent(nullptr)
 		, mLength(0)

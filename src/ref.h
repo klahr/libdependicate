@@ -1,9 +1,9 @@
-#ifndef PAKKI_REF_H
-#define PAKKI_REF_H
+#ifndef DEPENDICATE_REF_H
+#define DEPENDICATE_REF_H
 
 #include <string>
 
-namespace pakki {
+namespace dependicate {
 	struct Ref {
 		enum class Type {
 			COMMIT,

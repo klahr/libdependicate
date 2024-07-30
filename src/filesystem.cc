@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include <filesystem>
 
-namespace pakki {
+namespace dependicate {
 	void Filesystem::expandHomeDir(std::string& path) {
 		if (!path.empty() && path[0] == '~') {
 			const char* home = getenv("HOME");

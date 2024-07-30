@@ -4,7 +4,7 @@
 #include "node.h"
 #include "err.h"
 
-namespace pakki {
+namespace dependicate {
 	Database::Database()
 		: mRoot(nullptr)
 	{}

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-#ifndef PAKKI_CONFIG_H
-#define PAKKI_CONFIG_H
+#ifndef DEPENDICATE_CONFIG_H
+#define DEPENDICATE_CONFIG_H
 
 #include <string>
 
-namespace pakki {
+namespace dependicate {
 	class Config {
 	public:
 		int load(const char* filename);

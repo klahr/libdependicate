@@ -11,7 +11,7 @@
 #include <cstring>
 #include <algorithm>
 
-namespace pakki {
+namespace dependicate {
 	bool compareSourcePackages(SourcePackage* a, SourcePackage* b) {
 		return a->package.package > b->package.package;
 	}

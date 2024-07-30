@@ -1,11 +1,11 @@
-#ifndef PAKKI_GIT_SOURCE_H
-#define PAKKI_GIT_SOURCE_H
+#ifndef DEPENDICATE_GIT_SOURCE_H
+#define DEPENDICATE_GIT_SOURCE_H
 
 #include "source.h"
 
 struct git_repository;
 
-namespace pakki {
+namespace dependicate {
 	class GitSource
 		: public ISource
 	{

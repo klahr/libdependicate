@@ -1,10 +1,10 @@
-#ifndef PAKKI_STRING_H
-#define PAKKI_STRING_H
+#ifndef DEPENDICATE_STRING_H
+#define DEPENDICATE_STRING_H
 
 #include <string>
 #include <vector>
 
-namespace pakki {
+namespace dependicate {
 	class String {
 	public:
 		static size_t split(const std::string& str, char delimiter, std::vector<std::string>& result);

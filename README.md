@@ -1,4 +1,4 @@
-# libpakki
+# libdependicate
 
 ## Table of Contents
 - [Description](#description)
@@ -7,7 +7,7 @@
 - [Config](#config)
 
 ## Description
-libpakki is a versatile package manager library that is not restricted to any specific programming language.
+libdependicate is a versatile package manager library that is not restricted to any specific programming language.
 
 ## Sample Package Descriptor
 See [sample/package.yaml](sample/package.yaml).
@@ -17,8 +17,8 @@ See [sample/package.yaml](sample/package.yaml).
 ### Installation
 ```bash
 # install
-git clone https://git.sr.ht/~klahr/libpakki
-cd ./libpakki
+git clone https://git.sr.ht/~klahr/libdependicate
+cd ./libdependicate
 mkdir build
 cd build
 cmake ..

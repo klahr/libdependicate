@@ -3,7 +3,7 @@
 #include "str.h"
 #include <sstream>
 
-namespace pakki {
+namespace dependicate {
 	size_t String::split(const std::string& str, char delimiter, std::vector<std::string>& result) {
 		std::string token;
 		std::istringstream tokenStream(str);

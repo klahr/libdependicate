@@ -1,5 +1,5 @@
 #include "err.h"
 
-namespace pakki {
+namespace dependicate {
 	char Error::last[256] = {0};
 }

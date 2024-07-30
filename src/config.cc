@@ -6,14 +6,14 @@
 #include "filesystem.h"
 #include <filesystem>
 
-namespace pakki {
+namespace dependicate {
 	int Config::load(const char* filename) {
 		if (!filename) {
 			loadDefaults();
 		} else {
 			try {
 				auto package = toml::parse_file(filename);
-				core.cache = package["core"]["cache"].value_or("~/.cache/pakki");
+				core.cache = package["core"]["cache"].value_or("~/.cache/dependicate");
 			}catch(const toml::parse_error& e) {
 				snprintf(Error::last, sizeof(Error::last), "%s", e.description().data());
 				loadDefaults();
@@ -33,6 +33,6 @@ namespace pakki {
 	}
 
 	void Config::loadDefaults() {
-		core.cache = "~/.cache/pakki";
+		core.cache = "~/.cache/dependicate";
 	}
 }
