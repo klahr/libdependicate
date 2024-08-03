@@ -35,17 +35,6 @@ namespace dependicate {
 		std::string checksum;
 	};
 
-	struct Build {
-		std::string image;
-		std::vector<std::string> packages;
-		std::string run;
-	};
-
-	struct Hooks {
-		std::string pre_build;
-		std::string post_build;
-	};
-
 	struct Package {
 		std::string name;
 		std::string description;
@@ -61,8 +50,6 @@ namespace dependicate {
 		std::map<std::string, std::string> languages;
 		Compatibility compatibility;
 		std::vector<Dependency> dependencies;
-		Build build;
-		Hooks hooks;
 		std::map<std::string, std::string> x_fields;
 		std::map<std::string, std::string> scripts;
 	};

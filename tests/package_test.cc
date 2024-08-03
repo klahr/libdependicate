@@ -26,11 +26,6 @@ TEST(Package_Parse) {
 	ASSERT_TRUE(p.dependencies[0].source == "https://git.sr.ht/~klahr/bunten-dep@1.0.0", "dependencies[0].source");
 	ASSERT_TRUE(p.dependencies[1].when == "os.name == 'linux'", "dependencies[1].when");
 	ASSERT_TRUE(p.dependencies[2].checksum == "sha256:f0e4c2f76c58916ec258f246851bea091d14d4247a2fc3e18694461b1816e13b", "dependencies[2].checksum");
-	ASSERT_TRUE(p.build.image == "archlinux", "build.image");
-	ASSERT_TRUE(p.build.packages[0] == "clang", "build.packages[0]");
-	ASSERT_TRUE(p.build.run == "make\n", "build.run");
-	ASSERT_TRUE(p.hooks.pre_build == "echo \"Building...\"\n", "hooks.pre-build");
-	ASSERT_TRUE(p.hooks.post_build == "echo \"Build complete\"\n", "hooks.pre-build");
 	ASSERT_TRUE(p.x_fields["min-version"] == "6000.0.0", "x-fields.min-version");
 	ASSERT_TRUE(p.x_fields["max-version"] == "6000.0.0", "x-fields.max-version");
 }

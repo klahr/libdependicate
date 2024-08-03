@@ -94,29 +94,6 @@ namespace dependicate {
 			}
 		}
 
-		if (package["build"]) {
-			if (package["build"]["image"]) {
-				p.build.image = package["build"]["image"].as<std::string>();
-			}
-			if (package["build"]["packages"] && package["build"]["packages"].IsSequence()) {
-				for (std::size_t i = 0; i < package["build"]["packages"].size(); ++i) {
-					p.build.packages.push_back(package["build"]["packages"][i].as<std::string>());
-				}
-			}
-			if (package["build"]["run"]) {
-				p.build.run = package["build"]["run"].as<std::string>();
-			}
-		}
-
-		if (package["hooks"]) {
-			if (package["hooks"]["pre-build"]) {
-				p.hooks.pre_build = package["hooks"]["pre-build"].as<std::string>();
-			}
-			if (package["hooks"]["post-build"]) {
-				p.hooks.post_build = package["hooks"]["post-build"].as<std::string>();
-			}
-		}
-
 		if (package["x-fields"] && package["x-fields"].IsMap()) {
 			for (YAML::const_iterator itr = package["x-fields"].begin(); itr != package["x-fields"].end(); ++itr) {
 				p.x_fields[itr->first.as<std::string>()] = itr->second.as<std::string>();

@@ -33,16 +33,6 @@ dependencies:
   - package: com.example.butent-other-dep
     source: https://example.com/bunten-other-dep.tar.gz
     checksum: sha256:f0e4c2f76c58916ec258f246851bea091d14d4247a2fc3e18694461b1816e13b
-build:
-  image: archlinux
-  packages: [clang, cmake]
-  run: |
-    make
-hooks:
-  pre-build: |
-    echo "Building..."
-  post-build: |
-    echo "Build complete"
 x-fields:
   min-version: 6000.0.0
   max-version: 6000.0.0
