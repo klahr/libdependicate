@@ -17,7 +17,7 @@ See [sample/package.yaml](sample/package.yaml).
 ### Installation
 ```bash
 # install
-git clone https://git.sr.ht/~klahr/libdependicate
+git clone https://github.com/klahr/libdependicate
 cd ./libdependicate
 mkdir build
 cd build
@@ -31,7 +31,7 @@ sudo make uninstall
 ```
 
 ## Maintainers
-[~klahr](https://sr.ht/~klahr)
+[~klahr](https://github.com/klahr)
 
 ## Contributing
 We enthusiastically encourage and welcome contributions.
